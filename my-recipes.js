@@ -75,8 +75,15 @@ async function nactiRecepty() {
 }
 
 async function nactiVychoziRecepty() {
-    const response = await fetch("recipes.json");
-    const vychoziRecepty = await response.json();
+    let vychoziRecepty;
+    try {
+        const response = await fetch("my-recipes-data.json");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        vychoziRecepty = await response.json();
+    } catch (err) {
+        console.error("Nepodařilo se načíst výchozí recepty:", err);
+        return;
+    }
     vychoziRecepty.forEach(r => {
         if (!r.nutrition) r.nutrition = vypocitejVyzivu(r.ingredients);
     });
@@ -306,7 +313,7 @@ function zobrazSdilenyRecept(recept) {
 
     document.getElementById("share-modal-content").innerHTML = `
         <h2 style="margin:0 0 4px 0">${recept.title}</h2>
-        <small style="color:#aaa">${prelozKategorie(recept.category)}</small>
+        <small style="color:var(--kt-text-muted)">${prelozKategorie(recept.category)}</small>
         <h4>Ingredience</h4>
         <ul>${recept.ingredients.map(i => `<li>${i}</li>`).join("")}</ul>
         <h4>Postup</h4>

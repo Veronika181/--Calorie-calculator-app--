@@ -1,36 +1,20 @@
 /* === GLOBAL === */
 body {
-    font-family: Arial, sans-serif;
-    margin: 40px;
-    background: linear-gradient(135deg, #1e1f29, #2a2d3e, #3a3f55);
-    background-attachment: fixed;
-    color: #fff;
-    transition: 0.3s;
-}
-
-/* === LIGHT MODE === */
-body.light {
-    background: linear-gradient(135deg, #f0f0f0, #ffffff);
-    color: #222;
-}
-
-body.light .form-container,
-body.light .recipe {
-    background: rgba(255,255,255,0.8);
-    color: #222;
+    margin: 0 auto;
+    padding: 32px 20px;
+    max-width: 960px;
+    color: var(--kt-text);
 }
 
 /* === GLASS PANELS === */
 .form-container, .recipe {
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--kt-surface);
+    border-radius: var(--kt-radius-lg);
+    border: 1px solid var(--kt-border);
     padding: 20px;
-    margin-bottom: 30px;
-    color: #fff;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    margin-bottom: 24px;
+    color: var(--kt-text);
+    box-shadow: var(--kt-shadow);
     animation: fadeUp 0.6s ease forwards;
     opacity: 0;
 }
@@ -44,20 +28,19 @@ body.light .recipe {
 /* === HOVER EFEKT === */
 .recipe:hover {
     transform: scale(1.02);
-    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    box-shadow: var(--kt-shadow-md);
     transition: 0.25s;
 }
 
 /* === NADPISY === */
 h1, h2 {
     text-align: center;
-    color: #ffffff;
-    text-shadow: 0 0 12px rgba(255,255,255,0.3);
+    color: var(--kt-text);
 }
 
 /* === ODKAZY === */
 nav a {
-    color: #76c7ff;
+    color: var(--kt-green-dark);
     font-weight: bold;
     text-decoration: none;
 }
@@ -74,75 +57,57 @@ nav a:hover {
     padding: 12px;
     margin: 10px 0;
     border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.35);
-    background: rgba(255,255,255,0.25);
-    color: #fff;
+    border: 1px solid var(--kt-border);
+    background: var(--kt-white);
+    color: var(--kt-text);
     font-size: 16px;
-    backdrop-filter: blur(10px);
-    transition: 0.2s;
+        transition: 0.2s;
 }
 
-/* Placeholder – jasnější */
+/* Placeholder */
 .form-container input::placeholder,
 .form-container textarea::placeholder {
-    color: #f5f5f5;
-    opacity: 0.9;
+    color: var(--kt-text-muted);
 }
 
-/* Focus – ještě lepší viditelnost */
+/* Focus */
 .form-container input:focus,
 .form-container textarea:focus,
 .form-container select:focus {
-    background: rgba(255,255,255,0.35);
-    border: 1px solid #00eaff;
-    box-shadow: 0 0 12px #00eaff;
+    border-color: var(--kt-green);
+    box-shadow: 0 0 0 3px var(--kt-green-soft);
     outline: none;
-}
-
-
-.form-container input:focus,
-.form-container textarea:focus,
-.form-container select:focus {
-    background: rgba(255,255,255,0.25);
-    box-shadow: 0 0 10px #00eaff;
-    outline: none;
-}
-
-.form-container input::placeholder,
-.form-container textarea::placeholder {
-    color: #ddd;
 }
 
 /* === TLAČÍTKO === */
 .form-container button {
     width: 100%;
     padding: 12px;
-    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    background: var(--kt-green);
     color: white;
     border: none;
     border-radius: 10px;
     cursor: pointer;
     font-size: 16px;
     font-weight: bold;
-    box-shadow: 0 4px 12px rgba(0, 242, 254, 0.4);
+    box-shadow: var(--kt-shadow-sm);
     transition: 0.25s;
 }
 
 .form-container button:hover {
-    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    background: var(--kt-green-dark);
     transform: translateY(-2px);
 }
 
 /* === RECEPTY === */
 .recipe h3 {
     margin: 0 0 5px 0;
-    color: #fff;
+    color: var(--kt-text);
     font-size: 20px;
-    text-shadow: 0 0 10px rgba(0,255,255,0.3);
 }
 
 .recipe small {
-    color: #ccc;
+    color: var(--kt-text-muted);
 }
 
 /* === BAREVNÉ TAGY === */
@@ -174,14 +139,14 @@ nav a:hover {
     flex-wrap: wrap;
     align-items: center;
     font-size: 13px;
-    color: #00eaff;
+    color: var(--kt-green-dark);
     margin-top: 10px;
     padding-top: 8px;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid var(--kt-border);
 }
 
 .nutrition-badge .manual-tag {
-    color: #ffd54f;
+    color: #a16207;
     font-size: 12px;
 }
 
@@ -189,17 +154,17 @@ nav a:hover {
     margin-left: auto;
     padding: 3px 10px;
     font-size: 12px;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.3);
+    background: var(--kt-white);
+    border: 1px solid var(--kt-border);
     border-radius: 6px;
-    color: #fff;
+    color: var(--kt-text);
     cursor: pointer;
     transition: 0.2s;
     width: auto;
 }
 
 .nutrition-badge .override-btn:hover {
-    background: rgba(255,255,255,0.25);
+    background: var(--kt-surface-strong);
     transform: none;
 }
 
@@ -214,9 +179,9 @@ nav a:hover {
 .nutrition-override input {
     padding: 6px;
     border-radius: 6px;
-    border: 1px solid rgba(255,255,255,0.25);
-    background: rgba(255,255,255,0.15);
-    color: #fff;
+    border: 1px solid var(--kt-border);
+    background: var(--kt-white);
+    color: var(--kt-text);
     font-size: 13px;
     width: 100%;
     margin: 0;
@@ -225,7 +190,7 @@ nav a:hover {
 .nutrition-override .save-override-btn {
     padding: 6px 12px;
     font-size: 13px;
-    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    background: var(--kt-green);
     border: none;
     border-radius: 6px;
     color: #fff;
@@ -236,7 +201,7 @@ nav a:hover {
 
 /* === PROGRESS BARS === */
 .progress-bar {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.7);
     border-radius: 8px;
     height: 12px;
     margin: 4px 0 12px 0;
@@ -249,7 +214,7 @@ nav a:hover {
     transition: width 0.4s ease;
 }
 
-.progress-fill.kcal    { background: linear-gradient(90deg, #4facfe, #00f2fe); }
+.progress-fill.kcal    { background: linear-gradient(90deg, #3dba7f, #2fa06b); }
 .progress-fill.protein { background: linear-gradient(90deg, #f093fb, #f5576c); }
 .progress-fill.carbs   { background: linear-gradient(90deg, #ffd54f, #ff9800); }
 .progress-fill.fat     { background: linear-gradient(90deg, #8bc34a, #4caf50); }
@@ -271,21 +236,20 @@ nav a:hover {
     flex: 1;
     padding: 10px;
     border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.15);
-    color: #fff;
+    border: 1px solid var(--kt-border);
+    background: var(--kt-white);
+    color: var(--kt-text);
     font-size: 15px;
-    backdrop-filter: blur(10px);
-}
+    }
 
 .meal-add-row select option {
-    background: #2a2d3e;
-    color: #fff;
+    background: var(--kt-white);
+    color: var(--kt-text);
 }
 
 .add-recipe-btn {
     padding: 10px 18px;
-    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    background: var(--kt-green);
     color: white;
     border: none;
     border-radius: 10px;
@@ -297,7 +261,7 @@ nav a:hover {
 }
 
 .add-recipe-btn:hover {
-    background: linear-gradient(135deg, #00f2fe, #4facfe);
+    background: var(--kt-green-dark);
     transform: translateY(-2px);
 }
 
@@ -308,7 +272,7 @@ nav a:hover {
     padding: 8px 14px;
     margin-bottom: 6px;
     border-radius: 10px;
-    background: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.6);
     font-size: 14px;
     gap: 10px;
 }
@@ -318,7 +282,7 @@ nav a:hover {
 }
 
 .meal-list-row .macro-info {
-    color: #00eaff;
+    color: var(--kt-green-dark);
     font-size: 13px;
     white-space: nowrap;
 }
@@ -341,7 +305,7 @@ nav a:hover {
 .meal-subtotal {
     text-align: right;
     font-size: 13px;
-    color: rgba(255,255,255,0.5);
+    color: var(--kt-text-muted);
     padding-right: 6px;
     margin-top: 4px;
 }
@@ -351,11 +315,11 @@ nav a:hover {
     justify-content: space-between;
     font-size: 14px;
     margin-top: 6px;
-    color: #ccc;
+    color: var(--kt-text-muted);
 }
 
 .macro-row span:last-child {
-    color: #fff;
+    color: var(--kt-text);
     font-weight: bold;
 }
 
@@ -370,16 +334,16 @@ nav a:hover {
     display: flex;
     flex-direction: column;
     font-size: 13px;
-    color: #ccc;
+    color: var(--kt-text-muted);
     gap: 4px;
 }
 
 .goals-grid input {
     padding: 8px;
     border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.15);
-    color: #fff;
+    border: 1px solid var(--kt-border);
+    background: var(--kt-white);
+    color: var(--kt-text);
     font-size: 14px;
     margin: 0;
     width: 100%;
@@ -394,9 +358,9 @@ nav a:hover {
     min-height: 22px;
 }
 
-.goal-status.ok    { color: #8bc34a; }
-.goal-status.over  { color: #f5576c; }
-.goal-status.under { color: #ffd54f; }
+.goal-status.ok    { color: #2f7a3a; }
+.goal-status.over  { color: #c62828; }
+.goal-status.under { color: #a16207; }
 
 /* === DATE PICKER === */
 .date-picker-row {
@@ -409,7 +373,7 @@ nav a:hover {
 }
 
 .date-picker-row label {
-    color: #ccc;
+    color: var(--kt-text-muted);
     font-size: 15px;
     display: flex;
     align-items: center;
@@ -419,12 +383,11 @@ nav a:hover {
 .date-picker-row input[type="date"] {
     padding: 8px 12px;
     border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.15);
-    color: #fff;
+    border: 1px solid var(--kt-border);
+    background: var(--kt-white);
+    color: var(--kt-text);
     font-size: 15px;
-    backdrop-filter: blur(10px);
-}
+    }
 
 /* === NAV === */
 nav {
@@ -449,8 +412,8 @@ nav {
     font-weight: bold;
 }
 
-.gh-badge-on  { background: #8bc34a; color: #000; }
-.gh-badge-off { background: rgba(255,255,255,0.15); color: #ccc; }
+.gh-badge-on  { background: var(--kt-green); color: #fff; }
+.gh-badge-off { background: var(--kt-surface-strong); color: var(--kt-text-muted); }
 
 /* === NÁKUPNÍ SEZNAM === */
 .shopping-list {
@@ -463,7 +426,7 @@ nav {
     padding: 8px 12px;
     margin-bottom: 6px;
     border-radius: 8px;
-    background: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.6);
     transition: 0.2s;
 }
 
@@ -479,7 +442,7 @@ nav {
     width: 16px;
     height: 16px;
     cursor: pointer;
-    accent-color: #4facfe;
+    accent-color: var(--kt-green);
     flex-shrink: 0;
 }
 
@@ -491,7 +454,7 @@ nav {
 .share-btn {
     background: rgba(139,195,74,0.15);
     border: 1px solid #8bc34a;
-    color: #8bc34a;
+    color: #2f7a3a;
     border-radius: 6px;
     padding: 4px 12px;
     cursor: pointer;
@@ -505,7 +468,7 @@ nav {
 .share-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.45);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -514,8 +477,8 @@ nav {
 }
 
 .share-modal-box {
-    background: linear-gradient(135deg, #2a2d3e, #3a3f55);
-    border: 1px solid rgba(255,255,255,0.2);
+    background: var(--kt-white);
+    border: 1px solid var(--kt-border);
     border-radius: 16px;
     padding: 28px;
     max-width: 540px;
@@ -530,9 +493,9 @@ nav {
     position: absolute;
     top: 14px;
     right: 14px;
-    background: rgba(255,255,255,0.1);
+    background: var(--kt-surface);
     border: none;
-    color: #fff;
+    color: var(--kt-text);
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -544,7 +507,7 @@ nav {
     transition: 0.2s;
 }
 
-.share-modal-close:hover { background: rgba(255,255,255,0.25); }
+.share-modal-close:hover { background: var(--kt-surface-strong); }
 
 /* === AKCE NA RECEPTU === */
 .recipe-actions {
@@ -557,7 +520,7 @@ nav {
 .delete-btn {
     background: rgba(245,87,108,0.15);
     border: 1px solid #f5576c;
-    color: #f5576c;
+    color: #c62828;
     border-radius: 6px;
     padding: 4px 12px;
     cursor: pointer;
@@ -568,9 +531,9 @@ nav {
 .delete-btn:hover { background: rgba(245,87,108,0.3); }
 
 .edit-btn {
-    background: rgba(79,172,254,0.15);
-    border: 1px solid #4facfe;
-    color: #4facfe;
+    background: var(--kt-green-soft);
+    border: 1px solid var(--kt-green-dark);
+    color: var(--kt-green-dark);
     border-radius: 6px;
     padding: 4px 12px;
     cursor: pointer;
@@ -578,7 +541,7 @@ nav {
     transition: 0.2s;
 }
 
-.edit-btn:hover { background: rgba(79,172,254,0.3); }
+.edit-btn:hover { background: rgba(61,186,127,0.25); }
 
 /* === VYHLEDÁVÁNÍ === */
 .search-container {
@@ -591,22 +554,21 @@ nav {
     width: 100%;
     padding: 12px 18px;
     border-radius: 30px;
-    border: 1px solid rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.15);
-    color: #fff;
+    border: 1px solid var(--kt-border);
+    background: var(--kt-white);
+    color: var(--kt-text);
     font-size: 15px;
-    backdrop-filter: blur(10px);
-    outline: none;
+        outline: none;
     transition: 0.2s;
 }
 
 .search-container input:focus {
-    border-color: #00eaff;
-    box-shadow: 0 0 12px #00eaff;
-    background: rgba(255,255,255,0.22);
+    border-color: var(--kt-green);
+    box-shadow: 0 0 0 3px var(--kt-green-soft);
+    background: var(--kt-white);
 }
 
-.search-container input::placeholder { color: #ddd; }
+.search-container input::placeholder { color: var(--kt-text-muted); }
 
 /* === MĚSÍČNÍ KALENDÁŘ === */
 .cal-nav {
@@ -620,7 +582,7 @@ nav {
     display: flex;
     gap: 16px;
     font-size: 12px;
-    color: #ccc;
+    color: var(--kt-text-muted);
     margin-bottom: 12px;
     align-items: center;
     flex-wrap: wrap;
@@ -637,14 +599,14 @@ nav {
 .cal-dot.cal-ok    { background: #8bc34a; }
 .cal-dot.cal-over  { background: #f5576c; }
 .cal-dot.cal-under { background: #ffd54f; }
-.cal-dot.cal-empty { background: rgba(255,255,255,0.2); }
+.cal-dot.cal-empty { background: var(--kt-text-muted); }
 
 .cal-header {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     text-align: center;
     font-size: 12px;
-    color: #aaa;
+    color: var(--kt-text-muted);
     margin-bottom: 6px;
     font-weight: bold;
 }
@@ -656,7 +618,7 @@ nav {
 }
 
 .cal-cell {
-    background: rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.6);
     border-radius: 10px;
     padding: 8px 6px;
     min-height: 72px;
@@ -666,13 +628,13 @@ nav {
 }
 
 .cal-cell:hover {
-    background: rgba(255,255,255,0.15);
-    border-color: rgba(0,234,255,0.3);
+    background: var(--kt-white);
+    border-color: var(--kt-green);
 }
 
 .cal-cell.cal-dnes {
-    border-color: #00eaff;
-    box-shadow: 0 0 8px rgba(0,234,255,0.3);
+    border-color: var(--kt-green);
+    box-shadow: 0 0 0 2px var(--kt-green-soft);
 }
 
 .cal-empty-cell {
@@ -685,7 +647,7 @@ nav {
 .cal-den {
     font-size: 13px;
     font-weight: bold;
-    color: #fff;
+    color: var(--kt-text);
     margin-bottom: 4px;
 }
 
@@ -697,9 +659,9 @@ nav {
     margin-bottom: 4px;
 }
 
-.cal-stav-ok    { background: rgba(139,195,74,0.25);  color: #8bc34a; }
-.cal-stav-over  { background: rgba(245,87,108,0.25);  color: #f5576c; }
-.cal-stav-under { background: rgba(255,213,79,0.25);  color: #ffd54f; }
+.cal-stav-ok    { background: rgba(139,195,74,0.25);  color: #2f7a3a; }
+.cal-stav-over  { background: rgba(245,87,108,0.2);   color: #c62828; }
+.cal-stav-under { background: rgba(255,213,79,0.35);  color: #a16207; }
 .cal-stav-empty { color: #666; }
 
 .cal-meal-dot {
