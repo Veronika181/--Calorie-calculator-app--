@@ -9,18 +9,20 @@
 </head>
 
 <body>
-    <header class="diary-header">
-        <div class="header-inner">
-            <h1>CalorieTracker</h1>
-            <span class="step-chip">DAILY DIARY</span>
+    <header class="app-header">
+        <div class="app-header-inner">
+            <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
+            <span class="step-chip">Daily diary</span>
         </div>
     </header>
     <nav class="app-top-nav" aria-label="Main pages">
-        <a href="menu.html">Meal Plan</a>
+        <a href="menu.html" aria-current="page">Meal Plan</a>
         <a href="addfood.html">Add Food</a>
         <a href="choosemeal.html">Choose Meal</a>
         <a href="recipe.html">Recipes</a>
         <a href="my-recipes.html">Moje recepty</a>
+        <a href="my-planner.html">Denní plán</a>
+        <a href="my-calendar.html">Kalendář</a>
     </nav>
 
     <main class="diary-page">
@@ -49,19 +51,19 @@
 
                         <div class="input-item">
                             <label for="proteins">Proteins (g)</label>
-                            <input type="number" id="proteins" name="proteins" required>
+                            <input type="number" id="proteins" name="proteins" min="0" inputmode="decimal" placeholder="0" required>
                             <div class="small-circle" id="proteins-circle">P</div>
                         </div>
 
                         <div class="input-item">
                             <label for="carbs">Carbohydrates (g)</label>
-                            <input type="number" id="carbs" name="carbs" required>
+                            <input type="number" id="carbs" name="carbs" min="0" inputmode="decimal" placeholder="0" required>
                             <div class="small-circle" id="carbs-circle">C</div>
                         </div>
 
                         <div class="input-item">
                             <label for="fats">Fats (g)</label>
-                            <input type="number" id="fats" name="fats" required>
+                            <input type="number" id="fats" name="fats" min="0" inputmode="decimal" placeholder="0" required>
                             <div class="small-circle" id="fats-circle">F</div>
                         </div>
 
@@ -105,8 +107,8 @@
                             <span id="breakfastDisplay">306 Kcal</span>
                             <p id="breakfastRecipe" class="recipe-picked"></p>
                             <div class="result-item-buttons">
-                                <button type="button" onclick="changeValue('breakfast', -1)">-</button>
-                                <button type="button" onclick="changeValue('breakfast', 1)">+</button>
+                                <button type="button" aria-label="Decrease Breakfast" onclick="changeValue('breakfast', -1)">−</button>
+                                <button type="button" aria-label="Increase Breakfast" onclick="changeValue('breakfast', 1)">+</button>
                             </div>
                         </div>
                     </div>
@@ -116,8 +118,8 @@
                         <div class="result-item-info">
                             <span id="snack1Display">190 Kcal</span>
                             <div class="result-item-buttons">
-                                <button type="button" onclick="changeValue('snack1', -1)">-</button>
-                                <button type="button" onclick="changeValue('snack1', 1)">+</button>
+                                <button type="button" aria-label="Decrease Snack" onclick="changeValue('snack1', -1)">−</button>
+                                <button type="button" aria-label="Increase Snack" onclick="changeValue('snack1', 1)">+</button>
                             </div>
                         </div>
                     </div>
@@ -128,8 +130,8 @@
                             <span id="lunchDisplay">401 Kcal</span>
                             <p id="lunchRecipe" class="recipe-picked"></p>
                             <div class="result-item-buttons">
-                                <button type="button" onclick="changeValue('lunch', -1)">-</button>
-                                <button type="button" onclick="changeValue('lunch', 1)">+</button>
+                                <button type="button" aria-label="Decrease Lunch" onclick="changeValue('lunch', -1)">−</button>
+                                <button type="button" aria-label="Increase Lunch" onclick="changeValue('lunch', 1)">+</button>
                             </div>
                         </div>
                     </div>
@@ -139,8 +141,8 @@
                         <div class="result-item-info">
                             <span id="snack2Display">262 Kcal</span>
                             <div class="result-item-buttons">
-                                <button type="button" onclick="changeValue('snack2', -1)">-</button>
-                                <button type="button" onclick="changeValue('snack2', 1)">+</button>
+                                <button type="button" aria-label="Decrease Snack 2" onclick="changeValue('snack2', -1)">−</button>
+                                <button type="button" aria-label="Increase Snack 2" onclick="changeValue('snack2', 1)">+</button>
                             </div>
                         </div>
                     </div>
@@ -151,8 +153,8 @@
                             <span id="dinnerDisplay">299 Kcal</span>
                             <p id="dinnerRecipe" class="recipe-picked"></p>
                             <div class="result-item-buttons">
-                                <button type="button" onclick="changeValue('dinner', -1)">-</button>
-                                <button type="button" onclick="changeValue('dinner', 1)">+</button>
+                                <button type="button" aria-label="Decrease Dinner" onclick="changeValue('dinner', -1)">−</button>
+                                <button type="button" aria-label="Increase Dinner" onclick="changeValue('dinner', 1)">+</button>
                             </div>
                         </div>
                     </div>

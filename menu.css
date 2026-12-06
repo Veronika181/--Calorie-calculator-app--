@@ -188,14 +188,15 @@ body {
 }
 
 .input-item {
-  background: var(--kt-bg);
+  background: var(--kt-green-light);
   border: 1px solid var(--kt-border);
   border-radius: var(--kt-radius-md);
-  padding: 0.8rem;
+  padding: 0.9rem 0.8rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
   align-items: center;
+  text-align: center;
 }
 
 .input-item label {
@@ -208,6 +209,8 @@ body {
   width: 100%;
   max-width: 120px;
   text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
   border: 1px solid var(--kt-border);
   border-radius: var(--kt-radius-sm);
   background: var(--kt-white);
@@ -215,9 +218,17 @@ body {
   padding: 0.55rem;
 }
 
+.input-item input:focus {
+  outline: none;
+  border-color: var(--kt-green);
+  box-shadow: 0 0 0 3px var(--kt-green-soft);
+}
+
+/* Macro badge (P / C / F) shown above its label */
 .small-circle {
-  width: 44px;
-  height: 44px;
+  order: -1;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--kt-green);
   color: var(--kt-white);
@@ -227,18 +238,24 @@ body {
   font-size: 0.9rem;
 }
 
+#carbs-circle { background: var(--kt-orange); }
+#fats-circle  { background: #3b82f6; }
+
 .circle-and-submit {
   grid-column: span 3;
-  margin-top: 0.3rem;
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kt-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .big-circle {
-  width: 130px;
-  height: 130px;
+  width: 116px;
+  height: 116px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--kt-green);
   color: var(--kt-white);
@@ -376,19 +393,30 @@ body {
 }
 
 .result-item-buttons button {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 50%;
-  border: none;
-  background: var(--kt-orange-soft);
-  color: var(--kt-orange-dark);
+  border: 2px solid var(--kt-green);
+  background: var(--kt-white);
+  color: var(--kt-green-dark);
+  font-size: 1.15rem;
   font-weight: 700;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
   cursor: pointer;
+  transition: background var(--kt-transition-fast), color var(--kt-transition-fast);
 }
 
 .result-item-buttons button:hover {
-  background: var(--kt-orange);
+  background: var(--kt-green);
   color: var(--kt-white);
+}
+
+.result-item-buttons button:focus-visible {
+  outline: 3px solid var(--kt-green-soft);
+  outline-offset: 2px;
 }
 
 .button-container {

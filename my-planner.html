@@ -9,15 +9,26 @@
 </head>
 <body>
 
+<header class="app-header">
+        <div class="app-header-inner">
+            <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
+            <span class="step-chip">Denní plán</span>
+        </div>
+    </header>
+    <nav class="app-top-nav" aria-label="Main pages">
+        <a href="menu.html">Meal Plan</a>
+        <a href="addfood.html">Add Food</a>
+        <a href="choosemeal.html">Choose Meal</a>
+        <a href="recipe.html">Recipes</a>
+        <a href="my-recipes.html">Moje recepty</a>
+        <a href="my-planner.html" aria-current="page">Denní plán</a>
+        <a href="my-calendar.html">Kalendář</a>
+    </nav>
+
+<main class="my-page">
+
 <h1>Denní plán jídel</h1>
 
-<nav>
-    <a href="menu.html">CalorieTracker</a>
-    &nbsp;|&nbsp;
-    <a href="my-recipes.html">Recepty</a>
-    &nbsp;|&nbsp;
-    <a href="my-calendar.html">Kalendář</a>
-</nav>
 
 <!-- GitHub nastavení -->
 <div class="form-container" id="github-settings">
@@ -142,6 +153,8 @@
         <ul id="shopping-items" class="shopping-list"></ul>
     </div>
 </div>
+
+</main>
 
 <script src="my-nutrition.js"></script>
 <script src="my-github-storage.js"></script>
