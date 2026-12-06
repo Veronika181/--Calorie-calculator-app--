@@ -1,29 +1,29 @@
 window.recipeCatalog = {
   mealPreviews: {
     breakfast: [
-      { title: 'Miska s řeckým jogurtem', desc: 'Bobulové ovoce + ovesné vločky + semínka', src: 'menu.png' },
-      { title: 'Vejce s toustem', desc: 'Vejce + celozrnný toust', src: 'menu.png' },
-      { title: 'Proteinové palačinky', desc: 'Ovesné vločky + vejce + banán', src: 'menu.png' },
-      { title: 'Toust s cottage sýrem', desc: 'Cottage + rajče + toust', src: 'menu.png' }
+      { title: 'Miska s řeckým jogurtem', desc: 'Bobulové ovoce + ovesné vločky + semínka', src: 'img/recipes/jogurt-miska.svg' },
+      { title: 'Vejce s toustem', desc: 'Vejce + celozrnný toust', src: 'img/recipes/vejce-toust.svg' },
+      { title: 'Proteinové palačinky', desc: 'Ovesné vločky + vejce + banán', src: 'img/recipes/palacinky.svg' },
+      { title: 'Toust s cottage sýrem', desc: 'Cottage + rajče + toust', src: 'img/recipes/cottage-toust.svg' }
     ],
     lunch: [
-      { title: 'Kuřecí miska s rýží', desc: 'Kuře + rýže + zelenina', src: 'menu.png' },
-      { title: 'Těstovinový salát s tuňákem', desc: 'Tuňák + těstoviny + listová zelenina', src: 'menu.png' },
-      { title: 'Krůtí wrap', desc: 'Krůta + tortilla + zelenina', src: 'menu.png' },
-      { title: 'Hovězí s quinoou', desc: 'Libové hovězí + quinoa + salát', src: 'menu.png' }
+      { title: 'Kuřecí miska s rýží', desc: 'Kuře + rýže + zelenina', src: 'img/recipes/kureci-miska.svg' },
+      { title: 'Těstovinový salát s tuňákem', desc: 'Tuňák + těstoviny + listová zelenina', src: 'img/recipes/tunak-salat.svg' },
+      { title: 'Krůtí wrap', desc: 'Krůta + tortilla + zelenina', src: 'img/recipes/kruti-wrap.svg' },
+      { title: 'Hovězí s quinoou', desc: 'Libové hovězí + quinoa + salát', src: 'img/recipes/hovezi-quinoa.svg' }
     ],
     dinner: [
-      { title: 'Losos s bramborami', desc: 'Losos + brambory + salát', src: 'menu.png' },
-      { title: 'Restovaná krůta se zeleninou', desc: 'Krůta + zeleninová směs', src: 'menu.png' },
-      { title: 'Kuře s kuskusem', desc: 'Kuře + kuskus + brokolice', src: 'menu.png' },
-      { title: 'Krevety s rýží na pánvi', desc: 'Krevety + rýže + paprika', src: 'menu.png' }
+      { title: 'Losos s bramborami', desc: 'Losos + brambory + salát', src: 'img/recipes/losos-brambory.svg' },
+      { title: 'Restovaná krůta se zeleninou', desc: 'Krůta + zeleninová směs', src: 'img/recipes/kruta-zelenina.svg' },
+      { title: 'Kuře s kuskusem', desc: 'Kuře + kuskus + brokolice', src: 'img/recipes/kure-kuskus.svg' },
+      { title: 'Krevety s rýží na pánvi', desc: 'Krevety + rýže + paprika', src: 'img/recipes/krevety-ryze.svg' }
     ]
   },
   recipeLibrary: {
     breakfast: [
       {
         title: 'Miska s řeckým jogurtem',
-        image: 'menu.png',
+        image: 'img/recipes/jogurt-miska.svg',
         cookingTime: 8,
         difficulty: 'Snadné',
         kcal: 420,
@@ -42,7 +42,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Vejce s toustem',
-        image: 'menu.png',
+        image: 'img/recipes/vejce-toust.svg',
         cookingTime: 12,
         difficulty: 'Snadné',
         kcal: 470,
@@ -60,7 +60,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Proteinové palačinky',
-        image: 'menu.png',
+        image: 'img/recipes/palacinky.svg',
         cookingTime: 15,
         difficulty: 'Snadné',
         kcal: 510,
@@ -79,7 +79,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Toust s cottage sýrem',
-        image: 'menu.png',
+        image: 'img/recipes/cottage-toust.svg',
         cookingTime: 10,
         difficulty: 'Snadné',
         kcal: 430,
@@ -100,7 +100,7 @@ window.recipeCatalog = {
     lunch: [
       {
         title: 'Kuřecí miska s rýží',
-        image: 'menu.png',
+        image: 'img/recipes/kureci-miska.svg',
         cookingTime: 25,
         difficulty: 'Středně náročné',
         kcal: 690,
@@ -118,7 +118,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Těstovinový salát s tuňákem',
-        image: 'menu.png',
+        image: 'img/recipes/tunak-salat.svg',
         cookingTime: 20,
         difficulty: 'Snadné',
         kcal: 610,
@@ -136,7 +136,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Krůtí wrap',
-        image: 'menu.png',
+        image: 'img/recipes/kruti-wrap.svg',
         cookingTime: 18,
         difficulty: 'Snadné',
         kcal: 580,
@@ -155,7 +155,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Hovězí s quinoou',
-        image: 'menu.png',
+        image: 'img/recipes/hovezi-quinoa.svg',
         cookingTime: 30,
         difficulty: 'Středně náročné',
         kcal: 720,
@@ -175,7 +175,7 @@ window.recipeCatalog = {
     dinner: [
       {
         title: 'Losos s bramborami',
-        image: 'menu.png',
+        image: 'img/recipes/losos-brambory.svg',
         cookingTime: 28,
         difficulty: 'Středně náročné',
         kcal: 640,
@@ -193,7 +193,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Restovaná krůta se zeleninou',
-        image: 'menu.png',
+        image: 'img/recipes/kruta-zelenina.svg',
         cookingTime: 22,
         difficulty: 'Snadné',
         kcal: 560,
@@ -211,7 +211,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Kuře s kuskusem',
-        image: 'menu.png',
+        image: 'img/recipes/kure-kuskus.svg',
         cookingTime: 24,
         difficulty: 'Snadné',
         kcal: 590,
@@ -229,7 +229,7 @@ window.recipeCatalog = {
       },
       {
         title: 'Krevety s rýží na pánvi',
-        image: 'menu.png',
+        image: 'img/recipes/krevety-ryze.svg',
         cookingTime: 20,
         difficulty: 'Snadné',
         kcal: 540,

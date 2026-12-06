@@ -74,7 +74,10 @@ main {
 
 /* === IMAGE === */
 .recipe-image {
+    display: block;
     width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--kt-surface);
     border-radius: var(--kt-radius-md);
     margin-bottom: 1rem;
     object-fit: cover;
