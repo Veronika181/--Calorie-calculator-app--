@@ -234,7 +234,7 @@ function renderSoucet() {
     const zbProtein = gProt  - totalProtein;
     const zbCarbs   = gCarbs - totalCarbs;
     const zbFat     = gFat   - totalFat;
-    const barva = v => v >= 0 ? "#00eaff" : "#f5576c";
+    const barva = v => v >= 0 ? "#2fa06b" : "#c62828";
     remVal.innerHTML = `
         <span style="color:${barva(zbKcal)}">⚡ ${Math.round(zbKcal)} kcal</span>
         <span style="color:${barva(zbProtein)}">B: ${Math.round(zbProtein * 10) / 10} g</span>
