@@ -270,7 +270,11 @@ function initAdvancedPage() {
 function calculateCalories() {
     const tdee = parseInt(localStorage.getItem('TDEE') || '0', 10);
     const value = document.getElementById('calorieValue');
-    if (value) value.textContent = String(tdee || 0);
+    if (value) value.textContent = tdee ? tdee.toLocaleString('cs-CZ') : '—';
+    const empty = document.getElementById('resultEmpty');
+    if (empty) empty.hidden = Boolean(tdee);
+    const unit = document.getElementById('resultUnit');
+    if (unit) unit.hidden = !tdee;
 
     const circle = document.querySelector('.progress-ring .progress');
     if (!(circle instanceof SVGCircleElement)) return;

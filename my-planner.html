@@ -42,7 +42,7 @@
             Zadej svůj GitHub Personal Access Token pro synchronizaci plánu a cílů.
         </p>
         <div style="display:flex; gap:10px; align-items:center">
-            <input id="github-token-input" type="password" placeholder="github_pat_..." style="flex:1; margin:0">
+            <input id="github-token-input" aria-label="GitHub token" autocomplete="off" type="password" placeholder="github_pat_..." style="flex:1; margin:0">
             <button id="github-save-token-btn" style="width:auto; padding:10px 18px">Připojit</button>
             <button id="github-clear-token-btn" style="width:auto; padding:10px 18px; background: rgba(255,255,255,0.15); box-shadow:none">Odpojit</button>
         </div>
@@ -55,7 +55,7 @@
     <h2>BMR kalkulačka</h2>
     <p style="font-size:13px; color:var(--kt-text-muted); margin:0 0 12px 0">Zadej svůj bazální metabolismus a cíle se automaticky přepočítají.</p>
     <div style="display:flex; gap:10px; align-items:center">
-        <input type="number" id="bmr-input" placeholder="Váš BMR (kcal)" style="flex:1; margin:0">
+        <input type="number" id="bmr-input" aria-label="Váš BMR v kcal" placeholder="Váš BMR (kcal)" style="flex:1; margin:0">
         <button id="bmr-apply-btn" style="width:auto; padding:10px 18px">Přepočítat cíle</button>
     </div>
     <p id="bmr-msg" style="font-size:13px; margin:8px 0 0 0; min-height:18px"></p>
@@ -82,7 +82,7 @@
 <div class="form-container meal-section">
     <h2>Snídaně</h2>
     <div class="meal-add-row">
-        <select id="select-snidane"><option value="">— vyberte recept —</option></select>
+        <select id="select-snidane" aria-label="Recept ke snídani"><option value="">— vyberte recept —</option></select>
         <button class="add-recipe-btn" data-cat="snidane">Přidat</button>
     </div>
     <div class="meal-list" id="list-snidane"></div>
@@ -93,7 +93,7 @@
 <div class="form-container meal-section">
     <h2>Oběd</h2>
     <div class="meal-add-row">
-        <select id="select-obed"><option value="">— vyberte recept —</option></select>
+        <select id="select-obed" aria-label="Recept k obědu"><option value="">— vyberte recept —</option></select>
         <button class="add-recipe-btn" data-cat="obed">Přidat</button>
     </div>
     <div class="meal-list" id="list-obed"></div>
@@ -104,7 +104,7 @@
 <div class="form-container meal-section">
     <h2>Svačina</h2>
     <div class="meal-add-row">
-        <select id="select-svacina"><option value="">— vyberte recept —</option></select>
+        <select id="select-svacina" aria-label="Recept ke svačině"><option value="">— vyberte recept —</option></select>
         <button class="add-recipe-btn" data-cat="svacina">Přidat</button>
     </div>
     <div class="meal-list" id="list-svacina"></div>
@@ -115,7 +115,7 @@
 <div class="form-container meal-section">
     <h2>Večeře</h2>
     <div class="meal-add-row">
-        <select id="select-vecere"><option value="">— vyberte recept —</option></select>
+        <select id="select-vecere" aria-label="Recept k večeři"><option value="">— vyberte recept —</option></select>
         <button class="add-recipe-btn" data-cat="vecere">Přidat</button>
     </div>
     <div class="meal-list" id="list-vecere"></div>

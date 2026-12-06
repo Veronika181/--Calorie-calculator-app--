@@ -55,7 +55,7 @@
         <!-- Meal panels -->
         <div class="meal-panel active" id="panel-breakfast">
             <div class="panel-add-row">
-                <input type="text" id="breakfastInput" placeholder="např. Ovesná kaše 350 kcal">
+                <input type="text" id="breakfastInput" aria-label="Jídlo ke snídani" placeholder="např. Ovesná kaše 350 kcal">
                 <button type="button" class="btn-add" onclick="addFoodItem('breakfastDetails','breakfastInput')">Přidat</button>
             </div>
             <div class="food-list" id="breakfastDetails"></div>
@@ -63,7 +63,7 @@
 
         <div class="meal-panel" id="panel-snack1">
             <div class="panel-add-row">
-                <input type="text" id="snack1Input" placeholder="např. Banán 95 kcal">
+                <input type="text" id="snack1Input" aria-label="Jídlo ke svačině" placeholder="např. Banán 95 kcal">
                 <button type="button" class="btn-add" onclick="addFoodItem('snack1Details','snack1Input')">Přidat</button>
             </div>
             <div class="food-list" id="snack1Details"></div>
@@ -71,7 +71,7 @@
 
         <div class="meal-panel" id="panel-lunch">
             <div class="panel-add-row">
-                <input type="text" id="lunchInput" placeholder="např. Kuřecí salát 480 kcal">
+                <input type="text" id="lunchInput" aria-label="Jídlo k obědu" placeholder="např. Kuřecí salát 480 kcal">
                 <button type="button" class="btn-add" onclick="addFoodItem('lunchDetails','lunchInput')">Přidat</button>
             </div>
             <div class="food-list" id="lunchDetails"></div>
@@ -79,7 +79,7 @@
 
         <div class="meal-panel" id="panel-dinner">
             <div class="panel-add-row">
-                <input type="text" id="dinnerInput" placeholder="např. Těstoviny 600 kcal">
+                <input type="text" id="dinnerInput" aria-label="Jídlo k večeři" placeholder="např. Těstoviny 600 kcal">
                 <button type="button" class="btn-add" onclick="addFoodItem('dinnerDetails','dinnerInput')">Přidat</button>
             </div>
             <div class="food-list" id="dinnerDetails"></div>
