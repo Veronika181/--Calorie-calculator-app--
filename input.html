@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CalorieTracker - Input</title>
+    <title>CalorieTracker – Základní údaje</title>
 
     <link rel="stylesheet" href="ui-kit.css">
     <link rel="stylesheet" href="styles-input.css">
@@ -12,12 +12,12 @@
 </head>
 
 <body>
-    <button id="themeToggle" class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Přepnout tmavý režim"><i class="fa-solid fa-moon"></i></button>
 
     <header>
         <h1>
-            <img src="logo.svg" class="logo"> CalorieTracker
-            <span class="step-chip">Step 1 of 6</span>
+            <img src="logo.svg" class="logo" alt=""> CalorieTracker
+            <span class="step-chip">Krok 1 z 6</span>
         </h1>
     </header>
 
@@ -27,20 +27,20 @@
                 <div class="flow-track">
                     <span class="flow-fill" style="width: 16.67%"></span>
                 </div>
-                <p class="flow-help">Tell us basic body metrics. This takes under a minute.</p>
+                <p class="flow-help">Zadejte základní tělesné údaje. Zabere to méně než minutu.</p>
             </div>
 
             <!-- Gender -->
             <div class="gender-container">
                 <div class="gender-option">
                     <button type="button" class="gender-btn" onclick="selectGender('male', this)">
-                        <i class="fa-solid fa-person"></i> Man
+                        <i class="fa-solid fa-person"></i> Muž
                     </button>
                 </div>
 
                 <div class="gender-option">
                     <button type="button" class="gender-btn" onclick="selectGender('female', this)">
-                        <i class="fa-solid fa-person-dress"></i> Woman
+                        <i class="fa-solid fa-person-dress"></i> Žena
                     </button>
                 </div>
             </div>
@@ -48,7 +48,7 @@
             <!-- Height -->
             <div class="input-container">
                 <div class="input-group">
-                    <label>Height</label>
+                    <label for="height">Výška</label>
                     <div class="height-group">
                         <span id="heightDisplay">175 cm</span>
                         <input type="range" id="height" min="100" max="250" value="175" oninput="updateHeightDisplay()">
@@ -59,7 +59,7 @@
             <!-- Age + Weight -->
             <div class="input-container">
                 <div class="input-group">
-                    <label>Age</label>
+                    <label>Věk</label>
                     <div class="number-group">
                         <button type="button" onclick="changeValue('age', -1)">-</button>
                         <span id="ageDisplay">28</span>
@@ -68,7 +68,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label>Weight</label>
+                    <label>Hmotnost</label>
                     <div class="number-group">
                         <button type="button" onclick="changeValue('weight', -1)">-</button>
                         <span id="weightDisplay">78</span>
@@ -83,7 +83,7 @@
     <!-- Next button -->
     <div class="button-container">
         <button class="btn" onclick="goNext()">
-            <i class="fa-solid fa-arrow-right"></i> Next
+            <i class="fa-solid fa-arrow-right"></i> Další
         </button>
     </div>
 
@@ -91,14 +91,14 @@
     <!-- Back button -->
     <div class="button-container" style="margin-bottom: 2rem;">
         <button class="btn" onclick="goBack()">
-            <i class="fa-solid fa-arrow-left"></i> Back
+            <i class="fa-solid fa-arrow-left"></i> Zpět
         </button>
     </div>
 
     <footer>
-        <p>&copy; Visit my Portfolio 
+        <p>&copy; Navštivte mé portfolio 
             <a href="https://veronikaobrtelova.netlify.app/" target="_blank">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> website
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> web
             </a>
         </p>
     </footer>

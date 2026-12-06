@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CalorieTracker – Result</title>
+    <title>CalorieTracker – Výsledek</title>
 
     <link rel="stylesheet" href="ui-kit.css">
     <link rel="stylesheet" href="styles-result.css">
@@ -11,12 +11,12 @@
 </head>
 
 <body onload="calculateCalories()">
-    <button id="themeToggle" class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Přepnout tmavý režim"><i class="fa-solid fa-moon"></i></button>
 
     <header>
         <h1>
-            <img src="logo.svg" class="logo"> CalorieTracker
-            <span class="step-chip">Step 3 of 6</span>
+            <img src="logo.svg" class="logo" alt=""> CalorieTracker
+            <span class="step-chip">Krok 3 z 6</span>
         </h1>
     </header>
 
@@ -32,17 +32,19 @@
                 <div class="value" id="calorieValue">0</div>
             </div>
 
-            <h2 class="result-title">Your Personalized Calorie Target</h2>
+            <h2 class="result-title">Váš osobní kalorický cíl</h2>
+            <p class="result-unit" id="resultUnit">kcal denně</p>
+            <p class="result-empty" id="resultEmpty" hidden>Zatím nemáme vaše údaje. <a href="input.html">Vyplňte výšku, váhu a věk</a> a cíl spočítáme.</p>
 
             <div class="result-actions">
-                <button id="startOverBtn" type="button" class="btn btn-secondary">Start Over</button>
+                <button id="startOverBtn" type="button" class="btn btn-secondary">Začít znovu</button>
             </div>
         </div>
     </main>
   <!-- Next button -->
     <div class="button-container">
         <button class="btn" onclick="goToWeightGoals()">
-            <i class="fa-solid fa-arrow-right"></i> Next
+            <i class="fa-solid fa-arrow-right"></i> Další
         </button>
     </div>
 
@@ -50,14 +52,14 @@
    <!-- Back button -->
     <div class="button-container" style="margin-bottom: 2rem;">
         <button class="btn" onclick="goBack()">
-            <i class="fa-solid fa-arrow-left"></i> Back
+            <i class="fa-solid fa-arrow-left"></i> Zpět
         </button>
     </div>
 
     <footer>
-        <p>&copy; Visit my Portfolio 
+        <p>&copy; Navštivte mé portfolio 
             <a href="https://veronikaobrtelova.netlify.app/" target="_blank">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> website
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> web
             </a>
         </p>
     </footer>

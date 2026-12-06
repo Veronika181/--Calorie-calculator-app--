@@ -171,6 +171,31 @@ main {
   letter-spacing: -0.01em;
 }
 
+/* ====== Jednotka a prázdný stav ====== */
+.result-unit {
+  margin: -0.4rem 0 0;
+  color: var(--kt-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.result-empty {
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  border-radius: var(--kt-radius-sm);
+  background: var(--kt-surface);
+  border: 1px dashed var(--kt-border);
+  color: var(--kt-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.result-empty a {
+  color: var(--kt-green-dark);
+  font-weight: 600;
+}
+
 /* ====== Result Text ====== */
 #calorieResult {
   width: 100%;

@@ -5,23 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="ui-kit.css">
     <link rel="stylesheet" href="signup.css">
-    <title>Sign Up</title>
+    <title>Registrace – CalorieTracker</title>
 </head>
 <body>
-    <div class="container">
-        <h2>Sign Up</h2>
+    <main class="container">
+        <a class="auth-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
+        <h1>Registrace</h1>
+        <p class="auth-sub">Založte si účet a sledujte svůj jídelníček.</p>
         <form action="/signup" method="POST">
-            <label for="email">Enter your email:</label>
-            <input type="email" id="email" name="email" required>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="vas@email.cz" autocomplete="email" required>
 
-            <label for="password">Enter your password:</label>
-            <input type="password" id="password" name="password" required>
+            <label for="password">Heslo</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" minlength="6" required>
 
-            <input type="submit" value="Sign Up">
+            <input type="submit" value="Zaregistrovat se">
         </form>
-        <div class="sign-in">
-            <p>Already have an account? <a href="login.html">Sign In</a></p>
-        </div>
-    </div>
+        <p class="sign-in">Už máte účet? <a href="login.html">Přihlásit se</a></p>
+        <a class="auth-back" href="index.html">← Zpět na úvod</a>
+    </main>
 </body>
 </html>

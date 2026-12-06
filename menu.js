@@ -37,7 +37,7 @@ function formatDateLabel(dateKey) {
     const date = new Date(year, monthIndex, day);
     if (Number.isNaN(date.getTime())) return dateKey;
 
-    return date.toLocaleDateString('en-GB', {
+    return date.toLocaleDateString('cs-CZ', {
         weekday: 'short',
         day: 'numeric',
         month: 'short',
@@ -159,7 +159,7 @@ function applyFoodEntriesToMenu() {
             const recipeEl = document.getElementById(recipeId);
             if (recipeEl) {
                 const preview = items.slice(0, 2).join(', ');
-                recipeEl.textContent = `Foods: ${preview}${items.length > 2 ? '...' : ''}`;
+                recipeEl.textContent = `Jídla: ${preview}${items.length > 2 ? '...' : ''}`;
             }
         }
     });
@@ -196,7 +196,7 @@ function applyRecipePlanToMenu() {
         }
 
         if (recipeEl && !recipeEl.textContent) {
-            recipeEl.textContent = `Selected: ${selected.title}`;
+            recipeEl.textContent = `Vybráno: ${selected.title}`;
         }
     });
 
@@ -218,9 +218,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const carbsCircle = document.getElementById('carbs-circle');
         const fatsCircle = document.getElementById('fats-circle');
 
-        if (proteinsCircle) proteinsCircle.textContent = p > 0 ? `${p}g` : 'P';
-        if (carbsCircle) carbsCircle.textContent = c > 0 ? `${c}g` : 'C';
-        if (fatsCircle) fatsCircle.textContent = f > 0 ? `${f}g` : 'F';
+        if (proteinsCircle) proteinsCircle.textContent = p > 0 ? `${p}g` : 'B';
+        if (carbsCircle) carbsCircle.textContent = c > 0 ? `${c}g` : 'S';
+        if (fatsCircle) fatsCircle.textContent = f > 0 ? `${f}g` : 'T';
     }
 
     function loadMacrosForSelectedDate() {
@@ -299,8 +299,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const months = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
+        'Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen',
+        'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'
     ];
 
     const selected = parseDateKey(selectedDateKey);
@@ -322,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateSelectedDateText() {
         if (selectedDateDisplay) {
-            selectedDateDisplay.textContent = `Selected date: ${formatDateLabel(selectedDateKey)}`;
+            selectedDateDisplay.textContent = `Vybrané datum: ${formatDateLabel(selectedDateKey)}`;
         }
     }
 

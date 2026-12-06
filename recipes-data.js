@@ -1,249 +1,249 @@
 window.recipeCatalog = {
   mealPreviews: {
     breakfast: [
-      { title: 'Greek Yogurt Bowl', desc: 'Berries + oats + seeds', src: 'menu.png' },
-      { title: 'Egg Toast Plate', desc: 'Eggs + wholegrain toast', src: 'menu.png' },
-      { title: 'Protein Pancakes', desc: 'Oats + eggs + banana', src: 'menu.png' },
-      { title: 'Cottage Cheese Toast', desc: 'Cottage + tomato + toast', src: 'menu.png' }
+      { title: 'Miska s řeckým jogurtem', desc: 'Bobulové ovoce + ovesné vločky + semínka', src: 'menu.png' },
+      { title: 'Vejce s toustem', desc: 'Vejce + celozrnný toust', src: 'menu.png' },
+      { title: 'Proteinové palačinky', desc: 'Ovesné vločky + vejce + banán', src: 'menu.png' },
+      { title: 'Toust s cottage sýrem', desc: 'Cottage + rajče + toust', src: 'menu.png' }
     ],
     lunch: [
-      { title: 'Chicken Rice Bowl', desc: 'Chicken + rice + vegetables', src: 'menu.png' },
-      { title: 'Tuna Pasta Salad', desc: 'Tuna + pasta + greens', src: 'menu.png' },
-      { title: 'Turkey Wrap', desc: 'Turkey + tortilla + veggies', src: 'menu.png' },
-      { title: 'Beef Quinoa Plate', desc: 'Lean beef + quinoa + salad', src: 'menu.png' }
+      { title: 'Kuřecí miska s rýží', desc: 'Kuře + rýže + zelenina', src: 'menu.png' },
+      { title: 'Těstovinový salát s tuňákem', desc: 'Tuňák + těstoviny + listová zelenina', src: 'menu.png' },
+      { title: 'Krůtí wrap', desc: 'Krůta + tortilla + zelenina', src: 'menu.png' },
+      { title: 'Hovězí s quinoou', desc: 'Libové hovězí + quinoa + salát', src: 'menu.png' }
     ],
     dinner: [
-      { title: 'Salmon & Potatoes', desc: 'Salmon + potatoes + salad', src: 'menu.png' },
-      { title: 'Turkey Stir-Fry', desc: 'Turkey + mixed vegetables', src: 'menu.png' },
-      { title: 'Chicken Couscous', desc: 'Chicken + couscous + broccoli', src: 'menu.png' },
-      { title: 'Shrimp Rice Pan', desc: 'Shrimp + rice + peppers', src: 'menu.png' }
+      { title: 'Losos s bramborami', desc: 'Losos + brambory + salát', src: 'menu.png' },
+      { title: 'Restovaná krůta se zeleninou', desc: 'Krůta + zeleninová směs', src: 'menu.png' },
+      { title: 'Kuře s kuskusem', desc: 'Kuře + kuskus + brokolice', src: 'menu.png' },
+      { title: 'Krevety s rýží na pánvi', desc: 'Krevety + rýže + paprika', src: 'menu.png' }
     ]
   },
   recipeLibrary: {
     breakfast: [
       {
-        title: 'Greek Yogurt Bowl',
+        title: 'Miska s řeckým jogurtem',
         image: 'menu.png',
         cookingTime: 8,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 420,
         protein: 28,
         ingredients: [
-          { name: 'Greek yogurt', amount: '200 g' },
-          { name: 'Oats', amount: '40 g' },
-          { name: 'Berries', amount: '80 g' },
-          { name: 'Chia seeds', amount: '10 g' }
+          { name: 'Řecký jogurt', amount: '200 g' },
+          { name: 'Ovesné vločky', amount: '40 g' },
+          { name: 'Bobulové ovoce', amount: '80 g' },
+          { name: 'Chia semínka', amount: '10 g' }
         ],
         instructions: [
-          'Add yogurt to a bowl and mix in oats.',
-          'Top with berries and chia seeds.',
-          'Let it rest for 5 minutes and serve.'
+          'Jogurt dejte do misky a vmíchejte vločky.',
+          'Navrch přidejte ovoce a chia semínka.',
+          'Nechte 5 minut odpočinout a podávejte.'
         ]
       },
       {
-        title: 'Egg Toast Plate',
+        title: 'Vejce s toustem',
         image: 'menu.png',
         cookingTime: 12,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 470,
         protein: 30,
         ingredients: [
-          { name: 'Eggs', amount: '3 pcs' },
-          { name: 'Wholegrain toast', amount: '2 slices' },
-          { name: 'Avocado', amount: '70 g' }
+          { name: 'Vejce', amount: '3 ks' },
+          { name: 'Celozrnný toust', amount: '2 plátky' },
+          { name: 'Avokádo', amount: '70 g' }
         ],
         instructions: [
-          'Cook eggs on a non-stick pan.',
-          'Toast bread and spread avocado.',
-          'Serve eggs over toast.'
+          'Vejce připravte na nepřilnavé pánvi.',
+          'Opečte chléb a potřete ho avokádem.',
+          'Vejce podávejte na toustu.'
         ]
       },
       {
-        title: 'Protein Pancakes',
+        title: 'Proteinové palačinky',
         image: 'menu.png',
         cookingTime: 15,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 510,
         protein: 32,
         ingredients: [
-          { name: 'Oats', amount: '60 g' },
-          { name: 'Eggs', amount: '2 pcs' },
-          { name: 'Banana', amount: '1 medium' },
-          { name: 'Greek yogurt', amount: '120 g' }
+          { name: 'Ovesné vločky', amount: '60 g' },
+          { name: 'Vejce', amount: '2 ks' },
+          { name: 'Banán', amount: '1 středně velký' },
+          { name: 'Řecký jogurt', amount: '120 g' }
         ],
         instructions: [
-          'Blend oats, eggs, and banana into a batter.',
-          'Cook pancakes on a lightly oiled pan.',
-          'Serve with yogurt on top.'
+          'Vločky, vejce a banán rozmixujte na těsto.',
+          'Palačinky smažte na lehce vymazané pánvi.',
+          'Podávejte s jogurtem navrchu.'
         ]
       },
       {
-        title: 'Cottage Cheese Toast',
+        title: 'Toust s cottage sýrem',
         image: 'menu.png',
         cookingTime: 10,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 430,
         protein: 29,
         ingredients: [
-          { name: 'Wholegrain toast', amount: '2 slices' },
-          { name: 'Cottage cheese', amount: '170 g' },
-          { name: 'Tomato', amount: '1 medium' },
-          { name: 'Olive oil', amount: '1 tsp' }
+          { name: 'Celozrnný toust', amount: '2 plátky' },
+          { name: 'Cottage sýr', amount: '170 g' },
+          { name: 'Rajče', amount: '1 středně velký' },
+          { name: 'Olivový olej', amount: '1 lžička' }
         ],
         instructions: [
-          'Toast the bread slices.',
-          'Top with cottage cheese and sliced tomato.',
-          'Season and drizzle olive oil.'
+          'Opečte plátky chleba.',
+          'Navrch dejte cottage sýr a nakrájené rajče.',
+          'Ochuťte a pokapejte olivovým olejem.'
         ]
       }
     ],
     lunch: [
       {
-        title: 'Chicken Rice Bowl',
+        title: 'Kuřecí miska s rýží',
         image: 'menu.png',
         cookingTime: 25,
-        difficulty: 'Medium',
+        difficulty: 'Středně náročné',
         kcal: 690,
         protein: 48,
         ingredients: [
-          { name: 'Chicken breast', amount: '180 g' },
-          { name: 'Cooked rice', amount: '180 g' },
-          { name: 'Mixed vegetables', amount: '150 g' }
+          { name: 'Kuřecí prsa', amount: '180 g' },
+          { name: 'Vařená rýže', amount: '180 g' },
+          { name: 'Zeleninová směs', amount: '150 g' }
         ],
         instructions: [
-          'Season and sear chicken until cooked through.',
-          'Stir-fry vegetables for 4-5 minutes.',
-          'Plate with rice and sliced chicken.'
+          'Kuře okořeňte a opečte, až bude propečené.',
+          'Zeleninu restujte 4–5 minut.',
+          'Servírujte s rýží a nakrájeným kuřetem.'
         ]
       },
       {
-        title: 'Tuna Pasta Salad',
+        title: 'Těstovinový salát s tuňákem',
         image: 'menu.png',
         cookingTime: 20,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 610,
         protein: 38,
         ingredients: [
-          { name: 'Wholegrain pasta', amount: '90 g dry' },
-          { name: 'Tuna', amount: '120 g' },
-          { name: 'Greek yogurt dressing', amount: '60 g' }
+          { name: 'Celozrnné těstoviny', amount: '90 g (suché)' },
+          { name: 'Tuňák', amount: '120 g' },
+          { name: 'Dresink z řeckého jogurtu', amount: '60 g' }
         ],
         instructions: [
-          'Cook pasta and let it cool slightly.',
-          'Mix tuna with yogurt dressing.',
-          'Combine and season to taste.'
+          'Uvařte těstoviny a nechte je trochu vychladnout.',
+          'Tuňáka smíchejte s jogurtovým dresinkem.',
+          'Vše promíchejte a dochuťte podle chuti.'
         ]
       },
       {
-        title: 'Turkey Wrap',
+        title: 'Krůtí wrap',
         image: 'menu.png',
         cookingTime: 18,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 580,
         protein: 41,
         ingredients: [
-          { name: 'Wholegrain tortilla', amount: '1 large' },
-          { name: 'Turkey breast', amount: '150 g' },
-          { name: 'Mixed salad', amount: '80 g' },
-          { name: 'Yogurt sauce', amount: '50 g' }
+          { name: 'Celozrnná tortilla', amount: '1 velká' },
+          { name: 'Krůtí prsa', amount: '150 g' },
+          { name: 'Míchaný salát', amount: '80 g' },
+          { name: 'Jogurtová omáčka', amount: '50 g' }
         ],
         instructions: [
-          'Cook turkey strips until done.',
-          'Fill tortilla with turkey, salad, and sauce.',
-          'Roll tightly and slice in half.'
+          'Krůtí nudličky opečte dohotova.',
+          'Tortillu naplňte krůtím masem, salátem a omáčkou.',
+          'Pevně zarolujte a rozkrojte napůl.'
         ]
       },
       {
-        title: 'Beef Quinoa Plate',
+        title: 'Hovězí s quinoou',
         image: 'menu.png',
         cookingTime: 30,
-        difficulty: 'Medium',
+        difficulty: 'Středně náročné',
         kcal: 720,
         protein: 50,
         ingredients: [
-          { name: 'Lean beef', amount: '180 g' },
-          { name: 'Cooked quinoa', amount: '170 g' },
-          { name: 'Roasted vegetables', amount: '180 g' }
+          { name: 'Libové hovězí', amount: '180 g' },
+          { name: 'Vařená quinoa', amount: '170 g' },
+          { name: 'Pečená zelenina', amount: '180 g' }
         ],
         instructions: [
-          'Sear beef to preferred doneness.',
-          'Warm quinoa and roast vegetables.',
-          'Serve beef sliced over quinoa with vegetables.'
+          'Hovězí opečte do požadovaného propečení.',
+          'Ohřejte quinou a upečte zeleninu.',
+          'Nakrájené hovězí podávejte na quinoe se zeleninou.'
         ]
       }
     ],
     dinner: [
       {
-        title: 'Salmon and Potatoes',
+        title: 'Losos s bramborami',
         image: 'menu.png',
         cookingTime: 28,
-        difficulty: 'Medium',
+        difficulty: 'Středně náročné',
         kcal: 640,
         protein: 42,
         ingredients: [
-          { name: 'Salmon fillet', amount: '170 g' },
-          { name: 'Potatoes', amount: '220 g' },
-          { name: 'Leafy salad', amount: '80 g' }
+          { name: 'Filet z lososa', amount: '170 g' },
+          { name: 'Brambory', amount: '220 g' },
+          { name: 'Listový salát', amount: '80 g' }
         ],
         instructions: [
-          'Bake salmon for 15-18 minutes.',
-          'Boil or roast potatoes until tender.',
-          'Serve with fresh salad.'
+          'Lososa pečte 15–18 minut.',
+          'Brambory uvařte nebo upečte domětka.',
+          'Podávejte s čerstvým salátem.'
         ]
       },
       {
-        title: 'Turkey Stir-Fry',
+        title: 'Restovaná krůta se zeleninou',
         image: 'menu.png',
         cookingTime: 22,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 560,
         protein: 44,
         ingredients: [
-          { name: 'Turkey strips', amount: '180 g' },
-          { name: 'Mixed vegetables', amount: '200 g' },
-          { name: 'Olive oil', amount: '1 tbsp' }
+          { name: 'Krůtí nudličky', amount: '180 g' },
+          { name: 'Zeleninová směs', amount: '200 g' },
+          { name: 'Olivový olej', amount: '1 lžíce' }
         ],
         instructions: [
-          'Heat oil and cook turkey until golden.',
-          'Add vegetables and stir-fry 5-6 minutes.',
-          'Season and serve warm.'
+          'Rozehřejte olej a krůtu opečte dozlatova.',
+          'Přidejte zeleninu a restujte 5–6 minut.',
+          'Ochuťte a podávejte teplé.'
         ]
       },
       {
-        title: 'Chicken Couscous',
+        title: 'Kuře s kuskusem',
         image: 'menu.png',
         cookingTime: 24,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 590,
         protein: 46,
         ingredients: [
-          { name: 'Chicken breast', amount: '170 g' },
-          { name: 'Couscous', amount: '85 g dry' },
-          { name: 'Broccoli', amount: '150 g' }
+          { name: 'Kuřecí prsa', amount: '170 g' },
+          { name: 'Kuskus', amount: '85 g (suchý)' },
+          { name: 'Brokolice', amount: '150 g' }
         ],
         instructions: [
-          'Cook couscous according to package instructions.',
-          'Pan-sear chicken and steam broccoli.',
-          'Serve together and season with herbs.'
+          'Kuskus připravte podle návodu na obalu.',
+          'Kuře opečte na pánvi a brokolici uvařte v páře.',
+          'Podávejte společně a dochuťte bylinkami.'
         ]
       },
       {
-        title: 'Shrimp Rice Pan',
+        title: 'Krevety s rýží na pánvi',
         image: 'menu.png',
         cookingTime: 20,
-        difficulty: 'Easy',
+        difficulty: 'Snadné',
         kcal: 540,
         protein: 39,
         ingredients: [
-          { name: 'Shrimp', amount: '180 g' },
-          { name: 'Cooked rice', amount: '170 g' },
-          { name: 'Bell peppers', amount: '120 g' },
-          { name: 'Garlic', amount: '1 clove' }
+          { name: 'Krevety', amount: '180 g' },
+          { name: 'Vařená rýže', amount: '170 g' },
+          { name: 'Paprika', amount: '120 g' },
+          { name: 'Česnek', amount: '1 stroužek' }
         ],
         instructions: [
-          'Saute garlic and shrimp for 2-3 minutes.',
-          'Add peppers and cook until softened.',
-          'Mix in rice, heat through, and serve.'
+          'Česnek a krevety orestujte 2–3 minuty.',
+          'Přidejte papriku a duste, dokud nezměkne.',
+          'Vmíchejte rýži, prohřejte a podávejte.'
         ]
       }
     ]

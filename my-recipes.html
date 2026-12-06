@@ -9,15 +9,26 @@
 </head>
 <body>
 
+<header class="app-header">
+        <div class="app-header-inner">
+            <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
+            <span class="step-chip">Moje recepty</span>
+        </div>
+    </header>
+    <nav class="app-top-nav" aria-label="Hlavní stránky">
+        <a href="menu.html">Jídelníček</a>
+        <a href="addfood.html">Přidat jídlo</a>
+        <a href="choosemeal.html">Vybrat jídlo</a>
+        <a href="recipe.html">Recepty</a>
+        <a href="my-recipes.html" aria-current="page">Moje recepty</a>
+        <a href="my-planner.html">Denní plán</a>
+        <a href="my-calendar.html">Kalendář</a>
+    </nav>
+
+<main class="my-page">
+
 <h1>Moje recepty</h1>
 
-<nav>
-    <a href="menu.html">CalorieTracker</a>
-    &nbsp;|&nbsp;
-    <a href="my-planner.html">Denní plán</a>
-    &nbsp;|&nbsp;
-    <a href="my-calendar.html">Kalendář</a>
-</nav>
 
 <!-- GitHub nastavení -->
 <div class="form-container" id="github-settings">
@@ -32,7 +43,7 @@
             <strong>Jak ho získat:</strong> GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → New token → vyber repozitář → oprávnění <em>Contents: Read and Write</em>.
         </p>
         <div style="display:flex; gap:10px; align-items:center">
-            <input id="github-token-input" type="password" placeholder="github_pat_..." style="flex:1; margin:0">
+            <input id="github-token-input" aria-label="GitHub token" autocomplete="off" type="password" placeholder="github_pat_..." style="flex:1; margin:0">
             <button id="github-save-token-btn" style="width:auto; padding:10px 18px">Připojit</button>
             <button id="github-clear-token-btn" style="width:auto; padding:10px 18px; background: rgba(255,255,255,0.15); box-shadow:none">Odpojit</button>
         </div>
@@ -43,21 +54,21 @@
 <!-- Přidat recept -->
 <div class="form-container">
     <h2>Přidat nový recept</h2>
-    <input id="title" type="text" placeholder="Název receptu">
-    <select id="category">
+    <input id="title" aria-label="Název receptu" type="text" placeholder="Název receptu">
+    <select id="category" aria-label="Kategorie">
         <option value="snidane">Snídaně</option>
         <option value="obed">Oběd</option>
         <option value="svacina">Svačina</option>
         <option value="vecere">Večeře</option>
     </select>
-    <textarea id="ingredients" placeholder="Ingredience (každá na nový řádek, formát: Název: množství g)"></textarea>
-    <textarea id="instructions" placeholder="Postup přípravy"></textarea>
+    <textarea id="ingredients" aria-label="Ingredience" placeholder="Ingredience (každá na nový řádek, formát: Název: množství g)"></textarea>
+    <textarea id="instructions" aria-label="Postup přípravy" placeholder="Postup přípravy"></textarea>
     <button id="addBtn">Přidat recept</button>
     <p id="save-status" style="text-align:center; font-size:13px; min-height:18px; margin:6px 0 0 0"></p>
 </div>
 
 <div class="search-container">
-    <input id="search-input" type="text" placeholder="🔍 Hledat recept...">
+    <input id="search-input" aria-label="Hledat recept" type="text" placeholder="🔍 Hledat recept...">
 </div>
 
 <h2>Snídaně</h2>
@@ -71,6 +82,8 @@
 
 <h2>Večeře</h2>
 <div id="vecere" class="recipe-list"></div>
+
+</main>
 
 <script src="my-nutrition.js"></script>
 <script src="my-github-storage.js"></script>

@@ -130,6 +130,74 @@ body::before {
   text-decoration: none;
 }
 
+.app-top-nav a[aria-current="page"] {
+  background: var(--kt-green);
+  border-color: var(--kt-green);
+  color: var(--kt-white);
+}
+
+/* === Shared app header (Menu, Add Food, Recipes, Moje recepty…) === */
+header.app-header {
+  display: block;
+  height: auto;
+  padding: 0;
+  text-align: left;
+}
+
+.app-header-inner {
+  max-width: 1180px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--kt-gap-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--kt-gap);
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--kt-text);
+  text-decoration: none;
+}
+
+.app-brand:hover {
+  color: var(--kt-green-dark);
+  text-decoration: none;
+}
+
+.app-brand .logo {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 680px) {
+  .app-header-inner {
+    min-height: 56px;
+    padding: 0 var(--kt-gap);
+  }
+
+  .app-brand {
+    font-size: 1rem;
+  }
+
+  .app-top-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .app-top-nav a {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
 img,
 svg,
 canvas,

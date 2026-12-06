@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="ui-kit.css">
-    <title>Add Food</title>
+    <title>Přidat jídlo</title>
     <link rel="stylesheet" href="extendedmenu.css">
 </head>
 <body>
-    <header></header>
-    <nav class="app-top-nav" aria-label="Main pages">
-        <a href="menu.html">Meal Plan</a>
-        <a href="addfood.html">Add Food</a>
-        <a href="choosemeal.html">Choose Meal</a>
-        <a href="recipe.html">Recipes</a>
+    <header class="app-header">
+        <div class="app-header-inner">
+            <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
+            <span class="step-chip">Přidat jídlo</span>
+        </div>
+    </header>
+    <nav class="app-top-nav" aria-label="Hlavní stránky">
+        <a href="menu.html">Jídelníček</a>
+        <a href="addfood.html">Přidat jídlo</a>
+        <a href="choosemeal.html">Vybrat jídlo</a>
+        <a href="recipe.html">Recepty</a>
         <a href="my-recipes.html">Moje recepty</a>
+        <a href="my-planner.html">Denní plán</a>
+        <a href="my-calendar.html">Kalendář</a>
     </nav>
     <main>
-        <h2>Add Food</h2>
+        <h2>Přidat jídlo</h2>
         <div class="result-container">
             <!-- Breakfast -->
             <div class="result-item">
                 <div class="result-title-box" onclick="toggleDropdown('breakfastDropdown')">
-                    <div class="result-title">Breakfast</div>
+                    <div class="result-title">Snídaně</div>
                     <span id="breakfastDisplay">306 Kcal</span>
                     <button class="plus-button" onclick="event.stopPropagation(); showDropdown('breakfastDropdown')">+</button>
                 </div>
@@ -31,15 +38,15 @@
                 </div>
                 <div class="dropdown" id="breakfastDropdown">
                     <div class="dropdown-input">
-                        <input type="text" id="breakfastInput" placeholder="Enter food item">
-                        <button onclick="showQuantityInput('breakfastDetails', 'breakfastInput', 'breakfastDropdown')">Add Food</button>
+                        <input type="text" id="breakfastInput" aria-label="Potravina ke snídani" placeholder="Zadejte potravinu">
+                        <button onclick="showQuantityInput('breakfastDetails', 'breakfastInput', 'breakfastDropdown')">Přidat jídlo</button>
                     </div>
                 </div>
             </div>
             <!-- Snack -->
             <div class="result-item">
                 <div class="result-title-box" onclick="toggleDropdown('snack1Dropdown')">
-                    <div class="result-title">Snack</div>
+                    <div class="result-title">Svačina</div>
                     <span id="snack1Display">306 Kcal</span>
                     <button class="plus-button" onclick="event.stopPropagation(); showDropdown('snack1Dropdown')">+</button>
                 </div>
@@ -48,15 +55,15 @@
                 </div>
                 <div class="dropdown" id="snack1Dropdown">
                     <div class="dropdown-input">
-                        <input type="text" id="snack1Input" placeholder="Enter food item">
-                        <button onclick="showQuantityInput('snack1Details', 'snack1Input', 'snack1Dropdown')">Add Food</button>
+                        <input type="text" id="snack1Input" aria-label="Potravina ke svačině" placeholder="Zadejte potravinu">
+                        <button onclick="showQuantityInput('snack1Details', 'snack1Input', 'snack1Dropdown')">Přidat jídlo</button>
                     </div>
                 </div>
             </div>
             <!-- Lunch -->
             <div class="result-item">
                 <div class="result-title-box" onclick="toggleDropdown('lunchDropdown')">
-                    <div class="result-title">Lunch</div>
+                    <div class="result-title">Oběd</div>
                     <span id="lunchDisplay">306 Kcal</span>
                     <button class="plus-button" onclick="event.stopPropagation(); showDropdown('lunchDropdown')">+</button>
                 </div>
@@ -65,15 +72,15 @@
                 </div>
                 <div class="dropdown" id="lunchDropdown">
                     <div class="dropdown-input">
-                        <input type="text" id="lunchInput" placeholder="Enter food item">
-                        <button onclick="showQuantityInput('lunchDetails', 'lunchInput', 'lunchDropdown')">Add Food</button>
+                        <input type="text" id="lunchInput" aria-label="Potravina k obědu" placeholder="Zadejte potravinu">
+                        <button onclick="showQuantityInput('lunchDetails', 'lunchInput', 'lunchDropdown')">Přidat jídlo</button>
                     </div>
                 </div>
             </div>
             <!-- Dinner -->
             <div class="result-item">
                 <div class="result-title-box" onclick="toggleDropdown('dinnerDropdown')">
-                    <div class="result-title">Dinner</div>
+                    <div class="result-title">Večeře</div>
                     <span id="dinnerDisplay">306 Kcal</span>
                     <button class="plus-button" onclick="event.stopPropagation(); showDropdown('dinnerDropdown')">+</button>
                 </div>
@@ -82,14 +89,14 @@
                 </div>
                 <div class="dropdown" id="dinnerDropdown">
                     <div class="dropdown-input">
-                        <input type="text" id="dinnerInput" placeholder="Enter food item">
-                        <button onclick="showQuantityInput('dinnerDetails', 'dinnerInput', 'dinnerDropdown')">Add Food</button>
+                        <input type="text" id="dinnerInput" aria-label="Potravina k večeři" placeholder="Zadejte potravinu">
+                        <button onclick="showQuantityInput('dinnerDetails', 'dinnerInput', 'dinnerDropdown')">Přidat jídlo</button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="button-container">
-            <button type="button" class="btn" onclick="location.href='addfood.html'">Next</button>
+            <button type="button" class="btn" onclick="location.href='addfood.html'">Další</button>
         </div>
         <script src="extendedmenu.js"></script>
     </main>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="ui-kit.css">
-    <title>CalorieTracker - Daily Portions</title>
+    <title>CalorieTracker – Porce na den</title>
     <link rel="stylesheet" href="styles-intro.css">
     <link rel="stylesheet" href="styles-input.css">
     <link rel="stylesheet" href="styles-advanced.css">
@@ -15,8 +15,8 @@
 <body>
     <header>
         <h1>
-            CalorieTracker - Daily Portions
-            <span class="step-chip">Plan</span>
+            CalorieTracker – Porce na den
+            <span class="step-chip">Plán</span>
         </h1>
     </header>
     <main>
@@ -24,11 +24,11 @@
             <!-- Portion results will be rendered here -->
         </div>
         <div class="button-container">
-            <button type="button" class="btn" onclick="goToMacronutrientsDay()">Continue</button>
+            <button type="button" class="btn" onclick="goToMacronutrientsDay()">Pokračovat</button>
         </div>
     </main>
     <footer>
-        <p>&copy; Visit my Portfolio <a href="https://veronikaobrtelova.netlify.app/" target="_blank">website</a>.</p>
+        <p>&copy; Navštivte mé portfolio <a href="https://veronikaobrtelova.netlify.app/" target="_blank">web</a>.</p>
     </footer>
     <script>
         function getQueryParams() {
@@ -65,11 +65,11 @@
             const totalCalories = getTotalCalories(params);
 
             const meals = [
-                { name: 'Breakfast', ratio: 0.21 },
-                { name: 'Snack 1', ratio: 0.13 },
-                { name: 'Lunch', ratio: 0.27 },
-                { name: 'Snack 2', ratio: 0.18 },
-                { name: 'Dinner', ratio: 0.20 }
+                { name: 'Snídaně', ratio: 0.21 },
+                { name: 'Dopolední svačina', ratio: 0.13 },
+                { name: 'Oběd', ratio: 0.27 },
+                { name: 'Odpolední svačina', ratio: 0.18 },
+                { name: 'Večeře', ratio: 0.20 }
             ];
 
             let portionsHtml = '';
@@ -77,9 +77,9 @@
                 const mealCalories = totalCalories * meal.ratio;
 
                 portionsHtml += `
-                    <div class="result-item" title="${meal.name} intake">
+                    <div class="result-item" title="${meal.name} – příjem">
                         <h2>${meal.name}</h2>
-                        <p>Calories: ${mealCalories.toFixed(2)} kcal</p>
+                        <p>Kalorie: ${mealCalories.toFixed(0)} kcal</p>
                     </div>
                 `;
             });

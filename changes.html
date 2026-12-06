@@ -5,28 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="ui-kit.css">
     <link rel="stylesheet" href="signup.css">
-    <title>Profile Changes</title>
+    <title>Úprava profilu</title>
 </head>
 <body>
     <div class="container">
-        <h2>Change Profile</h2>
+        <h2>Úprava profilu</h2>
         <form action="/profile/change" method="POST">
-            <label for="name">User Name:</label>
+            <label for="name">Uživatelské jméno:</label>
             <input type="text" id="name" name="name" required>
 
-            <label for="email">Email:</label>
+            <label for="email">E-mail:</label>
             <input type="email" id="email" name="email" required>
 
-            <label for="password">Password:</label>
+            <label for="password">Heslo:</label>
             <input type="password" id="password" name="password">
 
-            <label for="phone">Phone:</label>
+            <label for="phone">Telefon:</label>
             <input type="tel" id="phone" name="phone">
 
-            <input type="submit" value="Save Changes">
+            <input type="submit" value="Uložit změny">
         </form>
         <div class="back-to-profile">
-            <p><a href="notification.html">Back to Notifications</a></p>
+            <p><a href="notification.html">Zpět do nastavení</a></p>
         </div>
     </div>
 </body>

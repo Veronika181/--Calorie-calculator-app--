@@ -3,49 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Food</title>
+    <title>Přidat jídlo</title>
     <link rel="stylesheet" href="ui-kit.css">
     <link rel="stylesheet" href="addfood.css">
 </head>
 <body>
-    <header class="diary-header">
-        <div class="header-inner">
-            <h1>Add Food</h1>
-            <span class="step-chip">MEAL BUILDER</span>
+    <header class="app-header">
+        <div class="app-header-inner">
+            <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
+            <span class="step-chip">Skladba jídel</span>
         </div>
     </header>
-    <nav class="app-top-nav" aria-label="Main pages">
-        <a href="menu.html">Meal Plan</a>
-        <a href="addfood.html">Add Food</a>
-        <a href="choosemeal.html">Choose Meal</a>
-        <a href="recipe.html">Recipes</a>
+    <nav class="app-top-nav" aria-label="Hlavní stránky">
+        <a href="menu.html">Jídelníček</a>
+        <a href="addfood.html" aria-current="page">Přidat jídlo</a>
+        <a href="choosemeal.html">Vybrat jídlo</a>
+        <a href="recipe.html">Recepty</a>
         <a href="my-recipes.html">Moje recepty</a>
+        <a href="my-planner.html">Denní plán</a>
+        <a href="my-calendar.html">Kalendář</a>
     </nav>
     <main class="addfood-page">
         <section class="page-intro">
-            <p class="active-date">Active day: <strong id="active-date-label"></strong></p>
+            <p class="active-date">Aktivní den: <strong id="active-date-label"></strong></p>
         </section>
 
         <!-- Meal tabs -->
         <nav class="meal-tabs" role="tablist">
             <button type="button" class="meal-tab active" role="tab" data-meal="breakfast">
                 <span class="tab-icon">☀️</span>
-                <span class="tab-label">Breakfast</span>
+                <span class="tab-label">Snídaně</span>
                 <span class="tab-kcal" id="breakfastDisplay">0 Kcal</span>
             </button>
             <button type="button" class="meal-tab" role="tab" data-meal="snack1">
                 <span class="tab-icon">🍎</span>
-                <span class="tab-label">Snack</span>
+                <span class="tab-label">Svačina</span>
                 <span class="tab-kcal" id="snack1Display">0 Kcal</span>
             </button>
             <button type="button" class="meal-tab" role="tab" data-meal="lunch">
                 <span class="tab-icon">🥗</span>
-                <span class="tab-label">Lunch</span>
+                <span class="tab-label">Oběd</span>
                 <span class="tab-kcal" id="lunchDisplay">0 Kcal</span>
             </button>
             <button type="button" class="meal-tab" role="tab" data-meal="dinner">
                 <span class="tab-icon">🍽️</span>
-                <span class="tab-label">Dinner</span>
+                <span class="tab-label">Večeře</span>
                 <span class="tab-kcal" id="dinnerDisplay">0 Kcal</span>
             </button>
         </nav>
@@ -53,44 +55,44 @@
         <!-- Meal panels -->
         <div class="meal-panel active" id="panel-breakfast">
             <div class="panel-add-row">
-                <input type="text" id="breakfastInput" placeholder="e.g. Oatmeal 350 kcal">
-                <button type="button" class="btn-add" onclick="addFoodItem('breakfastDetails','breakfastInput')">Add</button>
+                <input type="text" id="breakfastInput" aria-label="Jídlo ke snídani" placeholder="např. Ovesná kaše 350 kcal">
+                <button type="button" class="btn-add" onclick="addFoodItem('breakfastDetails','breakfastInput')">Přidat</button>
             </div>
             <div class="food-list" id="breakfastDetails"></div>
         </div>
 
         <div class="meal-panel" id="panel-snack1">
             <div class="panel-add-row">
-                <input type="text" id="snack1Input" placeholder="e.g. Banana 95 kcal">
-                <button type="button" class="btn-add" onclick="addFoodItem('snack1Details','snack1Input')">Add</button>
+                <input type="text" id="snack1Input" aria-label="Jídlo ke svačině" placeholder="např. Banán 95 kcal">
+                <button type="button" class="btn-add" onclick="addFoodItem('snack1Details','snack1Input')">Přidat</button>
             </div>
             <div class="food-list" id="snack1Details"></div>
         </div>
 
         <div class="meal-panel" id="panel-lunch">
             <div class="panel-add-row">
-                <input type="text" id="lunchInput" placeholder="e.g. Chicken salad 480 kcal">
-                <button type="button" class="btn-add" onclick="addFoodItem('lunchDetails','lunchInput')">Add</button>
+                <input type="text" id="lunchInput" aria-label="Jídlo k obědu" placeholder="např. Kuřecí salát 480 kcal">
+                <button type="button" class="btn-add" onclick="addFoodItem('lunchDetails','lunchInput')">Přidat</button>
             </div>
             <div class="food-list" id="lunchDetails"></div>
         </div>
 
         <div class="meal-panel" id="panel-dinner">
             <div class="panel-add-row">
-                <input type="text" id="dinnerInput" placeholder="e.g. Pasta 600 kcal">
-                <button type="button" class="btn-add" onclick="addFoodItem('dinnerDetails','dinnerInput')">Add</button>
+                <input type="text" id="dinnerInput" aria-label="Jídlo k večeři" placeholder="např. Těstoviny 600 kcal">
+                <button type="button" class="btn-add" onclick="addFoodItem('dinnerDetails','dinnerInput')">Přidat</button>
             </div>
             <div class="food-list" id="dinnerDetails"></div>
         </div>
 
         <!-- Totals bar -->
         <div class="totals-bar">
-            <span>Total today: <strong id="daily-total">0 Kcal</strong></span>
+            <span>Celkem dnes: <strong id="daily-total">0 Kcal</strong></span>
         </div>
 
         <div class="actions-grid">
-            <button type="button" class="btn" onclick="saveFoodEntries()">Save</button>
-            <button type="button" class="btn" onclick="location.href='choosemeal.html'">Next</button>
+            <button type="button" class="btn" onclick="saveFoodEntries()">Uložit</button>
+            <button type="button" class="btn" onclick="location.href='choosemeal.html'">Další</button>
         </div>
     </main>
     <script src="addfood.js"></script>

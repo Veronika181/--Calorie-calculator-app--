@@ -1,6 +1,7 @@
 let currentRecipeIndex = 0;
 let currentMealType = "breakfast";
 let currentRecipes = [];
+const MEAL_LABELS = { breakfast: 'Snídaně', lunch: 'Oběd', dinner: 'Večeře' };
 const recipeLibrary = (window.recipeCatalog && window.recipeCatalog.recipeLibrary) || {};
 
 function getSelectedMealType() {
@@ -13,8 +14,8 @@ function getSelectedMealType() {
 }
 
 function updateNavButtons() {
-    const prevBtn = document.querySelector('.arrow-button[aria-label="Previous recipe"]');
-    const nextBtn = document.querySelector('.arrow-button[aria-label="Next recipe"]');
+    const prevBtn = document.querySelector('.arrow-button[aria-label="Předchozí recept"]');
+    const nextBtn = document.querySelector('.arrow-button[aria-label="Další recept"]');
     if (!prevBtn || !nextBtn) return;
 
     const hasMultiple = currentRecipes.length > 1;
@@ -37,11 +38,11 @@ function updateRecipe(recipe) {
     imageEl.src = recipe.image;
     imageEl.alt = recipe.title;
 
-    const mealLabel = currentMealType.charAt(0).toUpperCase() + currentMealType.slice(1);
+    const mealLabel = MEAL_LABELS[currentMealType] || currentMealType;
     metaEl.innerHTML = `
         <span>${mealLabel}</span>
         <span>${recipe.kcal} kcal</span>
-        <span>${recipe.protein} g protein</span>
+        <span>${recipe.protein} g bílkovin</span>
         <span>${recipe.cookingTime} min</span>
         <span>${recipe.difficulty}</span>
     `;
@@ -58,7 +59,7 @@ function updateRecipe(recipe) {
         .join('');
 
     instructionEl.innerHTML = `
-        <p><strong>Instructions:</strong></p>
+        <p><strong>Postup:</strong></p>
         ${recipe.instructions.map((step, index) => `<p>${index + 1}. ${step}</p>`).join('')}
     `;
 }
@@ -112,7 +113,7 @@ function addCurrentRecipeToPlan() {
     };
 
     localStorage.setItem('mealPlanRecipes', JSON.stringify(mealPlan));
-    setPlanStatus(`${recipe.title} saved to ${currentMealType} plan.`);
+    setPlanStatus(`${recipe.title} – uloženo do jídelníčku (${(MEAL_LABELS[currentMealType] || currentMealType).toLowerCase()}).`);
 }
 
 function openMealPlan() {
@@ -123,7 +124,7 @@ function initRecipes() {
     currentMealType = getSelectedMealType();
     currentRecipes = recipeLibrary[currentMealType] || recipeLibrary.breakfast || [];
     if (currentRecipes.length === 0) {
-        setPlanStatus('No recipes found. Please refresh or select another meal.');
+        setPlanStatus('Žádné recepty nenalezeny. Obnovte stránku nebo vyberte jiné jídlo.');
         return;
     }
     currentRecipeIndex = 0;
