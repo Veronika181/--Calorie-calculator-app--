@@ -17,7 +17,7 @@ function formatDateLabel(dateKey) {
     const date = new Date(year, month, day);
     if (Number.isNaN(date.getTime())) return dateKey;
 
-    return date.toLocaleDateString('en-GB', {
+    return date.toLocaleDateString('cs-CZ', {
         weekday: 'short',
         day: 'numeric',
         month: 'short',
@@ -142,7 +142,7 @@ function createFoodEntryElement(textValue, detailsId) {
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
     removeBtn.className = 'food-remove';
-    removeBtn.title = 'Remove';
+    removeBtn.title = 'Odebrat';
     removeBtn.textContent = '\xd7';
     removeBtn.addEventListener('click', () => {
         foodDiv.remove();
@@ -170,7 +170,7 @@ function saveFoodEntries() {
 
     // Keep legacy key in sync for compatibility with old code paths.
     localStorage.setItem('foodEntries', JSON.stringify(entries));
-    alert('Food entries saved for selected day.');
+    alert('Jídla pro vybraný den byla uložena.');
 }
 
 function loadSavedFoodEntries() {

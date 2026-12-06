@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="ui-kit.css">
-    <title>CalorieTracker - Macronutrient Ratios</title>
+    <title>CalorieTracker – Poměr makroživin</title>
 
     <link rel="stylesheet" href="ratioofmacronutrients.css">
     <link rel="stylesheet" href="styles-advanced.css">
@@ -19,30 +19,30 @@
 <body>
     <header>
         <h1>
-            <i class="fa-solid fa-chart-pie"></i> CalorieTracker - Macro Ratios
-            <span class="step-chip">Step 5 of 6</span>
+            <i class="fa-solid fa-chart-pie"></i> CalorieTracker – Poměr makroživin
+            <span class="step-chip">Krok 5 z 6</span>
         </h1>
     </header>
 
     <main>
         <div class="section card-3d">
 
-            <h2 class="result-title">Set Your Macronutrient Ratios</h2>
+            <h2 class="result-title">Nastavte poměr makroživin</h2>
 
             <div class="macro-inputs">
 
                 <div class="macro-group">
-                    <label for="protein">Protein (%)</label>
+                    <label for="protein">Bílkoviny (%)</label>
                     <input type="number" id="protein" min="0" max="100" value="30">
                 </div>
 
                 <div class="macro-group">
-                    <label for="carbs">Carbs (%)</label>
+                    <label for="carbs">Sacharidy (%)</label>
                     <input type="number" id="carbs" min="0" max="100" value="40">
                 </div>
 
                 <div class="macro-group">
-                    <label for="fat">Fat (%)</label>
+                    <label for="fat">Tuky (%)</label>
                     <input type="number" id="fat" min="0" max="100" value="30">
                 </div>
 
@@ -53,7 +53,7 @@
             <!-- Calculate -->
             <div class="button-container">
                 <button class="btn btn-calculate" onclick="calculateMacros()">
-                    <i class="fa-solid fa-calculator"></i> Calculate
+                    <i class="fa-solid fa-calculator"></i> Spočítat
                 </button>
             </div>
 
@@ -63,14 +63,14 @@
             <!-- Back -->
             <div class="button-container">
                 <button class="btn" onclick="window.history.back()">
-                    <i class="fa-solid fa-arrow-left"></i> Back
+                    <i class="fa-solid fa-arrow-left"></i> Zpět
                 </button>
             </div>
 
             <!-- Next (bottom/final action) -->
             <div class="button-container button-container-bottom" style="margin-bottom: 2rem;">
                 <button class="btn" onclick="resultRatioOfMacronutrients()">
-                    <i class="fa-solid fa-arrow-right"></i> Continue
+                    <i class="fa-solid fa-arrow-right"></i> Pokračovat
                 </button>
             </div>
 

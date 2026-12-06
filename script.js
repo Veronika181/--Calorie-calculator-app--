@@ -79,7 +79,7 @@ function saveInputDraft() {
         gender
     });
 
-    setInlineMessage('inputDraftInfo', 'Draft saved automatically.');
+    setInlineMessage('inputDraftInfo', 'Údaje se průběžně ukládají.');
 }
 
 function validateInputForm() {
@@ -94,22 +94,22 @@ function validateInputForm() {
     const gender = localStorage.getItem('gender');
 
     if (!gender) {
-        setInlineMessage('inputValidation', 'Please select your gender.');
+        setInlineMessage('inputValidation', 'Vyberte prosím pohlaví.');
         return { ok: false };
     }
 
     if (!Number.isFinite(height) || height < 120 || height > 230) {
-        setInlineMessage('inputValidation', 'Height must be between 120 and 230 cm.');
+        setInlineMessage('inputValidation', 'Výška musí být mezi 120 a 230 cm.');
         return { ok: false };
     }
 
     if (!Number.isFinite(weight) || weight < 35 || weight > 250) {
-        setInlineMessage('inputValidation', 'Weight must be between 35 and 250 kg.');
+        setInlineMessage('inputValidation', 'Hmotnost musí být mezi 35 a 250 kg.');
         return { ok: false };
     }
 
     if (!Number.isFinite(age) || age < 14 || age > 100) {
-        setInlineMessage('inputValidation', 'Age must be between 14 and 100 years.');
+        setInlineMessage('inputValidation', 'Věk musí být mezi 14 a 100 lety.');
         return { ok: false };
     }
 
@@ -152,7 +152,7 @@ function selectGender(gender, btn) {
 
     if (btn) btn.classList.add('selected');
     setInlineMessage('inputValidation', '');
-    setInlineMessage('inputDraftInfo', 'Draft saved automatically.');
+    setInlineMessage('inputDraftInfo', 'Údaje se průběžně ukládají.');
 }
 
 function restoreInputDraft() {
@@ -206,12 +206,12 @@ function nextStepSaveDataOnPage() {
     const activity = parseFloat(activityEl.value || '1.2');
 
     if (![weight, height, age].every((v) => Number.isFinite(v) && v > 0)) {
-        setInlineMessage('advancedValidation', 'Please complete step 1 first.');
+        setInlineMessage('advancedValidation', 'Nejdřív prosím dokončete krok 1.');
         return;
     }
 
     if (!Number.isFinite(activity) || activity <= 0) {
-        setInlineMessage('advancedValidation', 'Please select a valid activity level.');
+        setInlineMessage('advancedValidation', 'Vyberte prosím platnou úroveň aktivity.');
         return;
     }
 
@@ -256,13 +256,13 @@ function initAdvancedPage() {
 
     activityEl.addEventListener('change', () => {
         writeDraft({ activityLevel: activityEl.value });
-        setInlineMessage('advancedDraftInfo', 'Draft saved automatically.');
+        setInlineMessage('advancedDraftInfo', 'Údaje se průběžně ukládají.');
     });
 
     if (bodyFatEl) {
         bodyFatEl.addEventListener('change', () => {
             writeDraft({ bodyFat: bodyFatEl.value });
-            setInlineMessage('advancedDraftInfo', 'Draft saved automatically.');
+            setInlineMessage('advancedDraftInfo', 'Údaje se průběžně ukládají.');
         });
     }
 }
@@ -327,21 +327,21 @@ function showRecipe(meal) {
     if (!details || !title || !calories || !protein || !carbs || !fat) return;
 
     const recipes = {
-        breakfast: { title: 'Breakfast', calories: '320 kcal', protein: '22 g', carbs: '30 g', fat: '12 g' },
-        snack: { title: 'Snack', calories: '180 kcal', protein: '12 g', carbs: '18 g', fat: '6 g' },
-        lunch: { title: 'Lunch', calories: '520 kcal', protein: '35 g', carbs: '50 g', fat: '18 g' },
-        afternoonSnack: { title: 'Afternoon Snack', calories: '210 kcal', protein: '14 g', carbs: '22 g', fat: '7 g' },
-        dinner: { title: 'Dinner', calories: '460 kcal', protein: '32 g', carbs: '36 g', fat: '16 g' }
+        breakfast: { title: 'Snídaně', calories: '320 kcal', protein: '22 g', carbs: '30 g', fat: '12 g' },
+        snack: { title: 'Svačina', calories: '180 kcal', protein: '12 g', carbs: '18 g', fat: '6 g' },
+        lunch: { title: 'Oběd', calories: '520 kcal', protein: '35 g', carbs: '50 g', fat: '18 g' },
+        afternoonSnack: { title: 'Odpolední svačina', calories: '210 kcal', protein: '14 g', carbs: '22 g', fat: '7 g' },
+        dinner: { title: 'Večeře', calories: '460 kcal', protein: '32 g', carbs: '36 g', fat: '16 g' }
     };
 
     const item = recipes[meal];
     if (!item) return;
 
     title.textContent = item.title;
-    calories.textContent = `Calories: ${item.calories}`;
-    protein.textContent = `Protein: ${item.protein}`;
-    carbs.textContent = `Carbs: ${item.carbs}`;
-    fat.textContent = `Fat: ${item.fat}`;
+    calories.textContent = `Kalorie: ${item.calories}`;
+    protein.textContent = `Bílkoviny: ${item.protein}`;
+    carbs.textContent = `Sacharidy: ${item.carbs}`;
+    fat.textContent = `Tuky: ${item.fat}`;
     details.style.display = 'block';
 }
 

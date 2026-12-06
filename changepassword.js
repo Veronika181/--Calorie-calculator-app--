@@ -17,16 +17,16 @@ if (saveButton) {
         const confirmNewPassword = confirmNewPasswordInput.value;
 
         if (!email || !oldPassword || !newPassword || !confirmNewPassword) {
-            alert('Please fill in all fields.');
+            alert('Vyplňte prosím všechna pole.');
             return;
         }
 
         if (newPassword !== confirmNewPassword) {
-            alert('New passwords do not match.');
+            alert('Nová hesla se neshodují.');
             return;
         }
 
-        alert('Password updated successfully.');
+        alert('Heslo bylo úspěšně změněno.');
 
         oldPasswordInput.value = '';
         newPasswordInput.value = '';

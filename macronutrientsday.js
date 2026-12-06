@@ -48,11 +48,11 @@ function displayMacronutrients() {
     const totalCalories = getTotalCalories(params);
 
     const meals = [
-        { name: 'Breakfast', ratio: 0.21, class: 'result-item1' },
-        { name: 'Snack 1', ratio: 0.13, class: 'result-item1' },
-        { name: 'Lunch', ratio: 0.27, class: 'result-item1' },
-        { name: 'Snack 2', ratio: 0.18, class: 'result-item1' },
-        { name: 'Dinner', ratio: 0.20, class: 'result-item1' }
+        { name: 'Snídaně', ratio: 0.21, class: 'result-item1' },
+        { name: 'Dopolední svačina', ratio: 0.13, class: 'result-item1' },
+        { name: 'Oběd', ratio: 0.27, class: 'result-item1' },
+        { name: 'Odpolední svačina', ratio: 0.18, class: 'result-item1' },
+        { name: 'Večeře', ratio: 0.20, class: 'result-item1' }
     ];
 
     const totals = getDailyMacroTotals(totalCalories);
@@ -68,16 +68,16 @@ function displayMacronutrients() {
         const mealFat = totalFat * meal.ratio;
 
         macronutrientsHtml += `
-            <div class="${meal.class}" title="${meal.name} intake">
+            <div class="${meal.class}" title="${meal.name} – příjem">
                 <div class="result-title-box">
                     <h2>${meal.name}</h2>
                 </div>
                 <div class="result-details-box">
                     <div class="result-details">
-                        <p class="result-value"><span>Calories:</span> ${mealCalories.toFixed(2)} kcal</p>
-                        <p class="result-value"><span>Protein:</span> ${mealProtein.toFixed(2)} g</p>
-                        <p class="result-value"><span>Carbs:</span> ${mealCarbs.toFixed(2)} g</p>
-                        <p class="result-value"><span>Fat:</span> ${mealFat.toFixed(2)} g</p>
+                        <p class="result-value"><span>Kalorie:</span> ${mealCalories.toFixed(0)} kcal</p>
+                        <p class="result-value"><span>Bílkoviny:</span> ${mealProtein.toFixed(1).replace(".", ",")} g</p>
+                        <p class="result-value"><span>Sacharidy:</span> ${mealCarbs.toFixed(1).replace(".", ",")} g</p>
+                        <p class="result-value"><span>Tuky:</span> ${mealFat.toFixed(1).replace(".", ",")} g</p>
                     </div>
                 </div>
             </div>

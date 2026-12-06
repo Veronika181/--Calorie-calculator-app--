@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="ui-kit.css">
     <link rel="stylesheet" href="menu.css">
-    <title>CalorieTracker - Menu</title>
+    <title>CalorieTracker – Jídelníček</title>
 </head>
 
 <body>
     <header class="app-header">
         <div class="app-header-inner">
             <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
-            <span class="step-chip">Daily diary</span>
+            <span class="step-chip">Denní deník</span>
         </div>
     </header>
-    <nav class="app-top-nav" aria-label="Main pages">
-        <a href="menu.html" aria-current="page">Meal Plan</a>
-        <a href="addfood.html">Add Food</a>
-        <a href="choosemeal.html">Choose Meal</a>
-        <a href="recipe.html">Recipes</a>
+    <nav class="app-top-nav" aria-label="Hlavní stránky">
+        <a href="menu.html" aria-current="page">Jídelníček</a>
+        <a href="addfood.html">Přidat jídlo</a>
+        <a href="choosemeal.html">Vybrat jídlo</a>
+        <a href="recipe.html">Recepty</a>
         <a href="my-recipes.html">Moje recepty</a>
         <a href="my-planner.html">Denní plán</a>
         <a href="my-calendar.html">Kalendář</a>
@@ -28,8 +28,8 @@
     <main class="diary-page">
         <section class="diary-main-column">
             <div class="toolbar-card">
-                <button id="show-calendar-btn1">📅 Select day</button>
-                <p class="toolbar-note">Track your macros and meals for selected date.</p>
+                <button id="show-calendar-btn1">📅 Vybrat den</button>
+                <p class="toolbar-note">Sledujte makroživiny a jídla pro vybraný den.</p>
             </div>
 
             <div id="calendar-container" style="display: none;">
@@ -41,30 +41,30 @@
                 </div>
 
                 <ul id="calendar-days" class="days"></ul>
-                <div id="selected-date">Selected date: none</div>
+                <div id="selected-date">Vybrané datum: žádné</div>
             </div>
 
             <section class="overview-card">
-                <h2>Overview</h2>
+                <h2>Přehled</h2>
                 <form id="macros-form">
                     <div class="input-group">
 
                         <div class="input-item">
-                            <label for="proteins">Proteins (g)</label>
+                            <label for="proteins">Bílkoviny (g)</label>
                             <input type="number" id="proteins" name="proteins" min="0" inputmode="decimal" placeholder="0" required>
-                            <div class="small-circle" id="proteins-circle">P</div>
+                            <div class="small-circle" id="proteins-circle">B</div>
                         </div>
 
                         <div class="input-item">
-                            <label for="carbs">Carbohydrates (g)</label>
+                            <label for="carbs">Sacharidy (g)</label>
                             <input type="number" id="carbs" name="carbs" min="0" inputmode="decimal" placeholder="0" required>
-                            <div class="small-circle" id="carbs-circle">C</div>
+                            <div class="small-circle" id="carbs-circle">S</div>
                         </div>
 
                         <div class="input-item">
-                            <label for="fats">Fats (g)</label>
+                            <label for="fats">Tuky (g)</label>
                             <input type="number" id="fats" name="fats" min="0" inputmode="decimal" placeholder="0" required>
-                            <div class="small-circle" id="fats-circle">F</div>
+                            <div class="small-circle" id="fats-circle">T</div>
                         </div>
 
                         <div class="circle-and-submit">
@@ -73,7 +73,7 @@
                             </div>
 
                             <div class="submit">
-                                <button type="submit">Calculate target</button>
+                                <button type="submit">Spočítat cíl</button>
                             </div>
                         </div>
 
@@ -85,16 +85,16 @@
         <aside class="diary-sidebar">
             <section class="meals-card">
                 <div class="meals-card-header">
-                    <h2>Meal Diary</h2>
-                    <a class="add-food-link" href="addfood.html">Add food</a>
+                    <h2>Deník jídel</h2>
+                    <a class="add-food-link" href="addfood.html">Přidat jídlo</a>
                 </div>
                 <div class="summary-strip">
                     <div>
-                        <span class="summary-label">Consumed</span>
+                        <span class="summary-label">Snědeno</span>
                         <strong id="meals-total">1458 Kcal</strong>
                     </div>
                     <div>
-                        <span class="summary-label">Remaining</span>
+                        <span class="summary-label">Zbývá</span>
                         <strong id="remaining-kcal">1458 Kcal</strong>
                     </div>
                 </div>
@@ -102,59 +102,59 @@
                 <div class="result-container">
 
                     <div class="result-item">
-                        <div class="result-item-label">Breakfast</div>
+                        <div class="result-item-label">Snídaně</div>
                         <div class="result-item-info">
                             <span id="breakfastDisplay">306 Kcal</span>
                             <p id="breakfastRecipe" class="recipe-picked"></p>
                             <div class="result-item-buttons">
-                                <button type="button" aria-label="Decrease Breakfast" onclick="changeValue('breakfast', -1)">−</button>
-                                <button type="button" aria-label="Increase Breakfast" onclick="changeValue('breakfast', 1)">+</button>
+                                <button type="button" aria-label="Ubrat kalorie snídaně" onclick="changeValue('breakfast', -1)">−</button>
+                                <button type="button" aria-label="Přidat kalorie snídaně" onclick="changeValue('breakfast', 1)">+</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="result-item">
-                        <div class="result-item-label">Snack</div>
+                        <div class="result-item-label">Dopolední svačina</div>
                         <div class="result-item-info">
                             <span id="snack1Display">190 Kcal</span>
                             <div class="result-item-buttons">
-                                <button type="button" aria-label="Decrease Snack" onclick="changeValue('snack1', -1)">−</button>
-                                <button type="button" aria-label="Increase Snack" onclick="changeValue('snack1', 1)">+</button>
+                                <button type="button" aria-label="Ubrat kalorie dopolední svačiny" onclick="changeValue('snack1', -1)">−</button>
+                                <button type="button" aria-label="Přidat kalorie dopolední svačiny" onclick="changeValue('snack1', 1)">+</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="result-item">
-                        <div class="result-item-label">Lunch</div>
+                        <div class="result-item-label">Oběd</div>
                         <div class="result-item-info">
                             <span id="lunchDisplay">401 Kcal</span>
                             <p id="lunchRecipe" class="recipe-picked"></p>
                             <div class="result-item-buttons">
-                                <button type="button" aria-label="Decrease Lunch" onclick="changeValue('lunch', -1)">−</button>
-                                <button type="button" aria-label="Increase Lunch" onclick="changeValue('lunch', 1)">+</button>
+                                <button type="button" aria-label="Ubrat kalorie oběda" onclick="changeValue('lunch', -1)">−</button>
+                                <button type="button" aria-label="Přidat kalorie oběda" onclick="changeValue('lunch', 1)">+</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="result-item">
-                        <div class="result-item-label">Snack 2</div>
+                        <div class="result-item-label">Odpolední svačina</div>
                         <div class="result-item-info">
                             <span id="snack2Display">262 Kcal</span>
                             <div class="result-item-buttons">
-                                <button type="button" aria-label="Decrease Snack 2" onclick="changeValue('snack2', -1)">−</button>
-                                <button type="button" aria-label="Increase Snack 2" onclick="changeValue('snack2', 1)">+</button>
+                                <button type="button" aria-label="Ubrat kalorie odpolední svačiny" onclick="changeValue('snack2', -1)">−</button>
+                                <button type="button" aria-label="Přidat kalorie odpolední svačiny" onclick="changeValue('snack2', 1)">+</button>
                             </div>
                         </div>
                     </div>
 
                     <div class="result-item">
-                        <div class="result-item-label">Dinner</div>
+                        <div class="result-item-label">Večeře</div>
                         <div class="result-item-info">
                             <span id="dinnerDisplay">299 Kcal</span>
                             <p id="dinnerRecipe" class="recipe-picked"></p>
                             <div class="result-item-buttons">
-                                <button type="button" aria-label="Decrease Dinner" onclick="changeValue('dinner', -1)">−</button>
-                                <button type="button" aria-label="Increase Dinner" onclick="changeValue('dinner', 1)">+</button>
+                                <button type="button" aria-label="Ubrat kalorie večeře" onclick="changeValue('dinner', -1)">−</button>
+                                <button type="button" aria-label="Přidat kalorie večeře" onclick="changeValue('dinner', 1)">+</button>
                             </div>
                         </div>
                     </div>
@@ -162,7 +162,7 @@
                 </div>
 
                 <div class="button-container">
-                    <button type="button" class="btn" onclick="location.href='extendedmenu.html'">Next</button>
+                    <button type="button" class="btn" onclick="location.href='extendedmenu.html'">Další</button>
                 </div>
             </section>
         </aside>

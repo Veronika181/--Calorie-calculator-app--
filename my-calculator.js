@@ -8,7 +8,7 @@ function calculate() {
     const targetWeight = parseFloat(document.getElementById("targetWeight").value);
 
     if (!baseWeight || !targetWeight) {
-        alert("Please enter both base weight and your portion.");
+        alert("Zadejte prosím výchozí hmotnost i velikost své porce.");
         return;
     }
 

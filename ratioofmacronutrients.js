@@ -75,13 +75,13 @@ function calculateMacros() {
     const fatPercent = parseFloat(fatInput.value) / 100;
 
     if (![proteinPercent, carbsPercent, fatPercent].every(Number.isFinite)) {
-        showMacroValidation("Please enter valid numbers for all macronutrient fields.");
+        showMacroValidation("Zadejte platná čísla do všech polí makroživin.");
         return false;
     }
 
     const sum = proteinPercent + carbsPercent + fatPercent;
     if (Math.abs(sum - 1) > 0.01) {
-        showMacroValidation("Protein, carbs, and fat must total exactly 100%.");
+        showMacroValidation("Bílkoviny, sacharidy a tuky musí dát dohromady přesně 100 %.");
         return false;
     }
 
@@ -95,7 +95,7 @@ function calculateMacros() {
     calories = Math.max(1200, calories);
 
     if (!calories || isNaN(calories)) {
-        showMacroValidation("Goal or deficit parameters are missing or invalid.");
+        showMacroValidation("Chybí cíl nebo míra deficitu, případně jsou neplatné.");
         return false;
     }
 
@@ -104,11 +104,11 @@ function calculateMacros() {
     const carbs = (calories * carbsPercent) / 4;
 
     resultDiv.innerHTML = `
-        <h3>Your Daily Macronutrient Breakdown</h3>
-        <p><strong>Calories:</strong> ${calories.toFixed(0)} kcal</p>
-        <p><strong>Protein:</strong> ${protein.toFixed(0)} g</p>
-        <p><strong>Fat:</strong> ${fat.toFixed(0)} g</p>
-        <p><strong>Carbs:</strong> ${carbs.toFixed(0)} g</p>
+        <h3>Vaše denní rozložení makroživin</h3>
+        <p><strong>Kalorie:</strong> ${calories.toFixed(0)} kcal</p>
+        <p><strong>Bílkoviny:</strong> ${protein.toFixed(0)} g</p>
+        <p><strong>Tuky:</strong> ${fat.toFixed(0)} g</p>
+        <p><strong>Sacharidy:</strong> ${carbs.toFixed(0)} g</p>
     `;
 
     saveMacroPlan(calories, protein, fat, carbs, goal, deficit);

@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentStatus = button.getAttribute('data-status');
         const newStatus = currentStatus === 'off' ? 'on' : 'off';
         button.setAttribute('data-status', newStatus);
-        button.innerText = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
+        button.innerText = newStatus === 'on' ? 'Zapnuto' : 'Vypnuto';
     }
 
     foodEntryToggle.addEventListener('click', function() {
@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const foodEntryStatus = foodEntryToggle.getAttribute('data-status');
         const allNotificationsStatus = allNotificationsToggle.getAttribute('data-status');
 
-        alert(`Food Entry Reminder: ${foodEntryStatus}\nAll Notifications: ${allNotificationsStatus}`);
+        const label = (status) => status === 'on' ? 'zapnuto' : 'vypnuto';
+        alert(`Připomínka zápisu jídla: ${label(foodEntryStatus)}\nVšechna oznámení: ${label(allNotificationsStatus)}`);
     });
 });

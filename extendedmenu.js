@@ -34,12 +34,12 @@ function showQuantityInput(mealDetailsId, inputId, dropdownId) {
     const quantityInput = document.createElement('input');
     quantityInput.type = 'number';
     quantityInput.id = quantityInputId;
-    quantityInput.placeholder = 'grams';
+    quantityInput.placeholder = 'gramy';
     quantityInput.min = '0';
 
     const confirmBtn = document.createElement('button');
     confirmBtn.type = 'button';
-    confirmBtn.textContent = 'Confirm';
+    confirmBtn.textContent = 'Potvrdit';
     confirmBtn.addEventListener('click', function () {
         confirmFood(mealDetailsId, foodItem, quantityInputId);
     });
@@ -66,11 +66,11 @@ function confirmFood(mealDetailsId, foodItem, quantityInputId) {
     foodRow.className = 'food-item';
 
     const label = document.createElement('span');
-    label.textContent = `${foodItem} (${quantityValue} grams)`;
+    label.textContent = `${foodItem} (${quantityValue} g)`;
 
     const favoriteBtn = document.createElement('button');
     favoriteBtn.type = 'button';
-    favoriteBtn.textContent = 'Add to Favorites';
+    favoriteBtn.textContent = 'Přidat do oblíbených';
     favoriteBtn.addEventListener('click', function () {
         addToFavorites(foodItem);
     });
@@ -84,5 +84,5 @@ function confirmFood(mealDetailsId, foodItem, quantityInputId) {
 }
 
 function addToFavorites(foodItem) {
-    alert(foodItem + ' added to favorites!');
+    alert(foodItem + ' – přidáno do oblíbených!');
 }

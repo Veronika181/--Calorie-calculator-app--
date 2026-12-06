@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="ui-kit.css">
-    <title>CalorieTracker - Macronutrient Results</title>
+    <title>CalorieTracker – Výsledek makroživin</title>
     <link rel="stylesheet" href="styles-intro.css">
     <link rel="stylesheet" href="styles-input.css">
     <link rel="stylesheet" href="styles-advanced.css">
@@ -15,38 +15,38 @@
 <body>
     <header>
         <h1>
-            CalorieTracker - Macro Results
-            <span class="step-chip">Step 6 of 6</span>
+            CalorieTracker – Výsledek makroživin
+            <span class="step-chip">Krok 6 z 6</span>
         </h1>
     </header>
     <main>
-        <h2>Your Daily Macro Summary</h2>
+        <h2>Denní přehled makroživin</h2>
         <div id="results" class="section">
             <div class="result-container">
-                <div class="result-item" id="calories" title="Total caloric intake">
-                    <h2>Calories:</h2>
+                <div class="result-item" id="calories" title="Celkový příjem kalorií">
+                    <h2>Kalorie:</h2>
                     <p id="calories-value"></p>
                 </div>
-                <div class="result-item" id="protein" title="Total protein intake">
-                    <h2>Protein:</h2>
+                <div class="result-item" id="protein" title="Celkový příjem bílkovin">
+                    <h2>Bílkoviny:</h2>
                     <p id="protein-value"></p>
                 </div>
-                <div class="result-item" id="fat" title="Total fat intake">
-                    <h2>Fat:</h2>
+                <div class="result-item" id="fat" title="Celkový příjem tuků">
+                    <h2>Tuky:</h2>
                     <p id="fat-value"></p>
                 </div>
-                <div class="result-item" id="carbs" title="Total carbohydrate intake">
-                    <h2>Carbs:</h2>
+                <div class="result-item" id="carbs" title="Celkový příjem sacharidů">
+                    <h2>Sacharidy:</h2>
                     <p id="carbs-value"></p>
                 </div>
             </div>
         </div>
         <div class="button-container">
-            <button type="button" class="btn" onclick="portionsday()">Continue</button>
+            <button type="button" class="btn" onclick="portionsday()">Pokračovat</button>
         </div>
     </main>
     <footer>
-        <p>&copy; Visit my Portfolio <a href="https://veronikaobrtelova.netlify.app/" target="_blank">website</a>.</p>
+        <p>&copy; Navštivte mé portfolio <a href="https://veronikaobrtelova.netlify.app/" target="_blank">web</a>.</p>
     </footer>
     <script>
         function readMacroPlan() {

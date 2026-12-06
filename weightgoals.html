@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CalorieTracker – Weight Goals</title>
+    <title>CalorieTracker – Cíl hmotnosti</title>
 
     <!-- UI KIT -->
     <link rel="stylesheet" href="ui-kit.css">
@@ -25,9 +25,9 @@
     <!-- Header -->
     <header>
         <h1>
-            <img src="logo.svg" class="logo" alt="logo">
-            CalorieTracker - Weight Goals
-            <span class="step-chip">Step 4 of 6</span>
+            <img src="logo.svg" class="logo" alt="Logo">
+            CalorieTracker – Cíl hmotnosti
+            <span class="step-chip">Krok 4 z 6</span>
         </h1>
     </header>
 
@@ -36,30 +36,30 @@
 
         <!-- SECTION 1 -->
         <div class="section card-3d">
-            <h2>What would you like to do with your weight?</h2>
+            <h2>Co chcete se svou hmotností udělat?</h2>
 
             <div class="btn-group">
-                <button class="goal-btn" data-title="Reduce" onclick="selectGoal('Reduce', this)">Reduce</button>
-                <button class="goal-btn" data-title="Maintain" onclick="selectGoal('Maintain', this)">Maintain</button>
-                <button class="goal-btn" data-title="Gain" onclick="selectGoal('Gain', this)">Gain</button>
+                <button class="goal-btn" data-title="Reduce" onclick="selectGoal('Reduce', this)">Zhubnout</button>
+                <button class="goal-btn" data-title="Maintain" onclick="selectGoal('Maintain', this)">Udržet</button>
+                <button class="goal-btn" data-title="Gain" onclick="selectGoal('Gain', this)">Přibrat</button>
             </div>
         </div>
 
         <!-- SECTION 2 -->
         <div class="section card-3d">
-            <h2>Calorie Deficit Level</h2>
+            <h2>Míra kalorického deficitu</h2>
 
             <div class="btn-group">
-                <button class="deficit-btn" data-title="Low" onclick="selectDeficit('Low', this)">Low</button>
-                <button class="deficit-btn" data-title="Medium" onclick="selectDeficit('Medium', this)">Medium</button>
-                <button class="deficit-btn" data-title="High" onclick="selectDeficit('High', this)">High</button>
+                <button class="deficit-btn" data-title="Low" onclick="selectDeficit('Low', this)">Nízká</button>
+                <button class="deficit-btn" data-title="Medium" onclick="selectDeficit('Medium', this)">Střední</button>
+                <button class="deficit-btn" data-title="High" onclick="selectDeficit('High', this)">Vysoká</button>
             </div>
         </div>
 
         <!-- NEXT BUTTON -->
         <div class="button-container">
             <button type="button" class="btn" onclick="nextPage()">
-                <i class="fa-solid fa-arrow-right"></i> Continue
+                <i class="fa-solid fa-arrow-right"></i> Pokračovat
             </button>
         </div>
 
@@ -69,9 +69,9 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; Visit my Portfolio 
+        <p>&copy; Navštivte mé portfolio 
             <a href="https://veronikaobrtelova.netlify.app/" target="_blank">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> website
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> web
             </a>
         </p>
     </footer>
@@ -107,7 +107,7 @@
                 const url = `ratioofmacronutrients.html?goal=${weightGoal}&deficit=${deficitAmount}`;
                 location.href = url;
             } else {
-                showGoalValidation("Please select both goal and deficit level to continue.");
+                showGoalValidation("Pro pokračování vyberte cíl i míru deficitu.");
             }
         }
     </script>

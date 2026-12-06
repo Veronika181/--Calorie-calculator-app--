@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="ui-kit.css">
-    <title>Recipes</title>
+    <title>Recepty</title>
     <link rel="stylesheet" href="recipe.css">
 </head>
 <body>
     <header class="app-header">
         <div class="app-header-inner">
             <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
-            <span class="step-chip">Recipes</span>
+            <span class="step-chip">Recepty</span>
         </div>
     </header>
-    <nav class="app-top-nav" aria-label="Main pages">
-        <a href="menu.html">Meal Plan</a>
-        <a href="addfood.html">Add Food</a>
-        <a href="choosemeal.html">Choose Meal</a>
-        <a href="recipe.html" aria-current="page">Recipes</a>
+    <nav class="app-top-nav" aria-label="Hlavní stránky">
+        <a href="menu.html">Jídelníček</a>
+        <a href="addfood.html">Přidat jídlo</a>
+        <a href="choosemeal.html">Vybrat jídlo</a>
+        <a href="recipe.html" aria-current="page">Recepty</a>
         <a href="my-recipes.html">Moje recepty</a>
         <a href="my-planner.html">Denní plán</a>
         <a href="my-calendar.html">Kalendář</a>
@@ -26,17 +26,17 @@
 
     <main>
         <div class="navigation-arrows">
-            <button class="arrow-button" type="button" onclick="prevRecipe()" aria-label="Previous recipe">&larr;</button>
-            <button class="arrow-button" type="button" onclick="nextRecipe()" aria-label="Next recipe">&rarr;</button>
+            <button class="arrow-button" type="button" onclick="prevRecipe()" aria-label="Předchozí recept">&larr;</button>
+            <button class="arrow-button" type="button" onclick="nextRecipe()" aria-label="Další recept">&rarr;</button>
         </div>
 
         <div class="recipe-container">
             <div class="recipe-card">
-                <img class="recipe-image" src="menu.png" alt="Recipe image">
+                <img class="recipe-image" src="menu.png" alt="Obrázek receptu">
 
                 <div class="recipe-header">
-                    <h2 class="recipe-title" onclick="toggleDetails(this)">Recipe</h2>
-                    <button class="edit-button" type="button" onclick="toggleDetails(this.previousElementSibling)">Details</button>
+                    <h2 class="recipe-title" onclick="toggleDetails(this)">Recept</h2>
+                    <button class="edit-button" type="button" onclick="toggleDetails(this.previousElementSibling)">Podrobnosti</button>
                 </div>
 
                 <div class="recipe-details open">
@@ -47,9 +47,9 @@
                     <div class="instruction"></div>
 
                     <div class="recipe-actions">
-                        <button class="save-button secondary" type="button" onclick="window.location.href='choosemeal.html'">Back to Choose Meal</button>
-                        <button class="save-button" type="button" onclick="addCurrentRecipeToPlan()">Add to Meal Plan</button>
-                        <button class="save-button secondary" type="button" onclick="openMealPlan()">Open Meal Plan</button>
+                        <button class="save-button secondary" type="button" onclick="window.location.href='choosemeal.html'">Zpět na výběr jídla</button>
+                        <button class="save-button" type="button" onclick="addCurrentRecipeToPlan()">Přidat do jídelníčku</button>
+                        <button class="save-button secondary" type="button" onclick="openMealPlan()">Otevřít jídelníček</button>
                     </div>
                     <p id="planStatus" class="plan-status" aria-live="polite"></p>
                 </div>

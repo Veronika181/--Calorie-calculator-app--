@@ -37,7 +37,7 @@ function showMeals(mealType) {
 function goToRecipePage() {
     const selectedMeal = localStorage.getItem('selectedMealType');
     if (!selectedMeal) {
-        setValidation('Please select a meal first.');
+        setValidation('Nejdřív vyberte druh jídla.');
         return;
     }
 
