@@ -288,8 +288,9 @@ function calculateCalories() {
     circle.style.strokeDashoffset = String(offset);
 }
 
-function goToWeightGoals() {
-    window.location.href = 'weightgoals.html';
+function goToCalculator() {
+    const tdee = parseInt(localStorage.getItem('TDEE') || '0', 10);
+    window.location.href = tdee > 0 ? `kalkulacka.html?kcal=${tdee}` : 'kalkulacka.html';
 }
 
 function clearOnboardingData() {
@@ -307,13 +308,6 @@ function clearOnboardingData() {
     window.location.href = 'input.html';
 }
 
-function resultRatioOfMacronutrients() {
-    window.location.href = 'resultratioofmacronutrients.html';
-}
-
-function resultratioofmacronutrients() {
-    resultRatioOfMacronutrients();
-}
 
 function showRecipeSection() {
     const section = document.getElementById('recipeSection');

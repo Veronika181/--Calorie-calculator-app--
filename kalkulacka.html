@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulačka živin – CalorieTracker</title>
+    <link rel="stylesheet" href="ui-kit.css">
+    <link rel="stylesheet" href="kalkulacka.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="app-header-inner">
+            <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
+            <span class="step-chip">Kalkulačka</span>
+        </div>
+    </header>
+    <nav class="app-top-nav" aria-label="Hlavní stránky">
+        <a href="kalkulacka.html" aria-current="page">Kalkulačka</a>
+        <a href="menu.html">Jídelníček</a>
+        <a href="addfood.html">Přidat jídlo</a>
+        <a href="choosemeal.html">Vybrat jídlo</a>
+        <a href="recipe.html">Recepty</a>
+        <a href="my-recipes.html">Moje recepty</a>
+        <a href="my-planner.html">Denní plán</a>
+        <a href="my-calendar.html">Kalendář</a>
+    </nav>
+
+    <main class="calc">
+        <section class="calc-intro">
+            <h1>Kalkulačka živin</h1>
+            <p>Zadejte, kolik energie chcete denně přijmout a v jakém poměru. Spočítáme gramy bílkovin, sacharidů a tuků a kolik čeho sníst k jednotlivým jídlům.</p>
+        </section>
+
+        <!-- 1. Denní energie -->
+        <section class="calc-card">
+            <h2><span class="num">1</span> Denní energie</h2>
+            <div class="kcal-row">
+                <label for="kcal">Kolik kcal denně</label>
+                <div class="kcal-input">
+                    <input type="number" id="kcal" min="800" max="6000" step="50" inputmode="numeric">
+                    <span>kcal</span>
+                </div>
+            </div>
+            <p class="hint">Nevíte? <a href="input.html">Odhadněte si potřebu energie podle výšky, váhy a aktivity</a>.</p>
+            <p class="calc-error" id="kcalError" role="alert"></p>
+        </section>
+
+        <!-- 2. Poměr živin -->
+        <section class="calc-card">
+            <h2><span class="num">2</span> Poměr živin</h2>
+            <div class="presets" role="group" aria-label="Předvolby poměru">
+                <button type="button" class="preset" data-p="30" data-s="40" data-t="30">Vyvážený</button>
+                <button type="button" class="preset" data-p="35" data-s="35" data-t="30">Více bílkovin</button>
+                <button type="button" class="preset" data-p="20" data-s="55" data-t="25">Sportovní</button>
+                <button type="button" class="preset" data-p="30" data-s="20" data-t="50">Méně sacharidů</button>
+            </div>
+            <div class="ratio-grid">
+                <div class="ratio-item macro-p">
+                    <label for="pctP">Bílkoviny</label>
+                    <div class="pct"><input type="number" id="pctP" min="0" max="100" step="1"> %</div>
+                    <strong id="gP">–</strong>
+                    <small id="kP"></small>
+                </div>
+                <div class="ratio-item macro-s">
+                    <label for="pctS">Sacharidy</label>
+                    <div class="pct"><input type="number" id="pctS" min="0" max="100" step="1"> %</div>
+                    <strong id="gS">–</strong>
+                    <small id="kS"></small>
+                </div>
+                <div class="ratio-item macro-t">
+                    <label for="pctT">Tuky</label>
+                    <div class="pct"><input type="number" id="pctT" min="0" max="100" step="1"> %</div>
+                    <strong id="gT">–</strong>
+                    <small id="kT"></small>
+                </div>
+            </div>
+            <div class="ratio-bar" aria-hidden="true"><span class="bar-p"></span><span class="bar-s"></span><span class="bar-t"></span></div>
+            <p class="calc-error" id="ratioError" role="alert"></p>
+            <p class="hint">1 g bílkovin nebo sacharidů = 4 kcal, 1 g tuku = 9 kcal.</p>
+        </section>
+
+        <!-- 3. Rozdělení do jídel -->
+        <section class="calc-card">
+            <h2><span class="num">3</span> Rozdělení do jídel</h2>
+            <div class="presets" role="group" aria-label="Počet jídel denně">
+                <button type="button" class="meals-btn" data-n="3">3 jídla</button>
+                <button type="button" class="meals-btn" data-n="4">4 jídla</button>
+                <button type="button" class="meals-btn" data-n="5">5 jídel</button>
+            </div>
+            <div class="table-wrap">
+                <table class="meal-table">
+                    <thead>
+                        <tr><th scope="col">Jídlo</th><th scope="col">Podíl</th><th scope="col">kcal</th><th scope="col">Bílkoviny</th><th scope="col">Sacharidy</th><th scope="col">Tuky</th></tr>
+                    </thead>
+                    <tbody id="mealRows"></tbody>
+                    <tfoot>
+                        <tr><th scope="row">Celkem</th><td id="shareSum"></td><td id="sumK"></td><td id="sumP"></td><td id="sumS"></td><td id="sumT"></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <p class="calc-error" id="shareError" role="alert"></p>
+        </section>
+
+        <!-- 4. Kolik čeho sníst -->
+        <section class="calc-card">
+            <h2><span class="num">4</span> Kolik čeho sníst</h2>
+            <p class="hint">U každého jídla vyberte zdroj bílkovin, sacharidů a tuků. Gramy dopočítáme tak, aby jídlo co nejvíc sedělo na váš cíl. Zeleninu přidejte podle chuti.</p>
+            <div id="portions" class="portions"></div>
+        </section>
+
+        <div class="calc-actions">
+            <a class="btn" href="choosemeal.html">Vybrat recept</a>
+            <a class="btn btn-secondary" href="menu.html">Otevřít jídelníček</a>
+        </div>
+        <p class="calc-note">Hodnoty potravin jsou průměrné na 100 g (u přílohy vařené). Slouží pro orientaci, nejde o lékařské doporučení.</p>
+    </main>
+
+    <script src="kalkulacka.js"></script>
+</body>
+</html>
