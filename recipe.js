@@ -3,6 +3,38 @@ let currentMealType = "breakfast";
 let currentRecipes = [];
 const MEAL_LABELS = { breakfast: 'Snídaně', lunch: 'Oběd', dinner: 'Večeře' };
 const recipeLibrary = (window.recipeCatalog && window.recipeCatalog.recipeLibrary) || {};
+let useScaled = true;
+
+// Cílové kcal jídla z Kalkulačky živin (pokud ji uživatel vyplnil).
+function getMealTarget() {
+    try {
+        const targets = JSON.parse(localStorage.getItem('mealTargets') || 'null');
+        const value = targets && Number(targets[currentMealType]);
+        return value > 0 ? value : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+function formatNumber(value) {
+    return value.toLocaleString('cs-CZ', { maximumFractionDigits: 1 });
+}
+
+// "200 g" -> "240 g", "3 ks" -> "3,5 ks"
+function scaleAmount(amount, factor) {
+    const match = String(amount).match(/^([\d.,]+)\s*(.*)$/);
+    if (!match || factor === 1) return amount;
+    const base = parseFloat(match[1].replace(',', '.'));
+    const unit = match[2];
+    let scaled = base * factor;
+    scaled = /^(g|ml)$/i.test(unit) ? Math.max(5, Math.round(scaled / 5) * 5) : Math.max(0.5, Math.round(scaled * 2) / 2);
+    return `${formatNumber(scaled)} ${unit}`.trim();
+}
+
+function toggleScaled() {
+    useScaled = !useScaled;
+    updateRecipe(currentRecipes[currentRecipeIndex]);
+}
 
 function getSelectedMealType() {
     const params = new URLSearchParams(window.location.search);
@@ -39,10 +71,29 @@ function updateRecipe(recipe) {
     imageEl.alt = recipe.title;
 
     const mealLabel = MEAL_LABELS[currentMealType] || currentMealType;
+    const target = getMealTarget();
+    const factor = target && useScaled ? Math.min(2.5, Math.max(0.5, target / recipe.kcal)) : 1;
+    const kcal = Math.round(recipe.kcal * factor);
+    const protein = Math.round(recipe.protein * factor);
+
+    const scaleEl = document.getElementById('portionScale');
+    if (scaleEl) {
+        if (target) {
+            const label = mealLabel.toLowerCase();
+            scaleEl.hidden = false;
+            scaleEl.innerHTML = useScaled
+                ? `Množství je přepočtené na váš cíl pro ${label} (${formatNumber(Math.round(target))} kcal): <strong>${formatNumber(Math.round(factor * 10) / 10)}× porce</strong>. <button type="button" class="link-button" onclick="toggleScaled()">Ukázat původní recept</button>`
+                : `Zobrazuje se původní recept. <button type="button" class="link-button" onclick="toggleScaled()">Přepočítat na můj cíl (${formatNumber(Math.round(target))} kcal)</button>`;
+        } else {
+            scaleEl.hidden = false;
+            scaleEl.innerHTML = 'Chcete porci na míru? <a href="kalkulacka.html">Zadejte svůj cíl v Kalkulačce živin</a> a suroviny se přepočítají.';
+        }
+    }
+
     metaEl.innerHTML = `
         <span>${mealLabel}</span>
-        <span>${recipe.kcal} kcal</span>
-        <span>${recipe.protein} g bílkovin</span>
+        <span>${kcal} kcal</span>
+        <span>${protein} g bílkovin</span>
         <span>${recipe.cookingTime} min</span>
         <span>${recipe.difficulty}</span>
     `;
@@ -52,7 +103,7 @@ function updateRecipe(recipe) {
             (ingredient) => `
             <div class="ingredients-item">
                 <label>${ingredient.name}</label>
-                <span class="ingredient-amount">${ingredient.amount}</span>
+                <span class="ingredient-amount">${scaleAmount(ingredient.amount, factor)}</span>
             </div>
         `
         )

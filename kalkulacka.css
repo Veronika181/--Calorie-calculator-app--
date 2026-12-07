@@ -1,0 +1,365 @@
+/* === Kalkulačka živin === */
+:root {
+    --macro-p: #2fa06b;
+    --macro-s: #f59e0b;
+    --macro-t: #3b82f6;
+}
+
+main.calc {
+    display: block;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+    box-sizing: border-box;
+}
+
+.calc-intro {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.calc-intro h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--kt-text);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.calc-intro p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--kt-text-muted);
+    line-height: 1.5;
+}
+
+.calc-card {
+    background: var(--kt-white);
+    border: 1px solid var(--kt-border);
+    border-radius: var(--kt-radius-lg);
+    box-shadow: var(--kt-shadow);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.calc-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--kt-text);
+    margin-bottom: 1rem;
+}
+
+.calc-card .num {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--kt-green);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.hint {
+    color: var(--kt-text-muted);
+    font-size: 0.88rem;
+    margin-top: 0.75rem;
+    line-height: 1.45;
+}
+
+.hint a {
+    color: var(--kt-green-dark);
+    font-weight: 600;
+}
+
+.calc-error {
+    color: #c62828;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.calc-error:empty {
+    display: none;
+}
+
+/* --- kcal --- */
+.kcal-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+}
+
+.kcal-row label {
+    font-weight: 600;
+}
+
+.kcal-input {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--kt-text-muted);
+}
+
+.kcal-input input {
+    width: 140px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    padding: 0.4rem 0.75rem;
+    border: 2px solid var(--kt-border);
+    border-radius: var(--kt-radius-sm);
+    color: var(--kt-text);
+}
+
+.calc input:focus,
+.calc select:focus {
+    outline: none;
+    border-color: var(--kt-green);
+    box-shadow: 0 0 0 3px var(--kt-green-soft);
+}
+
+/* --- předvolby --- */
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.calc .presets button {
+    padding: 0.5rem 1rem;
+    background: var(--kt-white);
+    color: var(--kt-text);
+    border: 1px solid var(--kt-border);
+    border-radius: 999px;
+    box-shadow: none;
+    font-size: 0.88rem;
+}
+
+.calc .presets button:hover {
+    background: var(--kt-green-light);
+    transform: none;
+}
+
+.calc .presets button.active {
+    background: var(--kt-green);
+    border-color: var(--kt-green);
+    color: #fff;
+}
+
+/* --- poměr --- */
+.ratio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.ratio-item {
+    border: 1px solid var(--kt-border);
+    border-top: 4px solid var(--c);
+    border-radius: var(--kt-radius-md);
+    padding: 0.85rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.macro-p { --c: var(--macro-p); }
+.macro-s { --c: var(--macro-s); }
+.macro-t { --c: var(--macro-t); }
+
+.ratio-item label {
+    font-weight: 600;
+}
+
+.pct {
+    color: var(--kt-text-muted);
+    font-weight: 600;
+}
+
+.pct input {
+    width: 64px;
+    text-align: center;
+    padding: 0.35rem;
+    border: 1px solid var(--kt-border);
+    border-radius: var(--kt-radius-sm);
+    font-size: 1rem;
+}
+
+.ratio-item strong {
+    font-size: 1.6rem;
+    color: var(--c);
+}
+
+.ratio-item small {
+    color: var(--kt-text-muted);
+}
+
+.ratio-bar {
+    display: flex;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 1rem;
+    background: var(--kt-surface);
+}
+
+.ratio-bar span {
+    transition: width 0.25s ease;
+}
+
+.bar-p { background: var(--macro-p); }
+.bar-s { background: var(--macro-s); }
+.bar-t { background: var(--macro-t); }
+
+/* --- tabulka jídel --- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.meal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.meal-table th,
+.meal-table td {
+    padding: 0.55rem 0.5rem;
+    text-align: right;
+    border-bottom: 1px solid var(--kt-border);
+    white-space: nowrap;
+}
+
+.meal-table th:first-child,
+.meal-table td:first-child {
+    text-align: left;
+}
+
+.meal-table thead th {
+    color: var(--kt-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.meal-table tfoot th,
+.meal-table tfoot td {
+    font-weight: 700;
+    border-bottom: none;
+}
+
+.meal-table input {
+    width: 56px;
+    text-align: right;
+    padding: 0.25rem 0.35rem;
+    border: 1px solid var(--kt-border);
+    border-radius: 6px;
+    font-size: 0.92rem;
+}
+
+.meal-table .c-p { color: var(--macro-p); }
+.meal-table .c-s { color: var(--macro-s); }
+.meal-table .c-t { color: var(--macro-t); }
+
+/* --- porce --- */
+.portions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+}
+
+.portion-card {
+    border: 1px solid var(--kt-border);
+    border-radius: var(--kt-radius-md);
+    padding: 1rem;
+    background: var(--kt-green-light);
+}
+
+.portion-card h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.portion-card h3 small {
+    color: var(--kt-text-muted);
+    font-weight: 600;
+}
+
+.food-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.food-row select {
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--kt-border);
+    border-left: 4px solid var(--c);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.88rem;
+    color: var(--kt-text);
+}
+
+.food-row .grams {
+    min-width: 64px;
+    text-align: right;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.food-row .grams.none {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--kt-text-muted);
+}
+
+.portion-total {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--kt-border);
+    font-size: 0.82rem;
+    color: var(--kt-text-muted);
+    line-height: 1.5;
+}
+
+.portion-total .ok { color: var(--kt-green-dark); font-weight: 600; }
+.portion-total .off { color: var(--kt-orange-dark); font-weight: 600; }
+
+.calc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.calc-note {
+    text-align: center;
+    color: var(--kt-text-muted);
+    font-size: 0.8rem;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 680px) {
+    .calc-intro h1 { font-size: 1.6rem; }
+    .calc-card { padding: 1.1rem; }
+    .ratio-grid { grid-template-columns: 1fr; }
+    .ratio-item { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; text-align: left; }
+    .ratio-item small { width: 100%; }
+}

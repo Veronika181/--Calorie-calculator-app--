@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+<radialGradient id="sh"><stop offset=".7" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="300" fill="url(#bg)"/>
+<g opacity=".35"><circle cx="40" cy="40" r="5" fill="#fff"/><circle cx="360" cy="260" r="7" fill="#fff"/><circle cx="350" cy="50" r="4" fill="#fff"/><circle cx="55" cy="250" r="6" fill="#fff"/></g>
+<path d="M330 70 l0 160 M318 70 l0 40 q12 12 24 0 l0 -40" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M70 70 q16 30 0 60 l0 100" stroke="#ffffff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+<ellipse cx="200" cy="160" rx="118" ry="118" fill="url(#sh)"/>
+<circle cx="200" cy="152" r="112" fill="#ffffff"/>
+<circle cx="200" cy="152" r="92" fill="#f5f3ee" stroke="#ebe6dc" stroke-width="2"/>
+<g transform="rotate(-8 160 150)"><rect x="118" y="108" width="84" height="84" rx="14.7" fill="#b57a3c"/><rect x="124" y="114" width="72" height="72" rx="12.6" fill="#e9c07f"/></g><g transform="rotate(-30 160 150)"><ellipse cx="160" cy="150" rx="30" ry="12" fill="#558b2f"/><ellipse cx="160" cy="150" rx="25" ry="8" fill="#c5e1a5"/></g><path d="M268.3,115.2 Q273.3,125.0 269.4,135.7 Q265.5,146.4 255.8,152.7 Q246.0,159.0 234.0,157.5 Q222.1,156.0 214.2,146.6 Q206.4,137.2 210.0,126.3 Q213.6,115.4 218.8,106.3 Q224.0,97.3 235.1,93.5 Q246.2,89.7 254.7,97.6 Q263.2,105.5 268.3,115.2 Z" fill="#ffffff" stroke="#eee" stroke-width="2"/><circle cx="243" cy="123" r="13.4" fill="#ffb300"/><circle cx="240" cy="120" r="3.8" fill="#ffe082"/><path d="M272.5,179.8 Q275.7,190.0 271.5,199.3 Q267.2,208.7 258.2,211.3 Q249.2,214.0 239.9,214.6 Q230.5,215.2 225.3,207.1 Q220.2,199.0 219.7,189.8 Q219.2,180.6 225.5,173.8 Q231.7,167.0 240.5,166.5 Q249.2,166.1 259.2,167.9 Q269.3,169.6 272.5,179.8 Z" fill="#ffffff" stroke="#eee" stroke-width="2"/><circle cx="248" cy="188" r="11.8" fill="#ffb300"/><circle cx="245" cy="185" r="3.4" fill="#ffe082"/>
+</svg>

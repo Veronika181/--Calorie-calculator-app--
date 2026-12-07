@@ -20,6 +20,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ====== Odkaz na odhad ====== */
+.intro-alt {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+
+.intro-alt a {
+  color: var(--kt-green-dark);
+  font-weight: 600;
+}
+
 /* ====== Layout ====== */
 
 header {

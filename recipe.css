@@ -74,7 +74,10 @@ main {
 
 /* === IMAGE === */
 .recipe-image {
+    display: block;
     width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--kt-surface);
     border-radius: var(--kt-radius-md);
     margin-bottom: 1rem;
     object-fit: cover;
@@ -296,4 +299,39 @@ main {
 }
 .recipe-details.open {
     display: block;
+}
+
+/* === PŘEPOČET PORCE === */
+.portion-scale {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--kt-radius-sm);
+    background: var(--kt-green-light);
+    border: 1px solid var(--kt-border);
+    color: var(--kt-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.portion-scale a,
+.portion-scale .link-button {
+    color: var(--kt-green-dark);
+    font-weight: 600;
+}
+
+.portion-scale .link-button {
+    display: inline;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    font-size: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.portion-scale .link-button:hover {
+    background: none;
+    transform: none;
+    box-shadow: none;
 }

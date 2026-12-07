@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+<radialGradient id="sh"><stop offset=".7" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="300" fill="url(#bg)"/>
+<g opacity=".35"><circle cx="40" cy="40" r="5" fill="#fff"/><circle cx="360" cy="260" r="7" fill="#fff"/><circle cx="350" cy="50" r="4" fill="#fff"/><circle cx="55" cy="250" r="6" fill="#fff"/></g>
+<path d="M330 70 l0 160 M318 70 l0 40 q12 12 24 0 l0 -40" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M70 70 q16 30 0 60 l0 100" stroke="#ffffff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+<ellipse cx="200" cy="160" rx="118" ry="118" fill="url(#sh)"/>
+<circle cx="200" cy="152" r="112" fill="#ffffff"/>
+<circle cx="200" cy="152" r="92" fill="#f5f3ee" stroke="#ebe6dc" stroke-width="2"/>
+<ellipse cx="200" cy="173" rx="62" ry="38" fill="#d79b55" stroke="#b77b38" stroke-width="2"/><ellipse cx="200" cy="164" rx="62" ry="38" fill="#d79b55" stroke="#b77b38" stroke-width="2"/><ellipse cx="200" cy="155" rx="62" ry="38" fill="#d79b55" stroke="#b77b38" stroke-width="2"/><ellipse cx="200" cy="146" rx="62" ry="38" fill="#d79b55" stroke="#b77b38" stroke-width="2"/><ellipse cx="200" cy="145" rx="44" ry="24" fill="#e7b46a"/><path d="M170,141 q20,-14 50,2 q-10,24 -20,30" fill="none" stroke="#8d5524" stroke-width="5" stroke-linecap="round" opacity=".7"/><circle cx="186" cy="120" r="9" fill="#fff3b0" stroke="#e6c84f" stroke-width="2"/><circle cx="200" cy="114" r="9" fill="#fff3b0" stroke="#e6c84f" stroke-width="2"/><circle cx="214" cy="120" r="9" fill="#fff3b0" stroke="#e6c84f" stroke-width="2"/><circle cx="240.9" cy="176.7" r="7" fill="#3949ab"/><circle cx="238.9" cy="174.7" r="2" fill="#fff" opacity=".5"/><circle cx="242.0" cy="168.5" r="7" fill="#3949ab"/><circle cx="240.0" cy="166.5" r="2" fill="#fff" opacity=".5"/><circle cx="233.6" cy="163.6" r="7" fill="#ad1457"/><circle cx="231.6" cy="161.6" r="2" fill="#fff" opacity=".5"/><circle cx="240.6" cy="161.0" r="7" fill="#5e35b1"/><circle cx="238.6" cy="159.0" r="2" fill="#fff" opacity=".5"/>
+</svg>
