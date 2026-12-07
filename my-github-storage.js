@@ -2,8 +2,31 @@ const GITHUB_REPO = "Veronika181/My-recipes";
 const GITHUB_BRANCH = "main";
 const GITHUB_API = `https://api.github.com/repos/${GITHUB_REPO}/contents`;
 
+const GITHUB_TOKEN_KEY = "github_token";
+
+// Token se drží jen v sessionStorage: po zavření záložky zmizí.
 function githubToken() {
-    return localStorage.getItem("github_token") || "";
+    const sessionToken = sessionStorage.getItem(GITHUB_TOKEN_KEY);
+    if (sessionToken) return sessionToken;
+
+    // Jednorázová migrace ze starého localStorage do sessionStorage.
+    const legacyToken = localStorage.getItem(GITHUB_TOKEN_KEY);
+    if (legacyToken) {
+        sessionStorage.setItem(GITHUB_TOKEN_KEY, legacyToken);
+        localStorage.removeItem(GITHUB_TOKEN_KEY);
+        return legacyToken;
+    }
+    return "";
+}
+
+function ulozGithubToken(token) {
+    sessionStorage.setItem(GITHUB_TOKEN_KEY, token);
+    localStorage.removeItem(GITHUB_TOKEN_KEY);
+}
+
+function smazGithubToken() {
+    sessionStorage.removeItem(GITHUB_TOKEN_KEY);
+    localStorage.removeItem(GITHUB_TOKEN_KEY);
 }
 
 function githubJeNastaven() {
@@ -109,7 +132,7 @@ function inicializujGithubUI(naPoKonekci) {
     });
 
     const tokenInput = document.getElementById("github-token-input");
-    if (githubJeNastaven()) tokenInput.value = localStorage.getItem("github_token");
+    if (githubJeNastaven()) tokenInput.value = githubToken();
 
     document.getElementById("github-save-token-btn").addEventListener("click", async () => {
         const token = tokenInput.value.trim();
@@ -117,7 +140,7 @@ function inicializujGithubUI(naPoKonekci) {
         nastavljGithubStatus("Ověřuji...", "");
         const ok = await githubOverToken(token);
         if (ok) {
-            localStorage.setItem("github_token", token);
+            ulozGithubToken(token);
             nastavljGithubStatus("Připojeno k GitHubu ✓", "ok");
             aktualizujBadge();
             if (naPoKonekci) await naPoKonekci();
@@ -127,7 +150,7 @@ function inicializujGithubUI(naPoKonekci) {
     });
 
     document.getElementById("github-clear-token-btn").addEventListener("click", () => {
-        localStorage.removeItem("github_token");
+        smazGithubToken();
         document.getElementById("github-token-input").value = "";
         nastavljGithubStatus("Odpojeno.", "");
         aktualizujBadge();
