@@ -1,0 +1,15 @@
+{
+  "name": "calorie-calculator-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kalkulačka živin – testy v Playwrightu",
+  "scripts": {
+    "start": "node tests/server.mjs",
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.0.0"
+  }
+}

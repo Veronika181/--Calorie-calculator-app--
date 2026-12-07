@@ -32,18 +32,22 @@ Pak otevři http://localhost:8000.
 
 ## Testy
 
-Ve složce `tests/` je kouřový test v Playwrightu, který projde všechny HTML stránky a proklikne jejich tlačítka a odkazy:
+Testy jsou v Playwrightu ve složce `tests/`:
+
+- `calorie-app.spec.ts`: úvodní stránka a kalkulačka (výpočet gramů, předvolby, chybové hlášky, počet jídel, uložení nastavení). Běží v desktopovém Chromu i v mobilním zobrazení.
+- `click-smoke.spec.ts`: projde všechny HTML stránky a proklikne jejich tlačítka a odkazy.
 
 ```
-npm init -y
-npm i -D @playwright/test
+npm ci
 npx playwright install chromium
-npx playwright test tests/click-smoke.spec.ts
+npm test
 ```
+
+Testy si samy spustí lokální server (`tests/server.mjs`). Na GitHubu běží při každém pushi a pull requestu (`.github/workflows/playwright.yml`).
 
 ## Nasazení
 
-Při pushi do `master` web nasadí na GitHub Pages workflow `.github/workflows/static.yml`.
+Při pushi do `master` web nasadí na GitHub Pages workflow `.github/workflows/static.yml`. Testy spouští `.github/workflows/playwright.yml`.
 
 ## Technologie
 
