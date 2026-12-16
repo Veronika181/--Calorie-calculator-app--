@@ -27,21 +27,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("save-goals-btn").addEventListener("click", ulozProfil);
 
-    document.getElementById("bmr-apply-btn").addEventListener("click", () => {
-        const bmr = parseFloat(document.getElementById("bmr-input").value);
-        if (!bmr || bmr <= 0) return;
-        const kcal    = Math.round(bmr * 0.96);
-        const protein = Math.round(kcal * 0.29 / 4);
-        const carbs   = Math.round(kcal * 0.39 / 4);
-        const fat     = Math.round(kcal * 0.29 / 9);
-        document.getElementById("goal-kcal").value    = kcal;
-        document.getElementById("goal-protein").value = protein;
-        document.getElementById("goal-carbs").value   = carbs;
-        document.getElementById("goal-fat").value     = fat;
-        const msg = document.getElementById("bmr-msg");
-        msg.style.color = "#8bc34a";
-        msg.textContent = `Přepočítáno: ${kcal} kcal | B: ${protein} g | S: ${carbs} g | T: ${fat} g`;
-    });
+    document.getElementById("calc-apply-btn").addEventListener("click", prevzitZKalkulacky);
+    zobrazInfoKalkulacky();
 
     KATEGORIE.forEach(cat => {
         document.querySelector(`.add-recipe-btn[data-cat="${cat}"]`).addEventListener("click", () => {
@@ -70,10 +57,58 @@ async function nactiProfilAplan() {
         plan   = JSON.parse(localStorage.getItem("denni_plan") || "{}");
     }
 
+    // Bez vlastních cílů převezmeme ty z kalkulačky.
+    const kalk = cileZKalkulacky();
+    if (!profil.kcal && kalk) {
+        profil = kalk;
+        localStorage.setItem("profil", JSON.stringify(profil));
+    }
+
     if (profil.kcal)    document.getElementById("goal-kcal").value    = profil.kcal;
     if (profil.protein) document.getElementById("goal-protein").value = profil.protein;
     if (profil.carbs)   document.getElementById("goal-carbs").value   = profil.carbs;
     if (profil.fat)     document.getElementById("goal-fat").value     = profil.fat;
+}
+
+// === CÍLE Z KALKULAČKY ===
+function cileZKalkulacky() {
+    try {
+        const m = JSON.parse(localStorage.getItem("macroPlan") || "null");
+        if (!m || !m.calories) return null;
+        return { kcal: m.calories, protein: m.protein, carbs: m.carbs, fat: m.fat };
+    } catch (e) { return null; }
+}
+
+function cileJidel() {
+    try { return JSON.parse(localStorage.getItem("mealMacros") || "{}") || {}; }
+    catch (e) { return {}; }
+}
+
+function zobrazInfoKalkulacky() {
+    const kalk = cileZKalkulacky();
+    const info = document.getElementById("calc-info");
+    const btn  = document.getElementById("calc-apply-btn");
+    if (kalk) {
+        info.textContent = `V kalkulačce máte: ${kalk.kcal} kcal | B: ${kalk.protein} g | S: ${kalk.carbs} g | T: ${kalk.fat} g.`;
+        btn.disabled = false;
+    } else {
+        info.textContent = "Zatím nemáte nic spočítané. Zadejte si v kalkulačce denní energii a poměr živin.";
+        btn.disabled = true;
+    }
+}
+
+async function prevzitZKalkulacky() {
+    const kalk = cileZKalkulacky();
+    if (!kalk) return;
+    document.getElementById("goal-kcal").value    = kalk.kcal;
+    document.getElementById("goal-protein").value = kalk.protein;
+    document.getElementById("goal-carbs").value   = kalk.carbs;
+    document.getElementById("goal-fat").value     = kalk.fat;
+    await ulozProfil();
+    renderVsechnyMaly();
+    const msg = document.getElementById("calc-msg");
+    msg.style.color = "var(--kt-green-dark)";
+    msg.textContent = "Cíle převzaty a uloženy.";
 }
 
 async function ulozProfil() {
@@ -170,11 +205,16 @@ function renderMeal(cat) {
         list.appendChild(row);
     });
 
+    const radky = [];
     if (den[cat].length > 0) {
-        subtotal.textContent = `Celkem: ${Math.round(catKcal)} kcal | B: ${Math.round(catProtein*10)/10} g | S: ${Math.round(catCarbs*10)/10} g | T: ${Math.round(catFat*10)/10} g`;
-    } else {
-        subtotal.textContent = "";
+        radky.push(`Celkem: ${Math.round(catKcal)} kcal | B: ${Math.round(catProtein*10)/10} g | S: ${Math.round(catCarbs*10)/10} g | T: ${Math.round(catFat*10)/10} g`);
     }
+    const cil = cileJidel()[cat];
+    if (cil) {
+        radky.push(`Cíl z kalkulačky: ${cil.kcal} kcal | B: ${cil.protein} g | S: ${cil.carbs} g | T: ${cil.fat} g`);
+    }
+    subtotal.textContent = radky.join("\n");
+    subtotal.style.whiteSpace = "pre-line";
 }
 
 function renderSoucet() {
