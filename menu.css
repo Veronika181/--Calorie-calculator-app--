@@ -239,7 +239,7 @@ body {
 }
 
 #carbs-circle { background: var(--kt-orange); }
-#fats-circle  { background: #3b82f6; }
+#fats-circle  { background: #1d4ed8; }
 
 .circle-and-submit {
   grid-column: span 3;

@@ -3,17 +3,17 @@
 
 :root {
   /* Primary Colors */
-  --kt-green:       #3dba7f;
-  --kt-green-dark:  #2fa06b;
+  --kt-green:       #1f7d53;
+  --kt-green-dark:  #1a5c3e;
   --kt-green-light: #e8f8f1;
   --kt-green-soft:  rgba(61, 186, 127, 0.12);
-  --kt-orange:      #f59e0b;
-  --kt-orange-dark: #d97706;
+  --kt-orange:      #b45309;
+  --kt-orange-dark: #92400e;
   --kt-orange-soft: rgba(245, 158, 11, 0.16);
 
   /* Neutral Colors */
   --kt-text:        #1c1c1c;
-  --kt-text-muted:  #6b7280;
+  --kt-text-muted:  #374151;
   --kt-border:      #c4dfce;
   --kt-bg:          #b7dbc2;
   --kt-white:       #ffffff;

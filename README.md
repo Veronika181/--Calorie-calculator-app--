@@ -10,7 +10,7 @@ Webová aplikace, která z cíle, který si sama zadáš (denní kalorie a pomě
 - **Volitelný odhad podle těla** (`input.html` → `advanced.html` → `result.html`): pokud cíl neznáš, odhadne denní příjem podle věku, výšky, váhy a aktivity.
 - **Moje recepty** (`my-recipes.html`): vlastní recepty s přepočtem živin.
 - **Denní plán** (`my-planner.html`) a **měsíční přehled** (`my-calendar.html`).
-- **Profil a nastavení**: přihlášení, registrace, cíle a oznámení.
+- **Přihlášení a registrace** (`login.html`, `signup.html`): ukázka obrazovek, bez serveru.
 - Světlý a tmavý režim, česky.
 
 ## Ukládání dat
@@ -30,12 +30,29 @@ python -m http.server 8000
 
 Pak otevři http://localhost:8000.
 
-## Testy
+## Testovací strategie
 
-Testy jsou v Playwrightu ve složce `tests/`:
+**Co je nejdůležitější:** kalkulačka musí počítat správně, protože z ní berou hodnoty ostatní stránky (Jídelníček, Recepty, Denní plán). Proto má nejvíc testů výpočet a předávání hodnot dál.
 
-- `calorie-app.spec.ts`: úvodní stránka a kalkulačka (výpočet gramů, předvolby, chybové hlášky, počet jídel, uložení nastavení). Běží v desktopovém Chromu i v mobilním zobrazení.
-- `click-smoke.spec.ts`: projde všechny HTML stránky a proklikne jejich tlačítka a odkazy.
+| Oblast | Co se ověřuje | Soubor |
+| --- | --- | --- |
+| Výpočty | gramy živin z kcal a poměru (1 g B/S = 4 kcal, 1 g T = 9 kcal), předvolby, rozdělení do 3–5 jídel | `calorie-app.spec.ts` |
+| Validace | kcal mimo 800–6 000, poměr, který nedává 100 % | `calorie-app.spec.ts` |
+| Ukládání | nastavení zůstane po obnovení stránky | `calorie-app.spec.ts` |
+| Propojení stránek | Denní plán převezme cíle z kalkulačky, i cíle po jídlech | `calorie-app.spec.ts` |
+| Přístupnost | 6 hlavních stránek podle WCAG 2.1 A/AA (axe-core), včetně kontrastu barev | `pristupnost.spec.ts` |
+| Smoke test | každá HTML stránka se načte a její tlačítka a odkazy jdou proklikat | `click-smoke.spec.ts` |
+
+**Kde testy běží:** desktopový Chrome a mobilní zobrazení (Pixel 7, bez smoke testu). Na GitHubu při každém pushi a pull requestu (`.github/workflows/playwright.yml`).
+
+**Zásady:**
+- Lokátory podle role a popisku (`getByRole`), jako je vidí uživatel a čtečka obrazovky; ID jen u vypočtených hodnot.
+- Každý test začíná s prázdným `localStorage`, takže na sobě testy nezávisí.
+- Očekávané hodnoty jsou spočítané ručně a v testu je u nich vzorec.
+
+**Co se netestuje:** synchronizace s GitHubem (potřebuje skutečný token) a vizuální podoba stránek (kontroluje se ručně v náhledu).
+
+### Spuštění testů
 
 ```
 npm ci
@@ -43,7 +60,7 @@ npx playwright install chromium
 npm test
 ```
 
-Testy si samy spustí lokální server (`tests/server.mjs`). Na GitHubu běží při každém pushi a pull requestu (`.github/workflows/playwright.yml`).
+Testy si samy spustí lokální server (`tests/server.mjs`).
 
 ## Nasazení
 
