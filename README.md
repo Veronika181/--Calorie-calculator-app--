@@ -10,7 +10,6 @@ Webová aplikace, která z cíle, který si sama zadáš (denní kalorie a pomě
 - **Volitelný odhad podle těla** (`input.html` → `advanced.html` → `result.html`): pokud cíl neznáš, odhadne denní příjem podle věku, výšky, váhy a aktivity.
 - **Moje recepty** (`my-recipes.html`): vlastní recepty s přepočtem živin.
 - **Denní plán** (`my-planner.html`) a **měsíční přehled** (`my-calendar.html`).
-- **Přihlášení a registrace** (`login.html`, `signup.html`): ukázka obrazovek, bez serveru.
 - Světlý a tmavý režim, česky.
 
 ## Ukládání dat
