@@ -67,3 +67,48 @@ test.describe('Kalkulačka živin', () => {
     await expect(page.locator('#kcal')).toHaveValue('2400');
   });
 });
+
+test.describe('Denní plán a kalkulačka', () => {
+  test('bez spočítaných hodnot je převzetí vypnuté', async ({ page }) => {
+    await page.goto('/my-planner.html');
+    await expect(page.locator('#calc-info')).toContainText('Zatím nemáte nic spočítané');
+    await expect(page.getByRole('button', { name: 'Převzít z kalkulačky' })).toBeDisabled();
+    await expect(page.locator('#goal-kcal')).toHaveValue('');
+  });
+
+  test('cíle se samy vyplní z kalkulačky, i po jídlech', async ({ page }) => {
+    await page.goto('/kalkulacka.html');
+    await page.locator('#kcal').fill('2500');
+    await page.getByRole('button', { name: '5 jídel' }).click();
+    await expect(page.locator('#gP')).toHaveText('188 g');
+
+    await page.goto('/my-planner.html');
+    await expect(page.locator('#calc-info')).toContainText('2500 kcal');
+    await expect(page.locator('#goal-kcal')).toHaveValue('2500');
+    await expect(page.locator('#goal-protein')).toHaveValue('188');
+    await expect(page.locator('#goal-carbs')).toHaveValue('250');
+    await expect(page.locator('#goal-fat')).toHaveValue('83');
+    // Obě svačiny (2 × 10 %) se sečtou do jedné.
+    await expect(page.locator('#subtotal-svacina')).toContainText('Cíl z kalkulačky: 500 kcal');
+    await expect(page.locator('#total-kcal-label')).toHaveText('0 / 2500 kcal');
+  });
+
+  test('tlačítko přepíše vlastní cíle hodnotami z kalkulačky', async ({ page }) => {
+    await page.goto('/kalkulacka.html');
+    await page.locator('#kcal').fill('2400');
+    await expect(page.locator('#gP')).toHaveText('180 g');
+
+    await page.goto('/my-planner.html');
+    await page.locator('#goal-kcal').fill('1800');
+    await page.getByRole('button', { name: 'Uložit cíle' }).click();
+    await expect(page.locator('#total-kcal-label')).toHaveText('0 / 1800 kcal');
+
+    await page.getByRole('button', { name: 'Převzít z kalkulačky' }).click();
+    await expect(page.locator('#calc-msg')).toHaveText('Cíle převzaty a uloženy.');
+    await expect(page.locator('#goal-kcal')).toHaveValue('2400');
+    await expect(page.locator('#total-kcal-label')).toHaveText('0 / 2400 kcal');
+
+    await page.reload();
+    await expect(page.locator('#goal-kcal')).toHaveValue('2400');
+  });
+});
