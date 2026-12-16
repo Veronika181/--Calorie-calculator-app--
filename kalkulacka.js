@@ -101,6 +101,19 @@ function saveState(daily, meals) {
     localStorage.setItem('mealTargets', JSON.stringify({
         breakfast: byKey.snidane, lunch: byKey.obed, dinner: byKey.vecere
     }));
+
+    // Cíle po jídlech pro Denní plán (obě svačiny sečtené do jedné).
+    const perMeal = {};
+    for (const m of meals) {
+        const k = m.key.startsWith('svacina') ? 'svacina' : m.key;
+        const t = perMeal[k] || (perMeal[k] = { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+        t.kcal += m.kcal; t.protein += m.p; t.carbs += m.s; t.fat += m.t;
+    }
+    for (const t of Object.values(perMeal)) {
+        t.kcal = Math.round(t.kcal); t.protein = Math.round(t.protein);
+        t.carbs = Math.round(t.carbs); t.fat = Math.round(t.fat);
+    }
+    localStorage.setItem('mealMacros', JSON.stringify(perMeal));
 }
 
 /* ---------- výpočty ---------- */
