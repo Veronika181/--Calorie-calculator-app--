@@ -1,13 +1,23 @@
 /* === Kalkulačka živin === */
 :root {
-    --macro-p: #1a5c3e;
-    --macro-s: #b45309;
-    --macro-t: #1d4ed8;
+    /* Barvy živin: liší se i světlostí, ne jen odstínem. */
+    --macro-p: #2f64a8;
+    --macro-s: #d6952b;
+    --macro-t: #a6482a;
+    /* Tmavší varianty pro text na bílé (kontrast 4.5:1). */
+    --macro-p-text: #2a5a97;
+    --macro-s-text: #8a5a12;
+    --macro-t-text: #96401f;
+    /* Světlejší varianty pro tmavý panel výsledku. */
+    --macro-p-light: #7fb0ea;
+    --macro-s-light: #e8b04b;
+    --macro-t-light: #ec8d68;
+    --calc-ink: #17221c;
 }
 
 main.calc {
     display: block;
-    max-width: 920px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: 2rem 1rem 3rem;
     box-sizing: border-box;
@@ -152,30 +162,86 @@ main.calc {
     color: #fff;
 }
 
+/* --- rozvržení: nastavení vlevo, výsledek vpravo --- */
+.calc-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.calc-settings {
+    flex: 1 1 460px;
+    min-width: 0;
+}
+
+.calc-settings .calc-card:last-child {
+    margin-bottom: 0;
+}
+
+/* --- kcal: tlačítka −/+ --- */
+.kcal-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.calc .step-btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: var(--kt-radius-md);
+    border: 1px solid var(--kt-border);
+    background: var(--kt-white);
+    color: var(--kt-text);
+    font-size: 1.5rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.calc .step-btn:hover {
+    background: var(--kt-green-light);
+    box-shadow: none;
+    transform: none;
+}
+
+.kcal-input input {
+    font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
 /* --- poměr --- */
-.ratio-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
+.ratio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
 }
 
 .ratio-item {
-    border: 1px solid var(--kt-border);
-    border-top: 4px solid var(--c);
-    border-radius: var(--kt-radius-md);
-    padding: 0.85rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 0.4rem 1rem;
 }
 
-.macro-p { --c: var(--macro-p); }
-.macro-s { --c: var(--macro-s); }
-.macro-t { --c: var(--macro-t); }
+.macro-p { --c: var(--macro-p); --ct: var(--macro-p-text); --cl: var(--macro-p-light); }
+.macro-s { --c: var(--macro-s); --ct: var(--macro-s-text); --cl: var(--macro-s-light); }
+.macro-t { --c: var(--macro-t); --ct: var(--macro-t-text); --cl: var(--macro-t-light); }
 
 .ratio-item label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-weight: 600;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--c);
+    flex: none;
 }
 
 .pct {
@@ -192,35 +258,238 @@ main.calc {
     font-size: 1rem;
 }
 
-.ratio-item strong {
-    font-size: 1.6rem;
-    color: var(--c);
-}
-
 .ratio-item small {
+    min-width: 72px;
+    text-align: right;
     color: var(--kt-text-muted);
+    font-variant-numeric: tabular-nums;
 }
 
-.ratio-bar {
-    display: flex;
+.ratio-track {
+    grid-column: 1 / -1;
     height: 10px;
     border-radius: 999px;
+    background: #edf2ee;
     overflow: hidden;
-    margin-top: 1rem;
-    background: var(--kt-surface);
 }
 
-.ratio-bar span {
+.ratio-track span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--c);
     transition: width 0.25s ease;
 }
 
-.bar-p { background: var(--macro-p); }
-.bar-s { background: var(--macro-s); }
-.bar-t { background: var(--macro-t); }
+.ratio-sum {
+    margin-top: 0.9rem;
+    color: var(--kt-green-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.ratio-sum::before {
+    content: "✓ ";
+}
+
+.ratio-sum[hidden] {
+    display: none;
+}
+
+/* --- přepínač počtu jídel --- */
+.segmented {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--kt-radius-md);
+    background: #edf2ee;
+    margin-bottom: 1rem;
+}
+
+.calc .segmented button {
+    min-height: 40px;
+    padding: 0 1.1rem;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--kt-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.calc .segmented button:hover {
+    background: rgba(255, 255, 255, 0.6);
+    transform: none;
+    box-shadow: none;
+}
+
+.calc .segmented button.active {
+    background: var(--kt-white);
+    color: var(--kt-text);
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* --- výsledek --- */
+.calc-result {
+    flex: 1 1 340px;
+    min-width: 0;
+    position: sticky;
+    top: 1rem;
+    background: var(--calc-ink);
+    color: #fff;
+    border-radius: 22px;
+    padding: 1.6rem;
+    box-shadow: var(--kt-shadow-md);
+}
+
+.calc-result h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.2rem;
+}
+
+.result-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.ring {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    flex: none;
+}
+
+.ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring circle {
+    fill: none;
+    stroke-width: 18;
+    transition: stroke-dasharray 0.3s ease, stroke-dashoffset 0.3s ease;
+}
+
+.ring-bg { stroke: #2c3a32; }
+.ring-p { stroke: var(--macro-p-light); }
+.ring-s { stroke: var(--macro-s-light); }
+.ring-t { stroke: var(--macro-t-light); }
+
+.ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-center strong {
+    font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+    font-size: 1.85rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.ring-center span {
+    font-size: 0.8rem;
+    color: #b9c7be;
+}
+
+.result-grams {
+    flex: 1 1 150px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.result-grams div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #2c3a32;
+}
+
+.result-grams dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #dce5df;
+    font-size: 0.95rem;
+}
+
+.result-grams .dot {
+    background: var(--cl);
+}
+
+.result-grams dd {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.result-actions .btn {
+    flex: 1 1 170px;
+    min-height: 48px;
+    padding: 0.6rem 1rem;
+    border-radius: var(--kt-radius-md);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.result-actions .result-primary {
+    background: #7bd3a2;
+    color: #0f2219;
+}
+
+.result-actions .result-primary:hover {
+    background: #96dfb6;
+    color: #0f2219;
+}
+
+.result-actions .result-secondary {
+    background: transparent;
+    border: 1px solid #4a5d52;
+    color: #fff;
+    box-shadow: none;
+}
+
+.result-actions .result-secondary:hover {
+    background: #223029;
+    color: #fff;
+}
+
+.result-note {
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    color: #b9c7be;
+}
 
 /* --- tabulka jídel --- */
 .table-wrap {
     overflow-x: auto;
+}
+
+/* Posouvá se obal (dá se na něj dostat klávesnicí), ne tabulka uvnitř. */
+.table-wrap > table {
+    display: table;
+    overflow: visible;
 }
 
 .meal-table {
@@ -265,9 +534,9 @@ main.calc {
     font-size: 0.92rem;
 }
 
-.meal-table .c-p { color: var(--macro-p); }
-.meal-table .c-s { color: var(--macro-s); }
-.meal-table .c-t { color: var(--macro-t); }
+.meal-table .c-p { color: var(--macro-p-text); }
+.meal-table .c-s { color: var(--macro-s-text); }
+.meal-table .c-t { color: var(--macro-t-text); }
 
 /* --- porce --- */
 .portions {
@@ -359,7 +628,17 @@ main.calc {
 @media (max-width: 680px) {
     .calc-intro h1 { font-size: 1.6rem; }
     .calc-card { padding: 1.1rem; }
-    .ratio-grid { grid-template-columns: 1fr; }
-    .ratio-item { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; text-align: left; }
-    .ratio-item small { width: 100%; }
+    .kcal-input input { width: 110px; }
+    /* Na mobilu je výsledek nahoře, hned pod nadpisem. */
+    .calc-result { order: -1; position: static; }
+    .calc-result { padding: 1.25rem; }
+    .result-top { flex-wrap: nowrap; gap: 1rem; }
+    .result-grams { flex: 1 1 0; min-width: 0; }
+    .result-grams dd { font-size: 1.2rem; }
+    .ring { width: 112px; height: 112px; }
+    .ring-center strong { font-size: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ring circle, .ratio-track span { transition: none; }
 }

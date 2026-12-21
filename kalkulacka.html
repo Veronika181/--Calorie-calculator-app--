@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kalkulačka živin – CalorieTracker</title>
     <link rel="stylesheet" href="ui-kit.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
     <link rel="stylesheet" href="kalkulacka.css">
 </head>
 <body>
@@ -23,87 +25,123 @@
         <a href="my-recipes.html">Moje recepty</a>
         <a href="my-planner.html">Denní plán</a>
         <a href="my-calendar.html">Kalendář</a>
+        <a href="nakup.html">Nákupní seznam</a>
     </nav>
 
     <main class="calc">
         <section class="calc-intro">
             <h1>Kalkulačka živin</h1>
-            <p>Zadejte, kolik energie chcete denně přijmout a v jakém poměru. Spočítáme gramy bílkovin, sacharidů a tuků a kolik čeho sníst k jednotlivým jídlům.</p>
+            <p>Zadejte denní energii a poměr živin. Hned uvidíte, kolik bílkovin, sacharidů a tuků sníst a jak je rozdělit do jídel.</p>
         </section>
 
-        <!-- 1. Denní energie -->
-        <section class="calc-card">
-            <h2><span class="num">1</span> Denní energie</h2>
-            <div class="kcal-row">
-                <label for="kcal">Kolik kcal denně</label>
-                <div class="kcal-input">
-                    <input type="number" id="kcal" min="800" max="6000" step="50" inputmode="numeric">
-                    <span>kcal</span>
-                </div>
-            </div>
-            <p class="hint">Nevíte? <a href="input.html">Odhadněte si potřebu energie podle výšky, váhy a aktivity</a>.</p>
-            <p class="calc-error" id="kcalError" role="alert"></p>
-        </section>
+        <div class="calc-layout">
+            <div class="calc-settings">
+                <!-- 1. Denní energie -->
+                <section class="calc-card">
+                    <h2><span class="num">1</span> Denní energie</h2>
+                    <div class="kcal-row">
+                        <label for="kcal">Kolik kcal denně</label>
+                        <div class="kcal-stepper">
+                            <button type="button" class="step-btn" id="kcalDown" aria-label="Ubrat 50 kcal">−</button>
+                            <div class="kcal-input">
+                                <input type="number" id="kcal" min="800" max="6000" step="50" inputmode="numeric">
+                                <span>kcal</span>
+                            </div>
+                            <button type="button" class="step-btn" id="kcalUp" aria-label="Přidat 50 kcal">+</button>
+                        </div>
+                    </div>
+                    <p class="hint">Nevíte? <a href="input.html">Odhadněte si potřebu energie podle výšky, váhy a aktivity</a> (volitelné).</p>
+                    <p class="calc-error" id="kcalError" role="alert"></p>
+                </section>
 
-        <!-- 2. Poměr živin -->
-        <section class="calc-card">
-            <h2><span class="num">2</span> Poměr živin</h2>
-            <div class="presets" role="group" aria-label="Předvolby poměru">
-                <button type="button" class="preset" data-p="30" data-s="40" data-t="30">Vyvážený</button>
-                <button type="button" class="preset" data-p="35" data-s="35" data-t="30">Více bílkovin</button>
-                <button type="button" class="preset" data-p="20" data-s="55" data-t="25">Sportovní</button>
-                <button type="button" class="preset" data-p="30" data-s="20" data-t="50">Méně sacharidů</button>
-            </div>
-            <div class="ratio-grid">
-                <div class="ratio-item macro-p">
-                    <label for="pctP">Bílkoviny</label>
-                    <div class="pct"><input type="number" id="pctP" min="0" max="100" step="1"> %</div>
-                    <strong id="gP">–</strong>
-                    <small id="kP"></small>
-                </div>
-                <div class="ratio-item macro-s">
-                    <label for="pctS">Sacharidy</label>
-                    <div class="pct"><input type="number" id="pctS" min="0" max="100" step="1"> %</div>
-                    <strong id="gS">–</strong>
-                    <small id="kS"></small>
-                </div>
-                <div class="ratio-item macro-t">
-                    <label for="pctT">Tuky</label>
-                    <div class="pct"><input type="number" id="pctT" min="0" max="100" step="1"> %</div>
-                    <strong id="gT">–</strong>
-                    <small id="kT"></small>
-                </div>
-            </div>
-            <div class="ratio-bar" aria-hidden="true"><span class="bar-p"></span><span class="bar-s"></span><span class="bar-t"></span></div>
-            <p class="calc-error" id="ratioError" role="alert"></p>
-            <p class="hint">1 g bílkovin nebo sacharidů = 4 kcal, 1 g tuku = 9 kcal.</p>
-        </section>
+                <!-- 2. Poměr živin -->
+                <section class="calc-card">
+                    <h2><span class="num">2</span> Poměr živin</h2>
+                    <div class="presets" role="group" aria-label="Předvolby poměru">
+                        <button type="button" class="preset" data-p="30" data-s="40" data-t="30">Vyvážený</button>
+                        <button type="button" class="preset" data-p="35" data-s="35" data-t="30">Více bílkovin</button>
+                        <button type="button" class="preset" data-p="20" data-s="55" data-t="25">Sportovní</button>
+                        <button type="button" class="preset" data-p="30" data-s="20" data-t="50">Méně sacharidů</button>
+                    </div>
+                    <div class="ratio-list">
+                        <div class="ratio-item macro-p">
+                            <label for="pctP"><span class="dot" aria-hidden="true"></span>Bílkoviny</label>
+                            <div class="pct"><input type="number" id="pctP" min="0" max="100" step="1"> %</div>
+                            <small id="kP"></small>
+                            <div class="ratio-track" aria-hidden="true"><span class="bar-p"></span></div>
+                        </div>
+                        <div class="ratio-item macro-s">
+                            <label for="pctS"><span class="dot" aria-hidden="true"></span>Sacharidy</label>
+                            <div class="pct"><input type="number" id="pctS" min="0" max="100" step="1"> %</div>
+                            <small id="kS"></small>
+                            <div class="ratio-track" aria-hidden="true"><span class="bar-s"></span></div>
+                        </div>
+                        <div class="ratio-item macro-t">
+                            <label for="pctT"><span class="dot" aria-hidden="true"></span>Tuky</label>
+                            <div class="pct"><input type="number" id="pctT" min="0" max="100" step="1"> %</div>
+                            <small id="kT"></small>
+                            <div class="ratio-track" aria-hidden="true"><span class="bar-t"></span></div>
+                        </div>
+                    </div>
+                    <p class="ratio-sum" id="ratioOk">Součet 100 %</p>
+                    <p class="calc-error" id="ratioError" role="alert"></p>
+                    <p class="hint">1 g bílkovin nebo sacharidů = 4 kcal, 1 g tuku = 9 kcal.</p>
+                </section>
 
-        <!-- 3. Rozdělení do jídel -->
-        <section class="calc-card">
-            <h2><span class="num">3</span> Rozdělení do jídel</h2>
-            <div class="presets" role="group" aria-label="Počet jídel denně">
-                <button type="button" class="meals-btn" data-n="3">3 jídla</button>
-                <button type="button" class="meals-btn" data-n="4">4 jídla</button>
-                <button type="button" class="meals-btn" data-n="5">5 jídel</button>
+                <!-- 3. Rozdělení do jídel -->
+                <section class="calc-card">
+                    <h2><span class="num">3</span> Rozdělení do jídel</h2>
+                    <div class="segmented" role="group" aria-label="Počet jídel denně">
+                        <button type="button" class="meals-btn" data-n="3">3 jídla</button>
+                        <button type="button" class="meals-btn" data-n="4">4 jídla</button>
+                        <button type="button" class="meals-btn" data-n="5">5 jídel</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="meal-table">
+                            <thead>
+                                <tr><th scope="col">Jídlo</th><th scope="col">Podíl</th><th scope="col">kcal</th><th scope="col">Bílkoviny</th><th scope="col">Sacharidy</th><th scope="col">Tuky</th></tr>
+                            </thead>
+                            <tbody id="mealRows"></tbody>
+                            <tfoot>
+                                <tr><th scope="row">Celkem</th><td id="shareSum"></td><td id="sumK"></td><td id="sumP"></td><td id="sumS"></td><td id="sumT"></td></tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="calc-error" id="shareError" role="alert"></p>
+                </section>
             </div>
-            <div class="table-wrap">
-                <table class="meal-table">
-                    <thead>
-                        <tr><th scope="col">Jídlo</th><th scope="col">Podíl</th><th scope="col">kcal</th><th scope="col">Bílkoviny</th><th scope="col">Sacharidy</th><th scope="col">Tuky</th></tr>
-                    </thead>
-                    <tbody id="mealRows"></tbody>
-                    <tfoot>
-                        <tr><th scope="row">Celkem</th><td id="shareSum"></td><td id="sumK"></td><td id="sumP"></td><td id="sumS"></td><td id="sumT"></td></tr>
-                    </tfoot>
-                </table>
-            </div>
-            <p class="calc-error" id="shareError" role="alert"></p>
-        </section>
+
+            <!-- Výsledek -->
+            <aside class="calc-result" aria-labelledby="resultTitle">
+                <h2 id="resultTitle">Kolik čeho sníst</h2>
+                <div class="result-top">
+                    <div class="ring">
+                        <svg viewBox="0 0 160 160" role="img" aria-labelledby="ringLabel">
+                            <title id="ringLabel">Poměr živin</title>
+                            <circle class="ring-bg" cx="80" cy="80" r="64"></circle>
+                            <circle class="ring-p" id="ringP" cx="80" cy="80" r="64"></circle>
+                            <circle class="ring-s" id="ringS" cx="80" cy="80" r="64"></circle>
+                            <circle class="ring-t" id="ringT" cx="80" cy="80" r="64"></circle>
+                        </svg>
+                        <div class="ring-center"><strong id="ringKcal">–</strong><span>kcal denně</span></div>
+                    </div>
+                    <dl class="result-grams">
+                        <div class="macro-p"><dt><span class="dot" aria-hidden="true"></span>Bílkoviny</dt><dd id="gP">–</dd></div>
+                        <div class="macro-s"><dt><span class="dot" aria-hidden="true"></span>Sacharidy</dt><dd id="gS">–</dd></div>
+                        <div class="macro-t"><dt><span class="dot" aria-hidden="true"></span>Tuky</dt><dd id="gT">–</dd></div>
+                    </dl>
+                </div>
+                <div class="result-actions">
+                    <a class="btn result-primary" href="my-planner.html">Použít v Denním plánu</a>
+                    <a class="btn result-secondary" href="nakup.html">Nákupní seznam</a>
+                </div>
+                <p class="result-note">Ukládá se automaticky v tomto prohlížeči.</p>
+            </aside>
+        </div>
 
         <!-- 4. Kolik čeho sníst -->
         <section class="calc-card">
-            <h2><span class="num">4</span> Kolik čeho sníst</h2>
+            <h2><span class="num">4</span> Konkrétní potraviny k jídlům</h2>
             <p class="hint">U každého jídla vyberte zdroj bílkovin, sacharidů a tuků. Gramy dopočítáme tak, aby jídlo co nejvíc sedělo na váš cíl. Zeleninu přidejte podle chuti.</p>
             <div id="portions" class="portions"></div>
         </section>

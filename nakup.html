@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nákupní seznam – CalorieTracker</title>
+    <link rel="stylesheet" href="ui-kit.css">
+    <link rel="stylesheet" href="kalkulacka.css">
+    <link rel="stylesheet" href="nakup.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="app-header-inner">
+            <a class="app-brand" href="index.html"><img src="logo.svg" class="logo" alt=""> CalorieTracker</a>
+            <span class="step-chip">Nákup</span>
+        </div>
+    </header>
+    <nav class="app-top-nav" aria-label="Hlavní stránky">
+        <a href="kalkulacka.html">Kalkulačka</a>
+        <a href="menu.html">Jídelníček</a>
+        <a href="addfood.html">Přidat jídlo</a>
+        <a href="choosemeal.html">Vybrat jídlo</a>
+        <a href="recipe.html">Recepty</a>
+        <a href="my-recipes.html">Moje recepty</a>
+        <a href="my-planner.html">Denní plán</a>
+        <a href="my-calendar.html">Kalendář</a>
+        <a href="nakup.html" aria-current="page">Nákupní seznam</a>
+    </nav>
+
+    <main class="calc">
+        <section class="calc-intro">
+            <h1>Nákupní seznam</h1>
+            <p>Z cílů v kalkulačce sestavíme jídelníček na několik dní, spočítáme makra a kolik čeho koupit. U každé položky je odkaz na hledání na Rohlik.cz.</p>
+        </section>
+
+        <p class="hint calc-card" id="calc-note" hidden>Cíle zatím nejsou nastavené, počítáme s 2 000 kcal a poměrem 30/40/30. <a href="kalkulacka.html">Nastavit cíle v kalkulačce</a>.</p>
+
+        <section class="calc-card">
+            <h2><span class="num">1</span> Na kolik dní</h2>
+            <div class="kcal-row">
+                <label for="days">Počet dní</label>
+                <select id="days">
+                    <option value="1">1 den</option>
+                    <option value="2">2 dny</option>
+                    <option value="3" selected>3 dny</option>
+                    <option value="4">4 dny</option>
+                    <option value="5">5 dní</option>
+                    <option value="6">6 dní</option>
+                    <option value="7">7 dní</option>
+                </select>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Cíl a průměr jídelníčku"><table class="meal-table" id="summary" aria-label="Cíl a průměr jídelníčku"></table></div>
+        </section>
+
+        <section class="calc-card">
+            <h2><span class="num">2</span> Jídelníček</h2>
+            <div id="plan"></div>
+        </section>
+
+        <section class="calc-card">
+            <h2><span class="num">3</span> Co koupit</h2>
+            <p class="hint">Množství je za všechny dny dohromady (maso a ryby syrové, přílohy suché). Balení jsou orientační, na Rohlíku vyberte to, které vám vyhovuje.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Co koupit"><table class="meal-table" id="shop" aria-label="Co koupit"></table></div>
+            <div class="calc-actions">
+                <button type="button" class="btn" id="copy">Zkopírovat seznam</button>
+                <a class="btn btn-secondary" href="https://www.rohlik.cz/" target="_blank" rel="noopener">Otevřít Rohlik.cz</a>
+            </div>
+            <p id="copy-status" role="status"></p>
+        </section>
+
+        <p class="calc-note">Hodnoty potravin jsou průměrné na 100 g. Slouží pro orientaci, nejde o lékařské doporučení.</p>
+    </main>
+
+    <script src="nakup.js"></script>
+</body>
+</html>

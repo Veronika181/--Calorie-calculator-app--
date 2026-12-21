@@ -1,0 +1,43 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.day {
+  border: 1px solid var(--kt-border);
+  border-radius: var(--kt-radius-md);
+  margin-bottom: var(--kt-gap-sm);
+  background: var(--kt-white);
+}
+
+.day summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.day summary span {
+  color: var(--kt-text-muted);
+}
+
+.day .table-wrap {
+  padding: 0 1rem 1rem;
+}
+
+#days {
+  font-size: 1rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--kt-radius-sm);
+  border: 1px solid var(--kt-border);
+}
+
+#shop a {
+  color: var(--kt-green-dark);
+  font-weight: 600;
+}

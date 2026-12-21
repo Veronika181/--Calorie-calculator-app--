@@ -10,6 +10,7 @@ Webová aplikace, která z cíle, který si sama zadáš (denní kalorie a pomě
 - **Volitelný odhad podle těla** (`input.html` → `advanced.html` → `result.html`): pokud cíl neznáš, odhadne denní příjem podle věku, výšky, váhy a aktivity.
 - **Moje recepty** (`my-recipes.html`): vlastní recepty s přepočtem živin.
 - **Denní plán** (`my-planner.html`) a **měsíční přehled** (`my-calendar.html`).
+- **Nákupní seznam** (`nakup.html`): z cílů kalkulačky sestaví jídelníček na 1–7 dní, spočítá makra a kolik čeho koupit, s odkazy na hledání na Rohlik.cz.
 - Světlý a tmavý režim, česky.
 
 ## Ukládání dat
@@ -40,6 +41,7 @@ Pak otevři http://localhost:8000.
 | Ukládání | nastavení zůstane po obnovení stránky | `calorie-app.spec.ts` |
 | Propojení stránek | Denní plán převezme cíle z kalkulačky, i cíle po jídlech | `calorie-app.spec.ts` |
 | Přístupnost | 6 hlavních stránek podle WCAG 2.1 A/AA (axe-core), včetně kontrastu barev | `pristupnost.spec.ts` |
+| Nákupní seznam | jídelníček sedí na cíl (±5 %), odkazy na Rohlik.cz | `nakup.spec.ts` |
 | Smoke test | každá HTML stránka se načte a její tlačítka a odkazy jdou proklikat | `click-smoke.spec.ts` |
 
 **Kde testy běží:** desktopový Chrome a mobilní zobrazení (Pixel 7, bez smoke testu). Na GitHubu při každém pushi a pull requestu (`.github/workflows/playwright.yml`).

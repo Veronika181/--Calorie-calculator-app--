@@ -187,11 +187,30 @@ function renderRatio(daily) {
         const K = k.toUpperCase();
         $('g' + K).textContent = `${fmt(daily[k])} g`;
         $('k' + K).textContent = `${fmt(state.kcal * state[k] / 100)} kcal`;
-        document.querySelector('.bar-' + k).style.width = `${Math.max(0, state[k])}%`;
+        document.querySelector('.bar-' + k).style.width = `${Math.min(100, Math.max(0, state[k]))}%`;
     }
     document.querySelectorAll('.preset').forEach((b) => {
-        b.classList.toggle('active', +b.dataset.p === state.p && +b.dataset.s === state.s && +b.dataset.t === state.t);
+        const on = +b.dataset.p === state.p && +b.dataset.s === state.s && +b.dataset.t === state.t;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
     });
+    renderRing();
+}
+
+// Kruhový graf: tři oblouky podle procent, uprostřed denní kcal.
+function renderRing() {
+    const C = 2 * Math.PI * 64;
+    const sum = Math.max(100, state.p + state.s + state.t);
+    let offset = 0;
+    for (const k of ['p', 's', 't']) {
+        const len = C * Math.max(0, state[k]) / sum;
+        const el = $('ring' + k.toUpperCase());
+        el.setAttribute('stroke-dasharray', `${len} ${C}`);
+        el.setAttribute('stroke-dashoffset', String(-offset));
+        offset += len;
+    }
+    $('ringKcal').textContent = fmt(state.kcal);
+    $('ringLabel').textContent = `Poměr živin: bílkoviny ${state.p} %, sacharidy ${state.s} %, tuky ${state.t} %`;
 }
 
 function mealList(daily) {
@@ -231,7 +250,10 @@ function renderMeals(meals) {
             update();
         });
     });
-    document.querySelectorAll('.meals-btn').forEach((b) => b.classList.toggle('active', +b.dataset.n === state.n));
+    document.querySelectorAll('.meals-btn').forEach((b) => {
+        b.classList.toggle('active', +b.dataset.n === state.n);
+        b.setAttribute('aria-pressed', String(+b.dataset.n === state.n));
+    });
 }
 
 function foodSelect(group, selected, mealKey, label) {
@@ -292,6 +314,7 @@ function update() {
     $('kcalError').textContent = kcalOk ? '' : 'Zadejte hodnotu mezi 800 a 6 000 kcal.';
     const sum = state.p + state.s + state.t;
     $('ratioError').textContent = sum === 100 ? '' : `Procenta dávají dohromady ${sum} %, mají dát 100 %.`;
+    $('ratioOk').hidden = sum !== 100;
 
     const daily = dailyGrams();
     const meals = mealList(daily);
@@ -313,6 +336,16 @@ function init() {
         state.kcal = Math.round(+$('kcal').value || 0);
         update();
     });
+
+    // Tlačítka −/+ mění kcal po 50 v rozsahu 800–6000.
+    const stepKcal = (d) => {
+        const base = Math.round((state.kcal || 2000) / 50) * 50;
+        state.kcal = Math.min(6000, Math.max(800, base + d));
+        $('kcal').value = state.kcal;
+        update();
+    };
+    $('kcalDown').addEventListener('click', () => stepKcal(-50));
+    $('kcalUp').addEventListener('click', () => stepKcal(50));
 
     for (const k of ['p', 's', 't']) {
         $('pct' + k.toUpperCase()).addEventListener('input', (e) => {

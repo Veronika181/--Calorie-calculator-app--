@@ -9,6 +9,7 @@ const STRANKY = [
   { nazev: 'Jídelníček', url: '/menu.html' },
   { nazev: 'Recepty', url: '/recipe.html' },
   { nazev: 'Denní plán', url: '/my-planner.html' },
+  { nazev: 'Nákupní seznam', url: '/nakup.html' },
 ];
 
 for (const { nazev, url } of STRANKY) {
