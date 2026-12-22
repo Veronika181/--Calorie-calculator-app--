@@ -1,5 +1,7 @@
 # CalorieTracker – kalkulačka živin
 
+[![Playwright testy](https://github.com/Veronika181/--Calorie-calculator-app--/actions/workflows/playwright.yml/badge.svg)](https://github.com/Veronika181/--Calorie-calculator-app--/actions/workflows/playwright.yml)
+
 Webová aplikace, která z cíle, který si sama zadáš (denní kalorie a poměr bílkovin, sacharidů a tuků), spočítá, kolik čeho sníst. K tomu nabízí recepty, denní plán jídel a měsíční přehled.
 
 **Živá verze:** https://veronika181.github.io/--Calorie-calculator-app--/
