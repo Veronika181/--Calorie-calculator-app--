@@ -41,3 +41,19 @@
   color: var(--kt-green-dark);
   font-weight: 600;
 }
+
+#shop input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--kt-green);
+}
+
+#shop tr.is-done td:nth-child(2) {
+  text-decoration: line-through;
+  color: var(--kt-text-muted);
+}
+
+#shop th:nth-child(2),
+#shop td:nth-child(2) {
+  text-align: left;
+}

@@ -26,4 +26,25 @@ test.describe('Nákupní seznam', () => {
     await page.goto('/nakup.html');
     await expect(page.getByRole('link', { name: 'Nastavit cíle v kalkulačce' })).toBeVisible();
   });
+
+  test('odškrtnutí položky se uloží a „Otevřít další“ otevře hledání na Rohlíku', async ({ page, context }) => {
+    // Rohlík se v testu nenačítá doopravdy.
+    await context.route('https://www.rohlik.cz/**', (route) => route.fulfill({ body: 'ok' }));
+    await page.goto('/nakup.html');
+
+    const progress = page.locator('#shop-progress');
+    const total = await page.locator('#shop tbody tr').count();
+    await expect(progress).toHaveText(`V košíku 0 z ${total}.`);
+
+    await page.getByLabel('Kuřecí prsa je v košíku').check();
+    await expect(progress).toHaveText(`V košíku 1 z ${total}.`);
+    await page.reload();
+    await expect(page.getByLabel('Kuřecí prsa je v košíku')).toBeChecked();
+
+    const popupPromise = page.waitForEvent('popup');
+    await page.getByRole('button', { name: 'Otevřít další na Rohlíku' }).click();
+    const popup = await popupPromise;
+    expect(popup.url()).toMatch(/^https:\/\/www\.rohlik\.cz\/hledat\?q=/);
+    await expect(page.locator('#copy-status')).toContainText('Otevřeno:');
+  });
 });

@@ -64,10 +64,12 @@
 
         <section class="calc-card">
             <h2><span class="num">3</span> Co koupit</h2>
-            <p class="hint">Množství je za všechny dny dohromady (maso a ryby syrové, přílohy suché). Balení jsou orientační, na Rohlíku vyberte to, které vám vyhovuje.</p>
+            <p class="hint" id="shop-progress" aria-live="polite"></p>
+            <p class="hint">Odškrtněte, co už máte v košíku. Tlačítko „Otevřít další na Rohlíku“ otevře hledání další položky v nové kartě. Množství je za všechny dny dohromady (maso a ryby syrové, přílohy suché). Balení jsou orientační, na Rohlíku vyberte to, které vám vyhovuje.</p>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Co koupit"><table class="meal-table" id="shop" aria-label="Co koupit"></table></div>
             <div class="calc-actions">
-                <button type="button" class="btn" id="copy">Zkopírovat seznam</button>
+                <button type="button" class="btn" id="open-next">Otevřít další na Rohlíku</button>
+                <button type="button" class="btn btn-secondary" id="copy">Zkopírovat seznam</button>
                 <a class="btn btn-secondary" href="https://www.rohlik.cz/" target="_blank" rel="noopener">Otevřít Rohlik.cz</a>
             </div>
             <p id="copy-status" role="status"></p>

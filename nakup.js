@@ -254,14 +254,65 @@ function render() {
         </details>`).join('');
 
     const list = shoppingList(plan);
+    const hotovo = loadDone();
     $('shop').innerHTML = `
-        <thead><tr><th scope="col">Potravina</th><th scope="col">Celkem</th><th scope="col">Koupit</th><th scope="col">Rohlik.cz</th></tr></thead>
-        <tbody>${list.map((r) => `
-            <tr><td>${r.food.name}</td><td>${fmt(r.grams)} g</td><td>${r.buy.count} ${r.buy.label}</td>
+        <thead><tr><th scope="col">V košíku</th><th scope="col">Potravina</th><th scope="col">Celkem</th><th scope="col">Koupit</th><th scope="col">Rohlik.cz</th></tr></thead>
+        <tbody>${list.map((r, i) => `
+            <tr${hotovo[r.food.name] ? ' class="is-done"' : ''}>
+                <td><input type="checkbox" id="kosik-${i}" data-name="${r.food.name}"${hotovo[r.food.name] ? ' checked' : ''}><label class="sr-only" for="kosik-${i}">${r.food.name} je v košíku</label></td>
+                <td>${r.food.name}</td><td>${fmt(r.grams)} g</td><td>${r.buy.count} ${r.buy.label}</td>
                 <td><a href="${rohlikUrl(r.food.q)}" target="_blank" rel="noopener">Hledat<span class="sr-only"> ${r.food.name} na Rohlíku</span></a></td></tr>`).join('')}
         </tbody>`;
 
+    $('shop').querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+            const d = loadDone();
+            if (cb.checked) d[cb.dataset.name] = true; else delete d[cb.dataset.name];
+            saveDone(d);
+            cb.closest('tr').classList.toggle('is-done', cb.checked);
+            renderProgress(list);
+        });
+    });
+
     $('copy').onclick = () => copyList(list, days);
+    $('open-next').onclick = () => openNext(list);
+    renderProgress(list);
+}
+
+/* ---------- postupné otevírání na Rohlíku ---------- */
+
+const DONE_KEY = 'nakupVKosiku';
+let lastOpened = -1;
+
+function loadDone() {
+    try { return JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch (e) { return {}; }
+}
+
+function saveDone(d) {
+    localStorage.setItem(DONE_KEY, JSON.stringify(d));
+}
+
+function renderProgress(list) {
+    const d = loadDone();
+    const left = list.filter((r) => !d[r.food.name]).length;
+    $('open-next').disabled = left === 0;
+    $('shop-progress').textContent = left === 0
+        ? 'Všechno je v košíku.'
+        : `V košíku ${list.length - left} z ${list.length}.`;
+}
+
+// Otevře hledání další neodškrtnuté položky (každým kliknutím další v pořadí).
+function openNext(list) {
+    const d = loadDone();
+    const n = list.length;
+    for (let k = 1; k <= n; k++) {
+        const i = (lastOpened + k) % n;
+        if (d[list[i].food.name]) continue;
+        lastOpened = i;
+        window.open(rohlikUrl(list[i].food.q), '_blank', 'noopener');
+        $('copy-status').textContent = `Otevřeno: ${list[i].food.name}. Po přidání do košíku ji odškrtněte.`;
+        return;
+    }
 }
 
 function copyList(list, days) {
