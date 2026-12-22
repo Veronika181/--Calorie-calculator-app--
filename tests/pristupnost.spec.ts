@@ -14,10 +14,11 @@ const STRANKY = [
   { nazev: 'Přidat jídlo', url: '/addfood.html' },
   { nazev: 'Moje recepty', url: '/my-recipes.html' },
   { nazev: 'Kalendář', url: '/my-calendar.html' },
+  { nazev: 'Výsledek odhadu', url: '/result.html' },
 ];
 
-// Stránky s přepínačem tmavého režimu se kontrolují i v tmavém režimu.
-const TMAVE = STRANKY.filter((s) => !['/', '/input.html'].includes(s.url));
+// Všechny stránky mají přepínač tmavého režimu, kontrolují se i v něm.
+const TMAVE = STRANKY;
 
 const pripady = [
   ...STRANKY.map((s) => ({ ...s, tmavy: false })),

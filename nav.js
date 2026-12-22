@@ -20,7 +20,7 @@
 
 // Tmavý režim: přepínač v menu, volba zůstane uložená v prohlížeči.
 (function () {
-    const btn = document.querySelector('.app-nav .nav-theme');
+    const btn = document.querySelector('.nav-theme');
     if (!btn) return;
     const sync = () => {
         const dark = document.documentElement.dataset.theme === 'dark';

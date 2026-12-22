@@ -1023,3 +1023,88 @@ html[data-theme="dark"] .cal-cell {
 html[data-theme="dark"] .cal-cell:hover {
   background: #2a3a31;
 }
+
+/* === Úvod a odhad podle těla === */
+header:has(.page-theme) {
+  position: relative;
+}
+
+.nav-theme.page-theme {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: auto;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-white);
+  color: var(--kt-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.nav-theme.page-theme:hover {
+  background: var(--kt-green-light);
+  color: var(--kt-text);
+  box-shadow: none;
+  transform: translateY(-50%);
+}
+
+.nav-theme.page-theme[aria-pressed="true"] {
+  background: var(--kt-green-light);
+}
+
+.nav-theme.page-theme .nav-ico {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 680px) {
+  /* Na mobilu jen ikona, text zůstane pro čtečky. */
+  .nav-theme.page-theme span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .nav-theme.page-theme { width: 44px; height: 44px; padding: 0; justify-content: center; right: 0.5rem; }
+}
+
+/* Tlačítka kroků vedle sebe: Zpět vlevo, hlavní krok vpravo. */
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.5rem auto 2rem;
+}
+
+.step-actions .btn {
+  min-width: 160px;
+}
+
+/* Černá kresba na úvodu potřebuje v tmavém režimu světlý podklad. */
+html[data-theme="dark"] .intro-img {
+  background: #e6ede8;
+  border-radius: var(--kt-radius-md);
+}
+
+html[data-theme="dark"] footer {
+  background: #151e19;
+  color: var(--kt-text-muted);
+}
+
+html[data-theme="dark"] footer a,
+html[data-theme="dark"] footer a:hover {
+  color: #7bd3a2;
+}

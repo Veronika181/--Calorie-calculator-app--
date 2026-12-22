@@ -102,4 +102,17 @@ select:focus {
     box-shadow: 0 4px 12px rgba(61, 186, 127, 0.35);
     transform: translateY(-2px);
 }
+
+/* Karta upřesnění: jeden sloupec a bez karty v kartě. */
+#advanced.section {
+  display: block;
+  max-width: 640px;
+}
+
+#advanced .advanced-container {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
 }
