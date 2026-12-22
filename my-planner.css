@@ -1,0 +1,245 @@
+/* === Denní plán: nová podoba (souhrn nahoře, jídla na kartách) === */
+.planner {
+    --macro-p: #2f64a8;
+    --macro-s: #d6952b;
+    --macro-t: #a6482a;
+    --plan-ink: #17221c;
+    --plan-muted: #4b5a52;
+    max-width: 1180px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.planner .form-container {
+    background: var(--kt-white);
+    border-radius: 18px;
+}
+
+.planner h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.9rem;
+}
+
+/* --- hlavička a výběr dne --- */
+.planner-head {
+    /* Zrušit globální styl <header> z ui-kit.css. */
+    height: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.planner-head h1 {
+    margin: 0 0 0.35rem;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: left;
+}
+
+.planner-sub {
+    margin: 0;
+    color: var(--plan-muted);
+    max-width: 560px;
+}
+
+.planner-sub a {
+    color: var(--kt-green-dark);
+    font-weight: 600;
+}
+
+.date-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: var(--kt-white);
+    border: 1px solid var(--kt-border);
+    border-radius: 14px;
+}
+
+.planner .date-nav input {
+    margin: 0;
+    width: auto;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    color: var(--plan-ink);
+    padding: 0.5rem;
+}
+
+.planner .date-step {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--plan-ink);
+    font-size: 1.6rem;
+    line-height: 1;
+    box-shadow: none;
+}
+
+.planner .date-step:hover {
+    background: var(--kt-green-light);
+    box-shadow: none;
+    transform: none;
+}
+
+/* --- souhrn dne --- */
+.day-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    align-items: flex-start;
+}
+
+.summary-kcal {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.summary-label {
+    color: var(--plan-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.summary-big {
+    font-size: 2.6rem;
+    line-height: 1.05;
+    font-weight: 800;
+    color: var(--plan-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-big.over {
+    color: #b42318;
+}
+
+.summary-macros {
+    flex: 2 1 420px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-self: flex-end;
+}
+
+.planner .macro-row {
+    font-size: 0.92rem;
+}
+
+.planner .goal-status {
+    text-align: left;
+    margin-top: 0.4rem;
+}
+
+.planner .progress-fill.kcal    { background: var(--kt-green); }
+.planner .progress-fill.protein { background: var(--macro-p); }
+.planner .progress-fill.carbs   { background: var(--macro-s); }
+.planner .progress-fill.fat     { background: var(--macro-t); }
+.planner .progress-fill.over    { background: #b42318 !important; }
+
+#remaining-row {
+    flex: 1 1 100%;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--kt-border);
+}
+
+.remaining-caption {
+    font-size: 0.85rem;
+    color: var(--plan-muted);
+    margin-bottom: 0.35rem;
+}
+
+#remaining-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-weight: 700;
+}
+
+/* --- jídla na kartách --- */
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.meal-grid .meal-section {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.planner .meal-section h2,
+.planner .meal-subtotal {
+    text-align: left;
+}
+
+.planner .meal-add-row select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.planner .meal-add-row .add-recipe-btn {
+    width: auto;
+    flex: none;
+    padding: 0.6rem 1.2rem;
+}
+
+.planner .meal-subtotal.is-empty {
+    border: 1px dashed var(--kt-border);
+    border-radius: 12px;
+    padding: 0.75rem;
+    color: var(--plan-muted);
+}
+
+/* --- cíle a nastavení --- */
+.planner-settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.planner-settings .form-container {
+    margin-bottom: 0;
+}
+
+.planner-shop-link a {
+    color: var(--kt-green-dark);
+    font-weight: 600;
+}
+
+@media (max-width: 680px) {
+    .planner-head h1 { font-size: 1.8rem; }
+    .summary-macros { grid-template-columns: 1fr; }
+    .summary-big { font-size: 2.2rem; }
+    .meal-grid, .planner-settings { grid-template-columns: 1fr; }
+}
+
+/* Viditelná dráha pruhů i na bílé kartě. */
+.planner .progress-bar {
+    background: #edf2ee;
+    height: 10px;
+    border-radius: 999px;
+}

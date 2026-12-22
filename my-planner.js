@@ -25,6 +25,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         renderSoucet();
     });
 
+    // Šipky vedle data posunou den o jeden zpět nebo dopředu.
+    const posunDen = (o) => {
+        const picker = document.getElementById("date-picker");
+        const d = new Date((picker.value || dnes) + "T12:00:00");
+        d.setDate(d.getDate() + o);
+        const pad = (n) => String(n).padStart(2, "0");
+        picker.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        picker.dispatchEvent(new Event("change"));
+    };
+    document.getElementById("date-prev").addEventListener("click", () => posunDen(-1));
+    document.getElementById("date-next").addEventListener("click", () => posunDen(1));
+
     document.getElementById("save-goals-btn").addEventListener("click", ulozProfil);
 
     document.getElementById("calc-apply-btn").addEventListener("click", prevzitZKalkulacky);
@@ -210,9 +222,13 @@ function renderMeal(cat) {
         radky.push(`Celkem: ${Math.round(catKcal)} kcal | B: ${Math.round(catProtein*10)/10} g | S: ${Math.round(catCarbs*10)/10} g | T: ${Math.round(catFat*10)/10} g`);
     }
     const cil = cileJidel()[cat];
+    if (den[cat].length === 0) {
+        radky.push("Zatím nic. Vyberte recept a přidejte ho.");
+    }
     if (cil) {
         radky.push(`Cíl z kalkulačky: ${cil.kcal} kcal | B: ${cil.protein} g | S: ${cil.carbs} g | T: ${cil.fat} g`);
     }
+    subtotal.classList.toggle("is-empty", den[cat].length === 0);
     subtotal.textContent = radky.join("\n");
     subtotal.style.whiteSpace = "pre-line";
 }
@@ -251,6 +267,20 @@ function renderSoucet() {
     setBar("bar-carbs",   "carbs",   totalCarbs,   gCarbs);
     setBar("bar-fat",     "fat",     totalFat,     gFat);
 
+    // Velké číslo nahoře: kolik kcal zbývá (bez cíle kolik je snědeno).
+    const big = document.getElementById("remaining-kcal");
+    const cap = document.getElementById("remaining-caption");
+    if (gKcal) {
+        const zb = gKcal - totalKcal;
+        cap.textContent = zb >= 0 ? "Zbývá dnes" : "Nad cílem o";
+        big.textContent = `${Math.abs(zb)} kcal`;
+        big.classList.toggle("over", zb < 0);
+    } else {
+        cap.textContent = "Snědeno dnes";
+        big.textContent = `${totalKcal} kcal`;
+        big.classList.remove("over");
+    }
+
     const status = document.getElementById("goal-status");
     if (!gKcal) { status.textContent = ""; status.className = "goal-status"; document.getElementById("remaining-row").style.display = "none"; return; }
     const diff = totalKcal - gKcal;
@@ -274,7 +304,7 @@ function renderSoucet() {
     const zbProtein = gProt  - totalProtein;
     const zbCarbs   = gCarbs - totalCarbs;
     const zbFat     = gFat   - totalFat;
-    const barva = v => v >= 0 ? "#1a5c3e" : "#c62828";
+    const barva = v => v >= 0 ? "#1a5c3e" : "#b42318";
     remVal.innerHTML = `
         <span style="color:${barva(zbKcal)}">⚡ ${Math.round(zbKcal)} kcal</span>
         <span style="color:${barva(zbProtein)}">B: ${Math.round(zbProtein * 10) / 10} g</span>

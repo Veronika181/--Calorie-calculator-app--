@@ -6,6 +6,7 @@
     <title>Denní plán – CalorieTracker</title>
     <link rel="stylesheet" href="ui-kit.css">
     <link rel="stylesheet" href="my-recipes.css">
+    <link rel="stylesheet" href="my-planner.css">
 </head>
 <body>
 
@@ -27,59 +28,52 @@
         <a href="nakup.html">Nákupní seznam</a>
     </nav>
 
-<main class="my-page">
+<main class="my-page planner">
 
-<h1>Denní plán jídel</h1>
-
-
-<!-- GitHub nastavení -->
-<div class="form-container" id="github-settings">
-    <div class="github-header" id="github-toggle" style="cursor:pointer">
-        <span>⚙️ Nastavení synchronizace s GitHubem</span>
-        <span id="github-status-badge" class="gh-badge gh-badge-off">Nepřipojeno</span>
-        <span id="github-toggle-arrow">▼</span>
+<header class="planner-head">
+    <div>
+        <h1>Denní plán</h1>
+        <p class="planner-sub">Cíle se berou z <a href="kalkulacka.html">kalkulačky</a>. Přidejte recepty k jídlům a uvidíte, kolik zbývá.</p>
     </div>
-    <div id="github-settings-body" style="display:none; margin-top:14px">
-        <p style="font-size:13px; color:var(--kt-text-muted); margin:0 0 10px 0">
-            Zadej svůj GitHub Personal Access Token pro synchronizaci plánu a cílů.
-        </p>
-        <div style="display:flex; gap:10px; align-items:center">
-            <input id="github-token-input" aria-label="GitHub token" autocomplete="off" type="password" placeholder="github_pat_..." style="flex:1; margin:0">
-            <button id="github-save-token-btn" style="width:auto; padding:10px 18px">Připojit</button>
-            <button id="github-clear-token-btn" style="width:auto; padding:10px 18px; background: rgba(255,255,255,0.15); box-shadow:none">Odpojit</button>
+    <div class="date-nav" role="group" aria-label="Výběr dne">
+        <button type="button" class="date-step" id="date-prev" aria-label="Předchozí den">‹</button>
+        <label class="sr-only" for="date-picker">Datum</label>
+        <input type="date" id="date-picker">
+        <button type="button" class="date-step" id="date-next" aria-label="Další den">›</button>
+    </div>
+</header>
+
+<!-- Denní součet -->
+<section class="form-container day-summary" id="day-totals" aria-labelledby="day-totals-title">
+    <h2 id="day-totals-title" class="sr-only">Denní součet</h2>
+    <div class="summary-kcal">
+        <span class="summary-label" id="remaining-caption">Snědeno dnes</span>
+        <strong class="summary-big" id="remaining-kcal">0 kcal</strong>
+        <div class="macro-row"><span>Kalorie</span><span id="total-kcal-label">0 kcal</span></div>
+        <div class="progress-bar"><div class="progress-fill kcal" id="bar-kcal" style="width:0%"></div></div>
+        <p id="goal-status" class="goal-status"></p>
+    </div>
+    <div class="summary-macros">
+        <div class="summary-macro m-p">
+            <div class="macro-row"><span>Bílkoviny</span><span id="total-protein-label">0 g</span></div>
+            <div class="progress-bar"><div class="progress-fill protein" id="bar-protein" style="width:0%"></div></div>
         </div>
-        <p id="github-token-msg" style="font-size:13px; margin:8px 0 0 0"></p>
+        <div class="summary-macro m-s">
+            <div class="macro-row"><span>Sacharidy</span><span id="total-carbs-label">0 g</span></div>
+            <div class="progress-bar"><div class="progress-fill carbs" id="bar-carbs" style="width:0%"></div></div>
+        </div>
+        <div class="summary-macro m-t">
+            <div class="macro-row"><span>Tuky</span><span id="total-fat-label">0 g</span></div>
+            <div class="progress-bar"><div class="progress-fill fat" id="bar-fat" style="width:0%"></div></div>
+        </div>
     </div>
-</div>
-
-<!-- Cíle z kalkulačky -->
-<div class="form-container" id="calc-section">
-    <h2>Cíle z kalkulačky</h2>
-    <p id="calc-info" style="font-size:13px; color:var(--kt-text-muted); margin:0 0 12px 0"></p>
-    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-        <button id="calc-apply-btn" style="width:auto; padding:10px 18px">Převzít z kalkulačky</button>
-        <a href="kalkulacka.html">Otevřít kalkulačku</a>
+    <div id="remaining-row" style="display:none">
+        <div class="remaining-caption">Zbývá dnes:</div>
+        <div id="remaining-values"></div>
     </div>
-    <p id="calc-msg" role="status" style="font-size:13px; margin:8px 0 0 0; min-height:18px"></p>
-</div>
+</section>
 
-<!-- Denní cíle -->
-<div class="form-container" id="goals-section">
-    <h2>Denní cíle</h2>
-    <div class="goals-grid">
-        <label>Kalorie (kcal)<input id="goal-kcal"    type="number" placeholder="2000" min="0"></label>
-        <label>Bílkoviny (g) <input id="goal-protein" type="number" placeholder="120"  min="0"></label>
-        <label>Sacharidy (g) <input id="goal-carbs"   type="number" placeholder="200"  min="0"></label>
-        <label>Tuky (g)      <input id="goal-fat"     type="number" placeholder="70"   min="0"></label>
-    </div>
-    <button id="save-goals-btn">Uložit cíle</button>
-</div>
-
-<!-- Výběr dne -->
-<div class="form-container date-picker-row">
-    <label>Datum: <input type="date" id="date-picker"></label>
-</div>
-
+<div class="meal-grid">
 <!-- Snídaně -->
 <div class="form-container meal-section">
     <h2>Snídaně</h2>
@@ -123,29 +117,38 @@
     <div class="meal-list" id="list-vecere"></div>
     <div class="meal-subtotal" id="subtotal-vecere"></div>
 </div>
+</div>
 
-<!-- Denní součet -->
-<div class="form-container" id="day-totals">
-    <h2>Denní součet</h2>
-    <div class="macro-row"><span>Kalorie</span><span id="total-kcal-label">0 kcal</span></div>
-    <div class="progress-bar"><div class="progress-fill kcal" id="bar-kcal" style="width:0%"></div></div>
-    <div class="macro-row"><span>Bílkoviny</span><span id="total-protein-label">0 g</span></div>
-    <div class="progress-bar"><div class="progress-fill protein" id="bar-protein" style="width:0%"></div></div>
-    <div class="macro-row"><span>Sacharidy</span><span id="total-carbs-label">0 g</span></div>
-    <div class="progress-bar"><div class="progress-fill carbs" id="bar-carbs" style="width:0%"></div></div>
-    <div class="macro-row"><span>Tuky</span><span id="total-fat-label">0 g</span></div>
-    <div class="progress-bar"><div class="progress-fill fat" id="bar-fat" style="width:0%"></div></div>
-    <p id="goal-status" class="goal-status"></p>
-    <div id="remaining-row" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.1)">
-        <div style="font-size:13px; color:var(--kt-text-muted); margin-bottom:6px">Zbývá dnes:</div>
-        <div id="remaining-values" style="display:flex; gap:16px; flex-wrap:wrap; font-size:14px; font-weight:bold; color:var(--kt-green-dark)"></div>
+<div class="planner-settings">
+<!-- Cíle z kalkulačky -->
+<div class="form-container" id="calc-section">
+    <h2>Cíle z kalkulačky</h2>
+    <p id="calc-info" style="font-size:13px; color:var(--kt-text-muted); margin:0 0 12px 0"></p>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+        <button id="calc-apply-btn" style="width:auto; padding:10px 18px">Převzít z kalkulačky</button>
+        <a href="kalkulacka.html">Otevřít kalkulačku</a>
     </div>
+    <p id="calc-msg" role="status" style="font-size:13px; margin:8px 0 0 0; min-height:18px"></p>
+</div>
+
+<!-- Denní cíle -->
+<div class="form-container" id="goals-section">
+    <h2>Denní cíle</h2>
+    <div class="goals-grid">
+        <label>Kalorie (kcal)<input id="goal-kcal"    type="number" placeholder="2000" min="0"></label>
+        <label>Bílkoviny (g) <input id="goal-protein" type="number" placeholder="120"  min="0"></label>
+        <label>Sacharidy (g) <input id="goal-carbs"   type="number" placeholder="200"  min="0"></label>
+        <label>Tuky (g)      <input id="goal-fat"     type="number" placeholder="70"   min="0"></label>
+    </div>
+    <button id="save-goals-btn">Uložit cíle</button>
+</div>
 </div>
 
 <!-- Nákupní seznam -->
 <div class="form-container" id="shopping-section">
     <h2>Nákupní seznam</h2>
     <p style="font-size:13px; color:var(--kt-text-muted); margin:0 0 12px 0">Vygeneruje seznam ingrediencí ze všech receptů vybraného dne.</p>
+    <p class="planner-shop-link"><a href="nakup.html">Nákupní seznam podle cílů z kalkulačky</a> sestaví jídelníček na více dní.</p>
     <button id="generate-shopping-btn">Generovat nákupní seznam</button>
     <div id="shopping-list-output" style="display:none; margin-top:16px">
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:10px">
@@ -153,6 +156,26 @@
             <button id="clear-shopping-btn" style="width:auto; padding:8px 16px; font-size:13px; background:rgba(255,255,255,0.15); box-shadow:none">Vymazat</button>
         </div>
         <ul id="shopping-items" class="shopping-list"></ul>
+    </div>
+</div>
+
+<!-- GitHub nastavení -->
+<div class="form-container" id="github-settings">
+    <div class="github-header" id="github-toggle" style="cursor:pointer">
+        <span>⚙️ Nastavení synchronizace s GitHubem</span>
+        <span id="github-status-badge" class="gh-badge gh-badge-off">Nepřipojeno</span>
+        <span id="github-toggle-arrow">▼</span>
+    </div>
+    <div id="github-settings-body" style="display:none; margin-top:14px">
+        <p style="font-size:13px; color:var(--kt-text-muted); margin:0 0 10px 0">
+            Zadej svůj GitHub Personal Access Token pro synchronizaci plánu a cílů.
+        </p>
+        <div style="display:flex; gap:10px; align-items:center">
+            <input id="github-token-input" aria-label="GitHub token" autocomplete="off" type="password" placeholder="github_pat_..." style="flex:1; margin:0">
+            <button id="github-save-token-btn" style="width:auto; padding:10px 18px">Připojit</button>
+            <button id="github-clear-token-btn" style="width:auto; padding:10px 18px; background: rgba(255,255,255,0.15); box-shadow:none">Odpojit</button>
+        </div>
+        <p id="github-token-msg" style="font-size:13px; margin:8px 0 0 0"></p>
     </div>
 </div>
 
