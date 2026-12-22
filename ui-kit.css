@@ -823,3 +823,194 @@ header.page-head p {
   header.page-head { padding: 1.25rem 1rem 0.25rem; }
   header.page-head h1, .my-page > h1 { font-size: 1.8rem; }
 }
+
+/* === Tmavý režim (přepínač v menu, volba se ukládá do localStorage "appTheme") === */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --kt-white:          #1b2620;
+  --kt-surface:        #1b2620;
+  --kt-surface-strong: #223029;
+  --kt-text:           #e6ede8;
+  --kt-text-muted:     #b3c2b9;
+  --kt-border:         #33453b;
+  --kt-bg:             #111814;
+  --kt-green-light:    #1f3a2d;
+  --kt-green-soft:     rgba(123, 211, 162, 0.16);
+  --kt-green-dark:     #7bd3a2;
+  /* Barvy živin pro text na tmavém pozadí. */
+  --macro-p-text: #8fb8ee;
+  --macro-s-text: #eebd62;
+  --macro-t-text: #ef9b7b;
+}
+
+html[data-theme="dark"] .planner {
+  --plan-ink: #e6ede8;
+  --plan-muted: #b3c2b9;
+  --plan-over: #ff8a80;
+}
+
+html[data-theme="dark"] body {
+  background: linear-gradient(155deg, #0f1612 0%, #142019 50%, #17261d 100%) !important;
+}
+
+html[data-theme="dark"] body::before {
+  opacity: 0.25;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] header.app-header {
+  background: #151e19;
+  border-bottom-color: var(--kt-border);
+}
+
+html[data-theme="dark"] header.page-head,
+html[data-theme="dark"] header.planner-head {
+  background: none;
+}
+
+/* Tlačítka: bílý text zůstává na tmavší zelené i při najetí myší. */
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] button:hover {
+  background: #186844;
+}
+
+html[data-theme="dark"] .btn.btn-secondary,
+html[data-theme="dark"] button.btn-secondary {
+  color: var(--kt-text);
+}
+
+html[data-theme="dark"] .app-top-nav,
+html[data-theme="dark"] .app-nav {
+  background: #151e19;
+}
+
+html[data-theme="dark"] .app-top-nav a {
+  background: transparent;
+  color: var(--kt-text);
+}
+
+html[data-theme="dark"] .app-top-nav a[aria-current="page"] {
+  background: var(--kt-green);
+  color: #fff;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #111814;
+  color: var(--kt-text);
+  border-color: var(--kt-border);
+}
+
+/* Světlé dráhy a přepínače z kalkulačky a Denního plánu. */
+html[data-theme="dark"] .ratio-track,
+html[data-theme="dark"] .segmented,
+html[data-theme="dark"] .planner .progress-bar {
+  background: #2a3830;
+}
+
+html[data-theme="dark"] .calc-result {
+  background: #0d1410;
+  border: 1px solid var(--kt-border);
+}
+
+/* Přepínač tmavého režimu v menu. */
+.app-nav .nav-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: auto;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-white);
+  color: var(--kt-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.app-nav .nav-theme:hover {
+  background: var(--kt-green-light);
+  color: var(--kt-text);
+  box-shadow: none;
+  transform: none;
+}
+
+.app-nav .nav-theme .nav-ico {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 1000px) {
+  .app-nav .nav-theme {
+    margin-top: 1.25rem;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-nav .nav-theme {
+    display: none;
+    order: -1;
+    flex: 1 1 100%;
+    min-height: 48px;
+    margin-bottom: 0.4rem;
+    padding: 0 1rem;
+    justify-content: flex-start;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .app-nav.open .nav-theme {
+    display: flex;
+  }
+}
+
+html[data-theme="dark"] .goal-status.ok    { color: #7bd3a2; }
+html[data-theme="dark"] .goal-status.over  { color: #ff8a80; }
+html[data-theme="dark"] .goal-status.under { color: #f5c27a; }
+
+.app-nav .nav-theme[aria-pressed="true"] {
+  background: var(--kt-green-light);
+}
+
+/* Text tlačítek je v ui-kit „--kt-white“, v tmavém režimu by ztmavl. */
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] button,
+html[data-theme="dark"] input[type="button"],
+html[data-theme="dark"] input[type="submit"] {
+  color: #fff;
+}
+
+html[data-theme="dark"] .btn.btn-secondary,
+html[data-theme="dark"] button.btn-secondary,
+html[data-theme="dark"] button.secondary,
+html[data-theme="dark"] .app-nav .nav-theme,
+html[data-theme="dark"] .app-nav .nav-more,
+html[data-theme="dark"] .calc .presets button:not(.active),
+html[data-theme="dark"] .calc .segmented button,
+html[data-theme="dark"] .calc .step-btn,
+html[data-theme="dark"] .planner .date-step {
+  color: var(--kt-text);
+}
+
+html[data-theme="dark"] .calc .segmented button.active {
+  background: #3a4b41;
+}
+
+html[data-theme="dark"] .result-actions .result-primary {
+  color: #0f2219;
+}
+
+html[data-theme="dark"] #show-calendar-btn1,
+html[data-theme="dark"] .add-food-link {
+  color: #fff;
+}

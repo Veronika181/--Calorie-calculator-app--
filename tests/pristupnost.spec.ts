@@ -12,8 +12,17 @@ const STRANKY = [
   { nazev: 'Nákupní seznam', url: '/nakup.html' },
 ];
 
-for (const { nazev, url } of STRANKY) {
-  test(`přístupnost: ${nazev}`, async ({ page }) => {
+// Stránky s přepínačem tmavého režimu se kontrolují i v tmavém režimu.
+const TMAVE = STRANKY.filter((s) => !['/', '/input.html'].includes(s.url));
+
+const pripady = [
+  ...STRANKY.map((s) => ({ ...s, tmavy: false })),
+  ...TMAVE.map((s) => ({ ...s, tmavy: true })),
+];
+
+for (const { nazev, url, tmavy } of pripady) {
+  test(`přístupnost: ${nazev}${tmavy ? ' (tmavý režim)' : ''}`, async ({ page }) => {
+    if (tmavy) await page.addInitScript(() => localStorage.setItem('appTheme', 'dark'));
     await page.goto(url);
     // Počkat na doběhnutí úvodních animací (fade-in), jinak axe měří poloprůhledné prvky.
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));

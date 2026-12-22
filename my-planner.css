@@ -5,6 +5,7 @@
     --macro-t: #a6482a;
     --plan-ink: #17221c;
     --plan-muted: #4b5a52;
+    --plan-over: #b42318;
     max-width: 1180px;
 }
 
@@ -131,7 +132,7 @@
 }
 
 .summary-big.over {
-    color: #b42318;
+    color: var(--plan-over);
 }
 
 .summary-macros {

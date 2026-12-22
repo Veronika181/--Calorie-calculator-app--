@@ -17,3 +17,21 @@
     // Na mobilu je „Více“ zvýrazněné, když je otevřená stránka schovaná pod ním.
     if (nav.querySelector('.nav-extra[aria-current="page"]')) more.classList.add('has-current');
 })();
+
+// Tmavý režim: přepínač v menu, volba zůstane uložená v prohlížeči.
+(function () {
+    const btn = document.querySelector('.app-nav .nav-theme');
+    if (!btn) return;
+    const sync = () => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        btn.setAttribute('aria-pressed', String(dark));
+    };
+    btn.addEventListener('click', () => {
+        const dark = document.documentElement.dataset.theme !== 'dark';
+        if (dark) document.documentElement.dataset.theme = 'dark';
+        else delete document.documentElement.dataset.theme;
+        try { localStorage.setItem('appTheme', dark ? 'dark' : 'light'); } catch (e) { /* bez úložiště */ }
+        sync();
+    });
+    sync();
+})();
