@@ -15,16 +15,19 @@
             <span class="step-chip">Moje recepty</span>
         </div>
     </header>
-    <nav class="app-top-nav" aria-label="Hlavní stránky">
-        <a href="kalkulacka.html">Kalkulačka</a>
-        <a href="menu.html">Jídelníček</a>
-        <a href="addfood.html">Přidat jídlo</a>
-        <a href="choosemeal.html">Vybrat jídlo</a>
-        <a href="recipe.html">Recepty</a>
-        <a href="my-recipes.html" aria-current="page">Moje recepty</a>
-        <a href="my-planner.html">Denní plán</a>
-        <a href="my-calendar.html">Kalendář</a>
-        <a href="nakup.html">Nákupní seznam</a>
+    <nav class="app-top-nav app-nav" aria-label="Hlavní stránky">
+        <span class="nav-group" aria-hidden="true">Plánování</span>
+        <a href="kalkulacka.html" class="nav-main"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 3"/></svg><span>Kalkulačka</span></a>
+        <a href="my-planner.html" class="nav-main"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Denní plán</span></a>
+        <a href="my-calendar.html" class="nav-extra"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 14h2M12 14h2M16 14h0"/></svg><span>Kalendář</span></a>
+        <a href="nakup.html" class="nav-main"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span>Nákupní seznam</span></a>
+        <span class="nav-group" aria-hidden="true">Jídla</span>
+        <a href="recipe.html" class="nav-main"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span>Recepty</span></a>
+        <a href="my-recipes.html" class="nav-extra" aria-current="page"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Moje recepty</span></a>
+        <a href="menu.html" class="nav-extra"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2 6 0 8v10"/></svg><span>Jídelníček</span></a>
+        <a href="addfood.html" class="nav-extra"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg><span>Přidat jídlo</span></a>
+        <a href="choosemeal.html" class="nav-extra"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span>Vybrat jídlo</span></a>
+        <button type="button" class="nav-more" aria-expanded="false" aria-label="Více stránek"><svg class="nav-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg><span>Více</span></button>
     </nav>
 
 <main class="my-page">
@@ -99,5 +102,6 @@
     </div>
 </div>
 
+<script src="nav.js"></script>
 </body>
 </html>

@@ -596,3 +596,185 @@ footer a:hover {
     font-size: 0.9rem;
   }
 }
+
+/* === Navigace: tablet = řádek odkazů, počítač = postranní menu, mobil = spodní lišta === */
+.app-nav .nav-group,
+.app-nav .nav-ico,
+.app-nav .nav-more {
+  display: none;
+}
+
+.app-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Počítač: postranní menu vlevo, obsah posunutý doprava. */
+@media (min-width: 1000px) {
+  body:has(.app-nav) {
+    padding-left: 240px;
+  }
+
+  .app-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 240px;
+    box-sizing: border-box;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 1.25rem 0.9rem;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.82);
+    border-bottom: 0;
+    border-right: 1px solid var(--kt-border);
+  }
+
+  .app-nav .nav-group {
+    display: block;
+    margin: 1rem 0 0.35rem;
+    padding: 0 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--kt-text-muted);
+  }
+
+  .app-nav .nav-group:first-child {
+    margin-top: 0;
+  }
+
+  .app-nav a {
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--kt-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .app-nav a:hover {
+    background: var(--kt-green-light);
+  }
+
+  .app-nav a[aria-current="page"] {
+    background: var(--kt-green);
+    color: var(--kt-white);
+    font-weight: 600;
+  }
+
+  .app-nav .nav-ico {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+}
+
+/* Mobil: spodní lišta se 4 hlavními stránkami a tlačítkem Více. */
+@media (max-width: 680px) {
+  body:has(.app-nav) {
+    padding-bottom: 84px;
+  }
+
+  .app-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0.35rem 0.25rem calc(0.5rem + env(safe-area-inset-bottom));
+    overflow: visible;
+    background: var(--kt-white);
+    border-top: 1px solid var(--kt-border);
+    border-bottom: 0;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  .app-nav a.nav-main,
+  .app-nav .nav-more {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0.25rem 0.1rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--kt-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    transform: none;
+  }
+
+  .app-nav .nav-more:hover,
+  .app-nav a.nav-main:hover {
+    background: var(--kt-green-light);
+    color: var(--kt-green-dark);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .app-nav a.nav-main[aria-current="page"],
+  .app-nav .nav-more.has-current {
+    background: transparent;
+    color: var(--kt-green-dark);
+  }
+
+  .app-nav .nav-ico {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Ostatní stránky jsou schované, dokud se neotevře Více. */
+  .app-nav a.nav-extra {
+    display: none;
+    order: -1;
+    flex: 1 1 100%;
+    min-height: 48px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--kt-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .app-nav.open a.nav-extra {
+    display: flex;
+  }
+
+  .app-nav.open a.nav-extra:last-of-type {
+    margin-bottom: 0.4rem;
+  }
+
+  .app-nav a.nav-extra[aria-current="page"] {
+    background: var(--kt-green-light);
+    color: var(--kt-green-dark);
+    font-weight: 600;
+  }
+
+  .app-nav .nav-more {
+    display: flex;
+  }
+}
