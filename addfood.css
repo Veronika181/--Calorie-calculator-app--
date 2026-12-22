@@ -63,7 +63,7 @@ body {
 .tab-label { font-size: 0.78rem; font-weight: 700; color: var(--kt-text); letter-spacing: 0.01em; }
 .meal-tab.active .tab-label { color: #fff; }
 .tab-kcal  { font-size: 0.72rem; color: var(--kt-text-muted); font-weight: 600; }
-.meal-tab.active .tab-kcal  { color: rgba(255,255,255,0.85); }
+.meal-tab.active .tab-kcal  { color: #fff; }
 
 /* MEAL PANELS */
 .meal-panel {

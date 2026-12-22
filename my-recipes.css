@@ -660,7 +660,9 @@ h1, h2 {
     .cal-kcal { font-size: 9px; }
     .cal-den  { font-size: 11px; }
     .cal-meal-dot { font-size: 10px; }
-    .cal-nav button { padding: 6px 10px; font-size: 13px; }
+    .cal-nav { gap: 8px; }
+    .cal-nav button { width: auto; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+    .cal-nav h2 { font-size: 1.1rem; margin: 0; }
 }
 
 /* === MĚSÍČNÍ KALENDÁŘ KONEC === */

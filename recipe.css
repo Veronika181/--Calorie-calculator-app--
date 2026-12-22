@@ -130,6 +130,8 @@ main {
 /* === META === */
 .recipe-meta {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
     justify-content: space-between;
     font-weight: 600;
     color: var(--kt-text);

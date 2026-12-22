@@ -6,12 +6,14 @@ Webová aplikace, která z cíle, který si sama zadáš (denní kalorie a pomě
 
 ## Co aplikace umí
 
-- **Kalkulačka živin** (`kalkulacka.html`): z denních kalorií a poměru B/S/T spočítá gramy živin a porce.
+- **Kalkulačka živin** (`kalkulacka.html`): z denních kalorií a poměru B/S/T spočítá gramy živin a porce. Výsledek s kruhovým grafem je vidět hned vedle nastavení.
 - **Volitelný odhad podle těla** (`input.html` → `advanced.html` → `result.html`): pokud cíl neznáš, odhadne denní příjem podle věku, výšky, váhy a aktivity.
 - **Moje recepty** (`my-recipes.html`): vlastní recepty s přepočtem živin.
-- **Denní plán** (`my-planner.html`) a **měsíční přehled** (`my-calendar.html`).
-- **Nákupní seznam** (`nakup.html`): z cílů kalkulačky sestaví jídelníček na 1–7 dní, spočítá makra a kolik čeho koupit, s odkazy na hledání na Rohlik.cz.
-- Světlý a tmavý režim, česky.
+- **Denní plán** (`my-planner.html`): nahoře kolik dnes zbývá, jídla na kartách, přepínání dnů šipkami. **Měsíční přehled** (`my-calendar.html`).
+- **Nákupní seznam** (`nakup.html`): z cílů kalkulačky sestaví jídelníček na 1–7 dní, spočítá makra a kolik čeho koupit. Položky jde odškrtávat jako „v košíku“ a tlačítko „Otevřít další na Rohlíku“ otevře hledání další položky. (Vkládat přímo do košíku Rohlík neumožňuje.)
+- **Navigace** (`nav.js`): na počítači postranní menu, na mobilu spodní lišta se 4 hlavními stránkami a tlačítkem Více.
+- **Tmavý režim**: přepínač v menu, volba se uloží v prohlížeči (`localStorage` klíč `appTheme`).
+- Celé česky.
 
 ## Ukládání dat
 
@@ -40,8 +42,8 @@ Pak otevři http://localhost:8000.
 | Validace | kcal mimo 800–6 000, poměr, který nedává 100 % | `calorie-app.spec.ts` |
 | Ukládání | nastavení zůstane po obnovení stránky | `calorie-app.spec.ts` |
 | Propojení stránek | Denní plán převezme cíle z kalkulačky, i cíle po jídlech | `calorie-app.spec.ts` |
-| Přístupnost | 6 hlavních stránek podle WCAG 2.1 A/AA (axe-core), včetně kontrastu barev | `pristupnost.spec.ts` |
-| Nákupní seznam | jídelníček sedí na cíl (±5 %), odkazy na Rohlik.cz | `nakup.spec.ts` |
+| Přístupnost | 11 stránek podle WCAG 2.1 A/AA (axe-core), včetně kontrastu barev; 9 z nich i v tmavém režimu | `pristupnost.spec.ts` |
+| Nákupní seznam | jídelníček sedí na cíl (±5 %), odkazy na Rohlik.cz, odškrtnutí košíku se uloží, „Otevřít další“ otevře hledání (Rohlík se v testu podvrhne) | `nakup.spec.ts` |
 | Smoke test | každá HTML stránka se načte a její tlačítka a odkazy jdou proklikat | `click-smoke.spec.ts` |
 
 **Kde testy běží:** desktopový Chrome a mobilní zobrazení (Pixel 7, bez smoke testu). Na GitHubu při každém pushi a pull requestu (`.github/workflows/playwright.yml`).
@@ -51,7 +53,7 @@ Pak otevři http://localhost:8000.
 - Každý test začíná s prázdným `localStorage`, takže na sobě testy nezávisí.
 - Očekávané hodnoty jsou spočítané ručně a v testu je u nich vzorec.
 
-**Co se netestuje:** synchronizace s GitHubem (potřebuje skutečný token) a vizuální podoba stránek (kontroluje se ručně v náhledu).
+**Co se netestuje:** synchronizace s GitHubem (potřebuje skutečný token) a vizuální podoba stránek (kontroluje se ručně v náhledu na počítači i v mobilním zobrazení).
 
 ### Spuštění testů
 

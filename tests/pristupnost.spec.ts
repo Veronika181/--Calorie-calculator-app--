@@ -10,6 +10,10 @@ const STRANKY = [
   { nazev: 'Recepty', url: '/recipe.html' },
   { nazev: 'Denní plán', url: '/my-planner.html' },
   { nazev: 'Nákupní seznam', url: '/nakup.html' },
+  { nazev: 'Vybrat jídlo', url: '/choosemeal.html' },
+  { nazev: 'Přidat jídlo', url: '/addfood.html' },
+  { nazev: 'Moje recepty', url: '/my-recipes.html' },
+  { nazev: 'Kalendář', url: '/my-calendar.html' },
 ];
 
 // Stránky s přepínačem tmavého režimu se kontrolují i v tmavém režimu.

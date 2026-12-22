@@ -1014,3 +1014,12 @@ html[data-theme="dark"] #show-calendar-btn1,
 html[data-theme="dark"] .add-food-link {
   color: #fff;
 }
+
+/* Kalendář: buňky dnů jsou v tmavém režimu tmavé, ne poloprůhledně bílé. */
+html[data-theme="dark"] .cal-cell {
+  background: #223029;
+}
+
+html[data-theme="dark"] .cal-cell:hover {
+  background: #2a3a31;
+}
