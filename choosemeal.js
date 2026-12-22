@@ -8,10 +8,16 @@ function setValidation(message) {
 }
 
 function showMeals(mealType) {
-    document.querySelectorAll('.meal-option').forEach((el) => el.classList.remove('active'));
+    document.querySelectorAll('.meal-option').forEach((el) => {
+        el.classList.remove('active');
+        el.setAttribute('aria-pressed', 'false');
+    });
 
     const selected = document.getElementById(mealType);
-    if (selected) selected.classList.add('active');
+    if (selected) {
+        selected.classList.add('active');
+        selected.setAttribute('aria-pressed', 'true');
+    }
 
     localStorage.setItem('selectedMealType', mealType);
     setValidation('');

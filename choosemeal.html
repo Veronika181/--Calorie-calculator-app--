@@ -36,10 +36,10 @@
     </header>
 
     <main>
-        <div class="meal-options">
-            <div id="breakfast" class="meal-option" onclick="showMeals('breakfast')">Snídaně</div>
-            <div id="lunch" class="meal-option" onclick="showMeals('lunch')">Oběd</div>
-            <div id="dinner" class="meal-option" onclick="showMeals('dinner')">Večeře</div>
+        <div class="meal-options" role="group" aria-label="Druh jídla">
+            <button type="button" id="breakfast" class="meal-option" aria-pressed="false" onclick="showMeals('breakfast')">Snídaně</button>
+            <button type="button" id="lunch" class="meal-option" aria-pressed="false" onclick="showMeals('lunch')">Oběd</button>
+            <button type="button" id="dinner" class="meal-option" aria-pressed="false" onclick="showMeals('dinner')">Večeře</button>
         </div>
         <div id="meal-images" class="meal-images">
             <!-- Images and names will be displayed here -->
